@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Brief</title>
+<meta name="description" content="Daily Brief — a calm, ad-free personal news reader. Top stories, multiple perspectives and a five-minute morning briefing.">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Brief">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- iOS launch screens (light + dark) -->
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1320x2868-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1320x2868-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1290x2796-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1290x2796-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1284x2778-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1284x2778-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1260x2736-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1260x2736-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1206x2622-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1206x2622-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1179x2556-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1179x2556-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1170x2532-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1170x2532-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-1125x2436-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-1125x2436-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-828x1792-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-828x1792-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/splash-750x1334-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/splash-750x1334-dark.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+/* ============================================================
+   Daily Brief — design tokens
+   ============================================================ */
+:root{
+  --bg:#F7F5F0; --surface:#FFFFFF; --surface-2:#EFECE5; --surface-3:#E6E2D9;
+  --ink:#141414; --ink-2:#4B4945; --ink-3:#8A867E; --line:rgba(20,18,14,.09); --line-2:rgba(20,18,14,.14);
+  --accent:#D2352B; --accent-2:#B42A21; --accent-soft:rgba(210,53,43,.10); --on-accent:#fff;
+  --warn-bg:#FFF4D6; --warn-ink:#6B4E00; --ok:#2E8B57;
+  --c-world:#2F6FDB; --c-us:#B8322A; --c-tech:#7A4DD8; --c-business:#1E8A5A; --c-sports:#D9661A; --c-science:#0E8F95; --c-local:#4B7F2E; --c-demo:#8A867E;
+  --shadow:0 1px 1px rgba(0,0,0,.03),0 4px 18px rgba(30,24,10,.06);
+  --shadow-lg:0 10px 40px rgba(20,16,8,.18);
+  --glass:rgba(247,245,240,.78);
+  --serif:ui-serif,"New York","Iowan Old Style","Charter",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --scale:1;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --nav-h:52px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+  --gutter:max(16px,var(--sal));
+  --gutter-r:max(16px,var(--sar));
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0E10; --surface:#1A1A1D; --surface-2:#232327; --surface-3:#2C2C31;
+    --ink:#F3F1EC; --ink-2:#BDBAB3; --ink-3:#8A877F; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+    --accent:#FF5B4A; --accent-2:#FF7A6B; --accent-soft:rgba(255,91,74,.14); --on-accent:#fff;
+    --warn-bg:#3A2F12; --warn-ink:#F5D78A; --ok:#4CC38A;
+    --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 18px rgba(0,0,0,.35);
+    --shadow-lg:0 10px 40px rgba(0,0,0,.6);
+    --glass:rgba(14,14,16,.74);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0E10; --surface:#1A1A1D; --surface-2:#232327; --surface-3:#2C2C31;
+  --ink:#F3F1EC; --ink-2:#BDBAB3; --ink-3:#8A877F; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --accent:#FF5B4A; --accent-2:#FF7A6B; --accent-soft:rgba(255,91,74,.14); --on-accent:#fff;
+  --warn-bg:#3A2F12; --warn-ink:#F5D78A; --ok:#4CC38A;
+  --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 18px rgba(0,0,0,.35);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.6);
+  --glass:rgba(14,14,16,.74);
+  color-scheme:dark;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.4;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:none;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+svg{display:block}
+.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico.sm{width:18px;height:18px}
+.ico.xs{width:14px;height:14px;stroke-width:2.2}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.tap{transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.tap:active{transform:scale(.975);opacity:.92}
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar{position:sticky;top:0;z-index:30;padding-top:var(--sat);
+  background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-bottom-color:var(--line-2)}
+.topbar-in{height:48px;display:flex;align-items:center;gap:4px;padding:0 calc(var(--gutter-r) - 10px) 0 var(--gutter);max-width:1120px;margin:0 auto}
+.tb-title{flex:1;min-width:0;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.topbar.scrolled .tb-title,.topbar.always .tb-title{opacity:1;transform:none}
+.tb-back{margin-left:-10px}
+.topbar:not(.has-back) .tb-back{display:none}
+.iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:var(--ink);flex:none}
+.iconbtn:active{background:var(--surface-2)}
+.iconbtn.accent{color:var(--accent)}
+.iconbtn .ico{width:23px;height:23px}
+.spin .ico,.iconbtn.spin .ico{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) + var(--sab) + 32px) var(--gutter);outline:none}
+.view{animation:viewIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:980px){main{max-width:1120px}}
+
+/* Masthead */
+.mast{padding:6px 2px 4px}
+.mast-logo{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);font-weight:800;font-size:38px;letter-spacing:-.025em;line-height:1.05}
+.mast-logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:3px;transform:translateY(-1px)}
+.mast-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;flex-wrap:wrap}
+.mast-date{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.mast-greet{font-size:15px;color:var(--ink-2);margin-top:2px}
+.wx{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.wx b{color:var(--ink);font-weight:700}
+.page-h{padding:8px 2px 2px}
+.page-h h1{margin:0;font-family:var(--serif);font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.page-h p{margin:4px 0 0;color:var(--ink-3);font-size:14px}
+
+/* Section headers */
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.sec-h h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:800;letter-spacing:-.015em;display:flex;align-items:center;gap:8px}
+.sec-h h2 .ico{width:20px;height:20px;color:var(--accent)}
+.sec-h .more{font-size:15px;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center;margin:-12px 0}
+.sec-sub{margin:-6px 2px 12px;color:var(--ink-3);font-size:13.5px}
+
+/* Briefing call-to-action */
+.brief-cta{margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-md);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:var(--shadow);width:100%;text-align:left}
+.brief-cta .cup{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.brief-cta .cup .ico{color:#fff}
+.brief-cta b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:-.01em}
+.brief-cta span{font-size:13.5px;opacity:.9}
+.brief-cta .go{margin-left:auto;opacity:.85}
+
+/* Section chips (category switcher) */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter));padding:2px var(--gutter-r) 2px var(--gutter);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;min-width:44px;padding:0 14px;border-radius:18px;background:var(--surface);border:.5px solid var(--line-2);
+  font-size:14.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px;scroll-snap-align:start;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{font-size:12px;font-weight:700;color:var(--ink-3)}
+.chip.on .n{color:inherit;opacity:.7}
+.chip .cdot{width:8px;height:8px;border-radius:50%;background:var(--cat,var(--accent))}
+.chip.trend{height:40px;border-radius:20px;padding:0 16px 0 12px}
+.chip.trend .rank{font-family:var(--serif);font-weight:800;color:var(--accent);font-size:15px}
+.sticky-chips{position:sticky;top:calc(48px + var(--sat));z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  margin:0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter));padding:8px 0}
+.sticky-chips .chips{margin:0;padding:0 var(--gutter-r) 0 var(--gutter)}
+.sub-chips{margin-top:12px}
+.sub-chips .chip{height:32px;font-size:13.5px;padding:0 12px;background:transparent}
+.sub-chips .chip.on{background:var(--cat,var(--ink));border-color:var(--cat,var(--ink));color:#fff}
+
+/* Segmented control */
+.seg{display:flex;background:var(--surface-2);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;min-height:34px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink-2);padding:0 10px;white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root[data-theme="dark"] .seg button.on{background:var(--surface-3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:var(--surface-3)}}
+
+/* ============================================================
+   Story cards
+   ============================================================ */
+.kicker{font-size:calc(11.5px * var(--scale));font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--cat,var(--accent));display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kicker .sep{color:var(--ink-3);font-weight:600}
+.kicker .live{display:inline-flex;align-items:center;gap:5px;color:var(--accent)}
+.kicker .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.hl{font-family:var(--serif);font-weight:700;letter-spacing:-.012em;line-height:1.2;color:var(--ink);margin:6px 0 0;text-wrap:pretty}
+.is-read .hl{color:var(--ink-2)}
+.desc{color:var(--ink-2);font-size:calc(15px * var(--scale));line-height:1.45;margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink-3);font-size:calc(13px * var(--scale));margin-top:8px;line-height:1.3}
+.meta .pub{font-weight:700;color:var(--ink-2)}
+.meta .dot::before{content:"·"}
+.meta .srcs{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border-radius:10px;padding:2px 8px}
+.badge-demo{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.06em}
+
+.feature{display:block;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);position:relative;width:100%;text-align:left}
+.feature .media{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden}
+.feature .media img{width:100%;height:100%;object-fit:cover}
+.feature .body{padding:16px 18px 18px}
+.feature .hl{font-size:calc(27px * var(--scale));line-height:1.13;letter-spacing:-.02em}
+.feature .desc{font-size:calc(16px * var(--scale));-webkit-line-clamp:4}
+.feature.noimg .body{padding-top:22px;border-top:6px solid var(--cat,var(--accent))}
+.feature.noimg .hl{font-size:calc(30px * var(--scale))}
+@media (min-width:700px){.feature:not(.noimg){display:grid;grid-template-columns:1.25fr 1fr}.feature .media{aspect-ratio:auto;min-height:300px}.feature .body{align-self:center;padding:22px 24px}}
+@media (orientation:landscape) and (max-height:500px){.mast-logo,.page-h h1{font-size:30px}.feature .media{min-height:220px}.brief-h h1{font-size:30px}}
+
+.group{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.group + .group{margin-top:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:15px 16px;position:relative;width:100%;text-align:left;align-items:start}
+.row + .row::before,.crow + .crow::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line-2)}
+.row .hl{font-size:calc(18px * var(--scale));margin-top:5px}
+.row .desc{-webkit-line-clamp:2;font-size:calc(14.5px * var(--scale))}
+.thumb{width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--surface-2);flex:none;margin-top:2px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.noimgerr{display:none!important}
+.row-actions{display:flex;align-items:center;gap:2px;margin:-4px 0 -10px -10px;grid-column:1/-1}
+.row-actions .orig{margin-right:auto;white-space:nowrap}
+.row-actions .iconbtn{width:40px;height:40px;color:var(--ink-3)}
+.row-actions .iconbtn.on{color:var(--accent)}
+.row-actions .orig{font-size:13.5px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px}
+
+.crow{display:block;padding:13px 16px;position:relative;width:100%;text-align:left}
+.crow .hl{font-size:calc(16.5px * var(--scale));margin:0;font-weight:600}
+.crow .meta{margin-top:5px}
+.crow .num{float:left;font-family:var(--serif);font-weight:800;font-size:22px;color:var(--accent);width:30px;line-height:1.1}
+.crow.numbered .txt{margin-left:30px}
+
+/* Mix block */
+.mix-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.mix-h .kicker{font-size:12.5px}
+.mix-h .more{font-size:14px;color:var(--accent);font-weight:600;min-height:40px;display:flex;align-items:center;margin:-10px -4px -10px 0;padding:0 4px}
+.grid2{display:grid;gap:12px}
+@media (min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid2 .group + .group{margin-top:0}}
+
+/* Developing / cluster */
+.cluster{padding:16px;display:block;width:100%;text-align:left}
+.cluster .hl{font-size:calc(20px * var(--scale))}
+.persp{margin-top:12px;border-top:.5px solid var(--line-2)}
+.persp-row{display:flex;gap:10px;padding:10px 0;border-bottom:.5px solid var(--line);align-items:baseline}
+.persp-row:last-child{border-bottom:0}
+.persp-row .p{flex:none;width:96px;font-size:12.5px;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em;line-height:1.35}
+.persp-row .t{font-size:calc(14.5px * var(--scale));color:var(--ink);line-height:1.35;font-family:var(--serif)}
+.persp-row .tm{display:block;font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:2px}
+.cover-bar{display:flex;gap:3px;margin-top:10px}
+.cover-bar i{height:4px;flex:1;border-radius:2px;background:var(--accent);opacity:.85}
+.cover-bar i.off{background:var(--surface-3);opacity:1}
+
+/* Radar */
+.radar-row{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;position:relative;width:100%;text-align:left}
+.radar-row + .radar-row::before{content:"";position:absolute;top:0;left:56px;right:0;border-top:.5px solid var(--line-2)}
+.radar-ic{width:32px;height:32px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px;position:relative}
+.radar-ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.6}80%,100%{transform:scale(1.35);opacity:0}}
+.radar-row .hl{font-size:calc(16.5px * var(--scale));margin:3px 0 0;font-weight:700}
+
+/* Banners, empties, skeletons */
+.banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);font-size:14px;line-height:1.4;margin-top:12px}
+.banner .ico{width:20px;height:20px;margin-top:1px}
+.banner b{font-weight:700}
+.banner button{font-weight:700;text-decoration:underline;min-height:24px}
+.banner.demo{background:var(--ink);color:var(--bg)}
+.banner.info{background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow)}
+.empty{text-align:center;padding:48px 24px;color:var(--ink-3)}
+.empty .big{width:64px;height:64px;border-radius:32px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--ink-3)}
+.empty .big .ico{width:30px;height:30px}
+.empty h3{margin:0 0 6px;color:var(--ink);font-family:var(--serif);font-size:21px}
+.empty p{margin:0 auto;max-width:340px;font-size:15px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15.5px;background:var(--surface-2);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.sk{background:linear-gradient(90deg,var(--surface-2) 0%,var(--surface-3) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:sk 1.3s ease-in-out infinite;border-radius:8px}
+@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
+.foot{text-align:center;color:var(--ink-3);font-size:12.5px;margin:34px 0 0;line-height:1.6}
+.foot button{color:var(--accent);font-weight:600;min-height:32px}
+.showmore{margin-top:14px}
+
+/* ============================================================
+   Bottom navigation
+   ============================================================ */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid var(--line-2);padding:0 var(--sar) var(--sab) var(--sal)}
+.tabbar-in{display:flex;max-width:620px;margin:0 auto;height:var(--nav-h)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-3);font-size:10.5px;font-weight:600;letter-spacing:.01em;min-width:44px;position:relative}
+.tab .ico{width:25px;height:25px;stroke-width:1.7}
+.tab.on{color:var(--accent)}
+.tab.on .ico{stroke-width:2.1}
+.tab .bubble{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px}
+.tab .bubble.show{display:flex}
+@media (orientation:landscape) and (max-height:500px){.tab{flex-direction:row;gap:6px;font-size:12px}.tab .ico{width:21px;height:21px}:root{--nav-h:44px}}
+
+/* Pull to refresh */
+.ptr{position:fixed;left:50%;top:calc(var(--sat) + 52px);z-index:25;width:36px;height:36px;margin-left:-18px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;color:var(--accent);opacity:0;transform:translateY(-30px) scale(.6);pointer-events:none}
+.ptr.ready{color:var(--ink)}
+.ptr.busy .ico{animation:spin .9s linear infinite}
+
+/* ============================================================
+   Reader (story sheet)
+   ============================================================ */
+.reader{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.85,.25,1);visibility:hidden}
+.reader.open{transform:none;visibility:visible}
+.reader.dragging{transition:none}
+.rd-bar{position:sticky;top:0;z-index:2;padding-top:var(--sat);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.rd-bar-in{max-width:720px;margin:0 auto;height:50px;display:flex;align-items:center;padding:0 calc(var(--gutter-r) - 10px) 0 calc(var(--gutter) - 10px);gap:2px}
+.rd-bar .grab{flex:1;display:flex;justify-content:center}
+.rd-bar .grab i{width:38px;height:5px;border-radius:3px;background:var(--line-2)}
+.rd-bar .iconbtn.on{color:var(--accent)}
+.rd{max-width:680px;margin:0 auto;padding:18px var(--gutter-r) calc(40px + var(--sab)) var(--gutter)}
+.rd .kicker{font-size:12.5px}
+.rd h1{font-family:var(--serif);font-weight:800;font-size:calc(31px * var(--scale));line-height:1.12;letter-spacing:-.022em;margin:10px 0 0;text-wrap:balance}
+.rd .meta{font-size:calc(14px * var(--scale));margin-top:12px}
+.rd .hero{margin:18px calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter));background:var(--surface-2)}
+.rd .hero img{width:100%;max-height:420px;object-fit:cover}
+@media (min-width:720px){.rd .hero{margin:20px 0 0;border-radius:var(--r-md);overflow:hidden}}
+.rd .lede{font-family:var(--serif);font-size:calc(20px * var(--scale));line-height:1.55;color:var(--ink);margin:20px 0 0}
+.rd .note{font-size:13px;color:var(--ink-3);margin-top:10px;display:flex;gap:6px;align-items:center}
+.rd .cta{margin-top:22px}
+.rd .cta .btn{width:100%;min-height:52px;font-size:16.5px;border-radius:14px}
+.rd .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rd .actions button{min-height:58px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.rd .actions button.on{color:var(--accent)}
+.rd h3{font-family:var(--serif);font-size:21px;margin:34px 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.rd h3 .ico{color:var(--accent);width:20px;height:20px}
+.ai-box{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 16px}
+.ai-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ai-btns .btn{min-height:40px;font-size:14.5px;padding:0 14px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.ai-out{margin-top:12px;font-size:calc(16px * var(--scale));line-height:1.55;color:var(--ink)}
+.ai-out:empty{display:none}
+.ai-out ul{margin:6px 0;padding-left:20px}
+.ai-out li{margin:4px 0}
+.ai-out p{margin:8px 0}
+.ai-out .who{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-top:12px}
+.ai-out .err{color:var(--accent)}
+.ai-out .q{font-weight:700;margin-top:14px}
+.ai-ask{display:flex;gap:8px;margin-top:12px}
+.ai-ask input{flex:1;min-width:0;min-height:44px;border-radius:22px;border:.5px solid var(--line-2);background:var(--bg);padding:0 16px;font-size:16px}
+.ai-ask .iconbtn{background:var(--accent);color:#fff}
+.ai-off{font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.ai-off button{color:var(--accent);font-weight:700}
+.ai-off .ico{display:inline-block;vertical-align:-3px;color:var(--accent)}
+.ai-foot{font-size:12px;color:var(--ink-3);margin-top:10px}
+.dots{display:inline-flex;gap:4px;align-items:center;height:20px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:dots 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:none}}
+
+/* ============================================================
+   Sheets, toasts, help
+   ============================================================ */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.36);opacity:0;transition:opacity .25s;pointer-events:none}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-width:560px;margin:0 auto;padding:8px var(--gutter-r) calc(12px + var(--sab)) var(--gutter);
+  transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.85,.25,1)}
+.sheet.open{transform:none}
+.sheet .card{background:var(--surface);border-radius:16px;overflow:hidden}
+.sheet .card + .card{margin-top:8px}
+.sheet .head{padding:14px 18px 12px;text-align:center;font-size:13px;color:var(--ink-3);border-bottom:.5px solid var(--line-2);line-height:1.35}
+.sheet .head b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px;font-family:var(--serif)}
+.sheet .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 18px;font-size:17px;color:var(--ink);border-bottom:.5px solid var(--line)}
+.sheet .opt:last-child{border-bottom:0}
+.sheet .opt .ico{color:var(--ink-2)}
+.sheet .opt.danger,.sheet .opt.danger .ico{color:var(--accent)}
+.sheet .opt.cancel{justify-content:center;font-weight:700}
+.sheet .opt:active{background:var(--surface-2)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--sab) + 14px);z-index:90;transform:translate(-50%,20px);opacity:0;transition:all .28s cubic-bezier(.2,.85,.25,1);
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14.5px;font-weight:600;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:center;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{color:var(--accent-2);font-weight:800;min-height:28px}
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:calc(20px + var(--sat)) 16px calc(20px + var(--sab));opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .box{background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:460px;max-height:100%;overflow:auto;padding:20px 20px 16px;transform:scale(.96);transition:transform .25s}
+.modal.open .box{transform:none}
+.modal h2{margin:0 0 4px;font-family:var(--serif);font-size:24px}
+.modal h4{margin:16px 0 6px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px;align-items:baseline}
+.keys kbd{font-family:var(--sans);font-size:12.5px;font-weight:700;background:var(--surface-2);border:.5px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+
+/* ============================================================
+   Settings (iOS grouped list)
+   ============================================================ */
+.set-h{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:28px 16px 8px;font-weight:600}
+.set-f{font-size:13px;color:var(--ink-3);margin:8px 16px 0;line-height:1.45}
+.set-f a{color:var(--accent)}
+.set{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.srow{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 16px;position:relative;font-size:16px}
+.srow + .srow::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line-2)}
+.srow .lbl{flex:1;min-width:0}
+.srow .lbl small{display:block;color:var(--ink-3);font-size:13px;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+.srow .val{color:var(--ink-3);font-size:15px}
+.srow select{border:0;background:transparent;color:var(--ink-3);font-size:16px;text-align:right;max-width:55%;min-height:44px;-webkit-appearance:none;appearance:none;padding-right:2px}
+.srow input[type=text],.srow input[type=password],.srow input[type=url]{flex:1;min-width:0;min-height:44px;border:0;background:transparent;font-size:16px;text-align:right;color:var(--ink-2)}
+.srow input::placeholder{color:var(--ink-3)}
+.srow.col{flex-direction:column;align-items:stretch;padding:12px 16px}
+.srow.btnrow{justify-content:center;color:var(--accent);font-weight:600;width:100%}
+.srow.btnrow.danger{color:var(--accent)}
+.sw{position:relative;width:51px;height:31px;flex:none;-webkit-appearance:none;appearance:none;background:var(--surface-3);border-radius:16px;transition:background .2s;cursor:pointer;margin:0}
+.sw::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .22s cubic-bezier(.2,.85,.25,1)}
+.sw:checked{background:#34C759}
+.sw:checked::before{transform:translateX(20px)}
+.stepper{display:flex;align-items:center;background:var(--surface-2);border-radius:10px;overflow:hidden}
+.stepper button{width:48px;height:36px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.stepper button + button{border-left:.5px solid var(--line-2)}
+.stepper span{min-width:48px;text-align:center;font-size:14px;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 6px 0 12px;border-radius:16px;background:var(--surface-2);font-size:14px;font-weight:600;margin:4px 6px 4px 0}
+.tag button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:14px;color:var(--ink-3)}
+.addrow{display:flex;gap:8px;margin-top:8px}
+.addrow input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:.5px solid var(--line-2);background:var(--bg);padding:0 12px;font-size:16px}
+.stat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.stat.ok::before{background:var(--ok)}
+.stat.bad::before{background:var(--accent)}
+.stat.warn::before{background:#E0A100}
+.srcrow .lbl small{white-space:nowrap}
+.star{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.star.on{color:#E0A100}
+.star.on .ico{fill:currentColor}
+details.set summary{list-style:none;cursor:pointer}
+details.set summary::-webkit-details-marker{display:none}
+.chev{transition:transform .2s;color:var(--ink-3)}
+details[open] .chev{transform:rotate(90deg)}
+.kbdhint{display:none}
+@media (hover:hover) and (pointer:fine){.kbdhint{display:inline}}
+
+/* Briefing */
+.brief-h{padding:10px 2px 0}
+.brief-h .kicker{font-size:12.5px}
+.brief-h h1{font-family:var(--serif);font-size:36px;line-height:1.08;letter-spacing:-.025em;margin:8px 0 0}
+.brief-h p{color:var(--ink-2);margin:8px 0 0;font-size:15.5px}
+.bitem{display:grid;grid-template-columns:44px 1fr;gap:4px;padding:18px 16px;position:relative;width:100%;text-align:left}
+.bitem + .bitem::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line-2)}
+.bitem .n{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1;color:var(--accent)}
+.bitem .hl{font-size:calc(19px * var(--scale));margin-top:6px}
+.bitem .desc{-webkit-line-clamp:4}
+.done{text-align:center;padding:30px 16px 6px}
+.done .check{width:56px;height:56px;border-radius:28px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.done h3{margin:0;font-family:var(--serif);font-size:22px}
+.done p{color:var(--ink-3);margin:6px 0 0;font-size:14px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:12px;padding:0 6px 0 12px;margin-top:8px}
+.search-box input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;font-size:17px;outline:none}
+.search-box .ico{color:var(--ink-3)}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <button class="iconbtn tb-back" id="tbBack" aria-label="Back"><svg class="ico"><use href="#i-back"/></svg></button>
+      <div class="tb-title" id="tbTitle">Daily Brief</div>
+      <button class="iconbtn" id="tbSearch" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="iconbtn" id="tbRefresh" aria-label="Refresh"><svg class="ico"><use href="#i-refresh"/></svg></button>
+      <button class="iconbtn" id="tbHelp" aria-label="Help and controls"><svg class="ico"><use href="#i-help"/></svg></button>
+      <button class="iconbtn" id="tbSettings" aria-label="Settings"><svg class="ico"><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <div class="ptr" id="ptr" aria-hidden="true"><svg class="ico sm"><use href="#i-refresh"/></svg></div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <div class="tabbar-in">
+      <a class="tab" href="#/home" data-tab="home"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+      <a class="tab" href="#/c/world" data-tab="world"><svg class="ico"><use href="#i-globe"/></svg><span>World</span></a>
+      <a class="tab" href="#/c/tech" data-tab="tech"><svg class="ico"><use href="#i-chip"/></svg><span>Tech</span></a>
+      <a class="tab" href="#/c/sports" data-tab="sports"><svg class="ico"><use href="#i-sports"/></svg><span>Sports</span></a>
+      <a class="tab" href="#/saved" data-tab="saved"><svg class="ico"><use href="#i-bookmark"/></svg><span>Saved</span><b class="bubble" id="savedBubble"></b></a>
+    </div>
+  </nav>
+</div>
+
+<section class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Story">
+  <div class="rd-bar" id="rdBar">
+    <div class="rd-bar-in">
+      <button class="iconbtn" id="rdClose" aria-label="Close story"><svg class="ico"><use href="#i-down"/></svg></button>
+      <div class="grab"><i></i></div>
+      <button class="iconbtn" id="rdSmaller" aria-label="Smaller text"><svg class="ico"><use href="#i-textsm"/></svg></button>
+      <button class="iconbtn" id="rdBigger" aria-label="Larger text"><svg class="ico"><use href="#i-textlg"/></svg></button>
+      <button class="iconbtn" id="rdShare" aria-label="Share"><svg class="ico"><use href="#i-share"/></svg></button>
+      <button class="iconbtn" id="rdSave" aria-label="Save"><svg class="ico"><use href="#i-bookmark"/></svg></button>
+    </div>
+  </div>
+  <article class="rd" id="rdBody"></article>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Icon set (stroke icons, 24×24) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V19a1 1 0 0 0 1 1H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5A.5.5 0 0 1 20 9.5V18a2 2 0 0 1-2 2"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5S9.6 5.9 12 3.5z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-sports" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c2.5 2 3.5 4 3.5 6S8.5 16 6 18M18 6c-2.5 2-3.5 4-3.5 6s1 4 3.5 6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-bookmark-f" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v12M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5a1 1 0 0 0-1 1v7.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V12a1 1 0 0 0-1-1H16"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-textsm" viewBox="0 0 24 24"><path d="M4 18 8.5 7 13 18M5.6 14.5h5.8"/><path d="M16 12.5h5"/></symbol>
+  <symbol id="i-textlg" viewBox="0 0 24 24"><path d="M3 19 8.5 5 14 19M5 14.5h7"/><path d="M16 12h6M19 9v6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9-1.9 5.2-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M19 16v4M17 18h4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.9 3-5.6 3.6-9.3 2.4 1.4 3.7 3.6 3.9 5.6.9-.6 1.5-1.7 1.6-3 2.3 1.8 3.9 4.2 3.9 6.8 0 3.6-2.6 6.1-6.5 6.1z"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.5-5.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="6.5" cy="14.5" r="3.5"/><circle cx="17.5" cy="14.5" r="3.5"/><path d="M10 14.5c1.3-1 2.7-1 4 0M3 14l1.5-6.5H7M21 14l-1.5-6.5H17"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.3 1.9-2.6 3.1M6.2 7.6C4.4 8.9 3.1 10.7 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.5 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-3.4-2.1M2 9a15 15 0 0 1 4.6-2.9M22 9a15 15 0 0 0-11-3.9"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.3M12 16.8v.1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+</svg>
+<script>
+'use strict';
+/* ==================================================================
+   Daily Brief — all application code lives in this file.
+   Sections: 1 Config & sources · 2 Utilities · 3 Storage · 4 Feed
+   fetching & parsing · 5 Story engine (dedupe, ranking, trending,
+   radar) · 6 AI (optional) · 7 Weather · 8 UI views · 9 App shell
+   ================================================================== */
+
+/* ---------------- 1. Config & sources ---------------- */
+const APP_VERSION = '1.0.0';
+
+const CATS = {
+  world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
+  us:       { name: 'U.S.',              short: 'U.S.',     color: 'var(--c-us)' },
+  tech:     { name: 'Technology',        short: 'Tech',     color: 'var(--c-tech)' },
+  business: { name: 'Business & Finance',short: 'Business', color: 'var(--c-business)' },
+  sports:   { name: 'Sports',            short: 'Sports',   color: 'var(--c-sports)' },
+  science:  { name: 'Science & Health',  short: 'Science',  color: 'var(--c-science)' },
+  local:    { name: 'Local · Seattle',   short: 'Local',    color: 'var(--c-local)' },
+};
+const CAT_ORDER = ['world', 'us', 'tech', 'business', 'sports', 'science', 'local'];
+
+/* Sub-topics: matched against headline + description (case-insensitive unless noted). */
+const SUBTOPICS = {
+  world: [
+    ['Conflicts', /\b(war|wars|military|troops|missile|drone strike|airstrike|ceasefire|cease-fire|offensive|shelling|militant|hostage|invasion|frontline|army)\b/i],
+    ['Diplomacy', /\b(summit|diplomat\w*|sanction\w*|treaty|talks|negotiat\w*|United Nations|U\.N\.|NATO|G7|G20|foreign minister|ambassador|peace deal)\b/i],
+    ['Europe', /\b(Europe\w*|EU|Britain|British|UK|France|French|Germany|German|Italy|Spain|Poland|Ukrain\w*|Russia\w*|Kremlin|Brussels)\b/],
+    ['Middle East', /\b(Israel\w*|Gaza|Iran\w*|Syria\w*|Lebanon|Hezbollah|Hamas|Saudi|Yemen|Iraq\w*|Qatar|Middle East|West Bank|Turkey|Egypt\w*)\b/],
+    ['Asia', /\b(China|Chinese|Beijing|Japan\w*|Korea\w*|India\w*|Pakistan\w*|Taiwan\w*|Asia\w*|Philippine\w*|Indonesia\w*|Vietnam\w*|Afghan\w*|Myanmar|Australia\w*)\b/],
+    ['Americas', /\b(Mexic\w*|Canad\w*|Brazil\w*|Venezuela\w*|Argentin\w*|Colombia\w*|Cuba\w*|Haiti\w*|Chile\w*|Peru\w*|Latin America\w*)\b/],
+    ['Africa', /\b(Africa\w*|Nigeria\w*|Sudan\w*|Ethiopia\w*|Kenya\w*|Congo\w*|Somalia\w*|Sahel|Libya\w*)\b/],
+  ],
+  us: [
+    ['Washington', /\b(Congress|Senate|House|White House|president|Trump|Vance|Supreme Court|lawmakers|Republican\w*|Democrat\w*|GOP|administration|Pentagon|federal|Capitol|election|governor)\b/i],
+    ['Economy', /\b(economy|economic|inflation|jobs|unemployment|tariff\w*|prices|wages|recession|GDP|consumer\w*)\b/i],
+    ['Courts & Justice', /\b(court|judge|trial|lawsuit|sued|indict\w*|verdict|prosecut\w*|attorney general|DOJ|FBI|police|charged)\b/i],
+    ['Weather & Disasters', /\b(storm|hurricane|tornado|wildfire|flood\w*|earthquake|snow|blizzard|heat wave|weather)\b/i],
+  ],
+  tech: [
+    ['AI', /\b(AI|A\.I\.|artificial intelligence|OpenAI|ChatGPT|Anthropic|Claude|Gemini|LLMs?|chatbots?|machine learning|deep learning|Copilot|xAI|Grok|DeepMind)\b/],
+    ['Apple', /\b(Apple|iPhone|iPad|iOS|macOS|Mac|MacBook|Vision Pro|AirPods|Apple Watch|Tim Cook|WWDC)\b/],
+    ['Microsoft', /\b(Microsoft|Windows|Azure|Xbox|Satya Nadella|Office 365|Microsoft 365|Bing|LinkedIn|GitHub)\b/],
+    ['Google', /\b(Google|Alphabet|Android|Pixel|Chrome|YouTube|Waymo|Sundar Pichai|DeepMind|Gemini)\b/],
+    ['Cybersecurity', /\b(hack\w*|breach\w*|ransomware|cyber\w*|malware|vulnerabilit\w*|exploit\w*|phishing|zero-day|spyware|data leak)\b/i],
+    ['Chips', /\b(semiconductor\w*|chips?|chipmaker\w*|TSMC|Nvidia|Intel|AMD|Qualcomm|Arm|GPUs?|ASML|Micron|foundry)\b/i],
+    ['Quantum', /\bquantum\b/i],
+    ['Space', /\b(SpaceX|NASA|rocket|satellite\w*|orbit\w*|Starship|Blue Origin|launch|moon|lunar|Mars|astronaut\w*|Starlink)\b/i],
+    ['EVs', /\b(EVs?|electric vehicle\w*|electric car\w*|Tesla|Rivian|Lucid|battery|batteries|charging|BYD|self-driving|robotaxi\w*)\b/i],
+  ],
+  business: [
+    ['Markets', /\b(stocks?|Dow|S&P|Nasdaq|shares|market\w*|Wall Street|investors?|rally|sell-off|selloff|bonds?|yields?|Treasur\w*|bitcoin|crypto\w*)\b/i],
+    ['The Fed', /\b(Federal Reserve|the Fed|Fed's|Fed |Powell|interest rates?|rate cut\w*|rate hike\w*|central bank\w*)\b/i],
+    ['Economy', /\b(economy|economic|inflation|jobs report|unemployment|GDP|recession|tariff\w*|consumer\w*|retail sales|housing)\b/i],
+    ['Big Tech', /\b(Apple|Microsoft|Google|Alphabet|Amazon|Meta|Nvidia|Tesla|OpenAI|Netflix)\b/],
+    ['Energy', /\b(oil|gas|OPEC|energy|crude|solar|wind power|nuclear|utilit\w*|gasoline|LNG|pipeline)\b/i],
+    ['Deals', /\b(merger|acquisition|acquire\w*|buyout|IPO|deal|takeover|earnings|profit|revenue|layoff\w*)\b/i],
+  ],
+  sports: [
+    ['NFL', /\b(NFL|Seahawks|quarterback|touchdown|Super Bowl|Chiefs|Eagles|Cowboys|49ers|Packers|Bills|Ravens)\b/],
+    ['NBA', /\b(NBA|Lakers|Celtics|Warriors|Knicks|Thunder|Nuggets|LeBron|Curry|Wembanyama)\b/],
+    ['MLB', /\b(MLB|Mariners|Yankees|Dodgers|baseball|pitcher|World Series|Ohtani)\b/i],
+    ['NHL', /\b(NHL|Kraken|Stanley Cup|hockey|Oilers|Panthers|Maple Leafs)\b/i],
+    ['College Football', /\b(college football|CFP|Heisman|Huskies football|Big Ten|SEC|bowl game|playoff committee)\b/i],
+    ['College Basketball', /\b(college basketball|March Madness|NCAA tournament|Final Four)\b/i],
+    ['Golf', /\b(golf|PGA|LPGA|Masters|Ryder Cup|Scheffler|McIlroy|LIV Golf)\b/i],
+    ['Soccer', /\b(soccer|MLS|Premier League|World Cup|Sounders|Champions League|FIFA)\b/i],
+  ],
+  science: [
+    ['Space', /\b(NASA|SpaceX|space|rocket|astronaut\w*|telescope|Webb|Hubble|Mars|moon|lunar|asteroid|comet|galax\w*|planet\w*|orbit\w*)\b/i],
+    ['Health', /\b(health|medical|medicine|cancer|disease|vaccin\w*|drug\w*|patients?|hospital\w*|virus|flu|COVID|FDA|CDC|Alzheimer\w*|obesity|diabetes|heart)\b/i],
+    ['Climate & Environment', /\b(climate|environment\w*|emissions?|warming|carbon|wildlife|species|ocean\w*|drought|glacier\w*|pollution|conservation)\b/i],
+    ['Discoveries', /\b(discover\w*|scientists?|researchers?|study|fossil\w*|ancient|physics|biolog\w*|chemistry|genom\w*|DNA|evolution)\b/i],
+  ],
+  local: [
+    ['Seattle', /\b(Seattle|King County|Capitol Hill|Ballard|Sea-Tac|SeaTac|Tacoma|Puget Sound|Sound Transit|Mariners|Seahawks|Kraken|Sounders|UW|Huskies)\b/],
+    ['Bellevue & Eastside', /\b(Bellevue|Kirkland|Issaquah|Sammamish|Eastside|Mercer Island|Bothell|Woodinville|Renton)\b/],
+    ['Redmond', /\b(Redmond|Microsoft campus)\b/],
+    ['Washington State', /\b(Washington state|Olympia|Legislature|Ferguson|Spokane|Yakima|Tri-Cities|Vancouver, Wash|WSDOT|state Senate|state House|Snohomish|Everett|Pierce County)\b/],
+    ['Pacific Northwest', /\b(Pacific Northwest|PNW|Oregon|Portland|Idaho|British Columbia|Cascades|Mount Rainier|Olympic)\b/],
+  ],
+};
+
+/* Source catalogue. cors:true = the feed allows direct browser requests.
+   Others go through your Cloudflare Worker (if set) or the free rss2json.com relay.
+   To add a feed: append an object here (and its host to worker/worker.js ALLOWED_HOSTS). */
+const SOURCES = [
+  // World
+  { id:'nyt-world',   pub:'The New York Times', cat:'world', url:'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', cors:true },
+  { id:'bbc-world',   pub:'BBC News',      cat:'world', url:'https://feeds.bbci.co.uk/news/world/rss.xml' },
+  { id:'npr-world',   pub:'NPR',           cat:'world', url:'https://feeds.npr.org/1004/rss.xml' },
+  { id:'guardian-world', pub:'The Guardian', cat:'world', url:'https://www.theguardian.com/world/rss' },
+  { id:'aljazeera',   pub:'Al Jazeera',    cat:'world', url:'https://www.aljazeera.com/xml/rss/all.xml' },
+  // U.S.
+  { id:'nyt-us',      pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', cors:true },
+  { id:'nyt-politics',pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml', cors:true, sub:'Washington' },
+  { id:'abc-top',     pub:'ABC News',      cat:'us', url:'https://feeds.abcnews.com/abcnews/topstories' },
+  { id:'npr-national',pub:'NPR',           cat:'us', url:'https://feeds.npr.org/1003/rss.xml' },
+  { id:'npr-politics',pub:'NPR',           cat:'us', url:'https://feeds.npr.org/1014/rss.xml', sub:'Washington' },
+  { id:'bbc-us',      pub:'BBC News',      cat:'us', url:'https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml' },
+  { id:'cbs-us',      pub:'CBS News',      cat:'us', url:'https://www.cbsnews.com/latest/rss/us' },
+  { id:'pbs',         pub:'PBS News',      cat:'us', url:'https://www.pbs.org/newshour/feeds/rss/headlines' },
+  { id:'guardian-us', pub:'The Guardian',  cat:'us', url:'https://www.theguardian.com/us-news/rss', off:true },
+  // Technology
+  { id:'nyt-tech',    pub:'The New York Times', cat:'tech', url:'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml', cors:true },
+  { id:'wired',       pub:'Wired',         cat:'tech', url:'https://www.wired.com/feed/rss', cors:true },
+  { id:'register',    pub:'The Register',  cat:'tech', url:'https://www.theregister.com/headlines.atom', off:true },
+  { id:'ars',         pub:'Ars Technica',  cat:'tech', url:'https://feeds.arstechnica.com/arstechnica/index' },
+  { id:'verge',       pub:'The Verge',     cat:'tech', url:'https://www.theverge.com/rss/index.xml' },
+  { id:'techcrunch',  pub:'TechCrunch',    cat:'tech', url:'https://techcrunch.com/feed/' },
+  { id:'bbc-tech',    pub:'BBC News',      cat:'tech', url:'https://feeds.bbci.co.uk/news/technology/rss.xml' },
+  { id:'9to5mac',     pub:'9to5Mac',       cat:'tech', url:'https://9to5mac.com/feed/', sub:'Apple' },
+  { id:'engadget',    pub:'Engadget',      cat:'tech', url:'https://www.engadget.com/rss.xml' },
+  { id:'electrek',    pub:'Electrek',      cat:'tech', url:'https://electrek.co/feed/', sub:'EVs' },
+  { id:'hn',          pub:'Hacker News',   cat:'tech', type:'hn', cors:true },
+  // Business & Finance
+  { id:'cnbc-top',    pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114' },
+  { id:'cnbc-finance',pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664', sub:'Markets', off:true },
+  { id:'marketwatch', pub:'MarketWatch',   cat:'business', url:'https://feeds.content.dowjones.io/public/rss/mw_topstories', cors:true },
+  { id:'nyt-business',pub:'The New York Times', cat:'business', url:'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', cors:true },
+  { id:'bbc-business',pub:'BBC News',      cat:'business', url:'https://feeds.bbci.co.uk/news/business/rss.xml' },
+  { id:'npr-business',pub:'NPR',           cat:'business', url:'https://feeds.npr.org/1006/rss.xml' },
+  { id:'guardian-business', pub:'The Guardian', cat:'business', url:'https://www.theguardian.com/business/rss', off:true },
+  // Sports
+  { id:'espn-top',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/news', cors:true },
+  { id:'espn-nfl',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/nfl/news', cors:true, sub:'NFL' },
+  { id:'espn-nba',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/nba/news', cors:true, sub:'NBA' },
+  { id:'espn-mlb',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/mlb/news', cors:true, sub:'MLB' },
+  { id:'espn-nhl',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/nhl/news', cors:true, sub:'NHL' },
+  { id:'espn-ncf',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/ncf/news', cors:true, sub:'College Football' },
+  { id:'espn-ncb',    pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/ncb/news', cors:true, sub:'College Basketball' },
+  { id:'espn-golf',   pub:'ESPN',          cat:'sports', url:'https://www.espn.com/espn/rss/golf/news', cors:true, sub:'Golf' },
+  { id:'cbs-sports',  pub:'CBS Sports',    cat:'sports', url:'https://www.cbssports.com/rss/headlines/', cors:true },
+  { id:'bbc-sport',   pub:'BBC Sport',     cat:'sports', url:'https://feeds.bbci.co.uk/sport/rss.xml', off:true },
+  // Science & Health
+  { id:'nyt-science', pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Science.xml', cors:true },
+  { id:'nyt-health',  pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml', cors:true, sub:'Health' },
+  { id:'nasa',        pub:'NASA',          cat:'science', url:'https://www.nasa.gov/news-release/feed/', cors:true, sub:'Space' },
+  { id:'quanta',      pub:'Quanta Magazine', cat:'science', url:'https://www.quantamagazine.org/feed/', cors:true },
+  { id:'npr-science', pub:'NPR',           cat:'science', url:'https://feeds.npr.org/1007/rss.xml' },
+  { id:'npr-health',  pub:'NPR',           cat:'science', url:'https://feeds.npr.org/1128/rss.xml', sub:'Health' },
+  { id:'bbc-science', pub:'BBC News',      cat:'science', url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml' },
+  { id:'sciencedaily',pub:'ScienceDaily',  cat:'science', url:'https://www.sciencedaily.com/rss/top/science.xml' },
+  { id:'space-com',   pub:'Space.com',     cat:'science', url:'https://www.space.com/feeds/all', sub:'Space' },
+  // Local — Seattle / Eastside / Washington
+  { id:'seattle-times', pub:'The Seattle Times', cat:'local', url:'https://www.seattletimes.com/seattle-news/feed/' },
+  { id:'king5',       pub:'KING 5',        cat:'local', url:'https://www.king5.com/feeds/syndication/rss/news/local' },
+  { id:'kiro7',       pub:'KIRO 7',        cat:'local', url:'https://www.kiro7.com/arc/outboundfeeds/rss/?outputType=xml', localOnly:true },
+  { id:'mynorthwest', pub:'MyNorthwest',   cat:'local', url:'https://mynorthwest.com/feed/', localOnly:true },
+  { id:'geekwire',    pub:'GeekWire',      cat:'local', url:'https://www.geekwire.com/feed/' },
+  { id:'wa-standard', pub:'Washington State Standard', cat:'local', url:'https://washingtonstatestandard.com/feed/', sub:'Washington State' },
+];
+const SRC = Object.fromEntries(SOURCES.map(s => [s.id, s]));
+
+/* Optional keyed providers (free tiers; keys are typed into Settings and stay on this device). */
+const GUARDIAN_SECTIONS = { world:'world', us:'us-news', tech:'technology', business:'business', science:'science', sports:'sport' };
+const GNEWS_CATS = { world:'world', us:'nation', tech:'technology', business:'business', sports:'sports', science:'science' };
+
+const RELAY_RSS2JSON = 'https://api.rss2json.com/v1/api.json?rss_url=';
+const FEED_TIMEOUT = 12000;
+const MAX_PER_FEED = 25;
+const MAX_AGE_H = { default: 60, science: 120, local: 96 };
+
+const DEFAULTS = {
+  theme: 'system', scale: 1, homeCount: 30, catCount: 40, refreshMin: 30,
+  mixCats: ['world', 'us', 'tech', 'business', 'science', 'sports', 'local'],
+  disabled: SOURCES.filter(s => s.off).map(s => s.id),
+  favorites: [], hiddenTopics: [], hiddenPubs: [],
+  useRelay: true, workerUrl: '', guardianKey: '', gnewsKey: '', rss2jsonKey: '',
+  aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
+  weather: 'seattle', wxUnit: 'F', wxLat: null, wxLon: null,
+};
+
+/* ---------------- 2. Utilities ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const icon = (id, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function hash(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+const htmlParser = new DOMParser();
+function htmlToText(html) {
+  if (!html) return '';
+  if (!/[<&]/.test(html)) return html.replace(/\s+/g, ' ').trim();
+  const doc = htmlParser.parseFromString(`<body>${html}</body>`, 'text/html');
+  doc.querySelectorAll('script,style,figure,figcaption,table').forEach(n => n.remove());
+  return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+}
+function firstImgInHtml(html) {
+  if (!html || !/<img/i.test(html)) return '';
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m ? m[1] : '';
+}
+function cleanDesc(text, title) {
+  let t = text || '';
+  t = t.replace(/The post .{3,200}? appeared first on .{2,80}?\.?$/i, '')
+       .replace(/\s*(Continue reading|Read more|Read More|\[…\]|\[\.\.\.\]|…\s*$)\.*\s*$/i, '')
+       .replace(/^\s*\(?[A-Z][A-Za-z .]{1,30}\)?\s+—\s+/, m => m) // keep datelines
+       .trim();
+  if (title && t.toLowerCase().startsWith(title.toLowerCase())) t = t.slice(title.length).replace(/^[\s:.\-–—]+/, '');
+  if (t.length > 320) t = t.slice(0, 300).replace(/\s+\S*$/, '') + '…';
+  return t;
+}
+function safeUrl(u) {
+  if (!u) return '';
+  try { const x = new URL(u, 'https://x.invalid/'); if (x.protocol === 'http:') x.protocol = 'https:'; return x.protocol === 'https:' && x.hostname !== 'x.invalid' ? x.href : ''; } catch { return ''; }
+}
+function normLink(u) {
+  try { const x = new URL(u); x.hash = ''; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','at_medium','at_campaign','cmpid','smid','ref','src'].forEach(k => x.searchParams.delete(k)); return (x.host.replace(/^www\./, '') + x.pathname.replace(/\/$/, '') + x.search).toLowerCase(); } catch { return u; }
+}
+const TZ = { EST:'-0500', EDT:'-0400', CST:'-0600', CDT:'-0500', MST:'-0700', MDT:'-0600', PST:'-0800', PDT:'-0700', GMT:'+0000', UTC:'+0000', UT:'+0000', BST:'+0100', CET:'+0100', CEST:'+0200' };
+function parseDate(s) {
+  if (!s) return null;
+  s = String(s).trim();
+  // rss2json gives "YYYY-MM-DD HH:MM:SS" in UTC with no zone — browsers would read it as local time.
+  if (/^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(s)) return Date.parse(s.replace(' ', 'T') + 'Z') || null;
+  let t = Date.parse(s);
+  if (isNaN(t)) t = Date.parse(s.replace(/\b([A-Z]{2,4})$/, z => TZ[z] || z));
+  if (isNaN(t)) return null;
+  return t;
+}
+function ago(t, now = Date.now()) {
+  if (!t) return '';
+  const d = (now - t) / 1000;
+  if (d < 90) return 'Just now';
+  if (d < 3600) return Math.round(d / 60) + 'm ago';
+  if (d < 86400) return Math.round(d / 3600) + 'h ago';
+  const dt = new Date(t), y = new Date(now); y.setDate(y.getDate() - 1);
+  if (dt.toDateString() === y.toDateString()) return 'Yesterday';
+  return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+function clockTime(t) { return new Date(t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+function fullTime(t) { const d = new Date(t); const today = new Date().toDateString() === d.toDateString(); return (today ? 'Today' : d.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' })) + ', ' + clockTime(t); }
+function readSecs(text) { const w = (text || '').split(/\s+/).filter(Boolean).length; return Math.max(5, Math.round(w / 230 * 60)); }
+function fmtRead(secs) { return secs < 55 ? `${Math.max(5, Math.round(secs / 5) * 5)} sec read` : `${Math.round(secs / 60)} min read`; }
+
+/* ---------------- 3. Storage ---------------- */
+const Store = {
+  get(k, d) { try { const v = localStorage.getItem('db.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) {
+    try { localStorage.setItem('db.' + k, JSON.stringify(v)); return true; }
+    catch (e) {
+      // Quota: drop AI cache, then trim the headline cache, then retry once.
+      try { localStorage.removeItem('db.ai'); } catch {}
+      if (k !== 'cache') { const c = Store.get('cache', null); if (c && c.items) { c.items = c.items.slice(0, Math.floor(c.items.length / 2)); try { localStorage.setItem('db.cache', JSON.stringify(c)); } catch {} } }
+      try { localStorage.setItem('db.' + k, JSON.stringify(v)); return true; } catch { return false; }
+    }
+  },
+  del(k) { try { localStorage.removeItem('db.' + k); } catch {} },
+  size() { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('db.')) n += (localStorage.getItem(k) || '').length; } } catch {} return n; },
+};
+let S = Object.assign({}, DEFAULTS, Store.get('settings', {}));
+function saveSettings() { Store.set('settings', S); }
+
+/* Saved & reading list keep a full snapshot so they work offline and after feeds rotate. */
+const Lib = {
+  saved: Store.get('saved', []),
+  later: Store.get('later', []),
+  read: new Set(Store.get('read', [])),
+  snap(it) { return { id: it.id, title: it.title, link: it.link, desc: it.desc, img: it.img, pub: it.pub, cat: it.cat, t: it.t, src: it.src, demo: !!it.demo, addedAt: Date.now() }; },
+  has(list, id) { return this[list].some(x => x.id === id); },
+  toggle(list, it) {
+    const i = this[list].findIndex(x => x.id === it.id);
+    if (i >= 0) this[list].splice(i, 1); else this[list].unshift(this.snap(it));
+    Store.set(list, this[list]); updateBubble();
+    return i < 0;
+  },
+  remove(list, id) { this[list] = this[list].filter(x => x.id !== id); Store.set(list, this[list]); updateBubble(); },
+  markRead(id) { if (this.read.has(id)) return; this.read.add(id); const a = [...this.read].slice(-1500); this.read = new Set(a); Store.set('read', a); },
+  setLaterDone(id, done) { const x = this.later.find(x => x.id === id); if (x) { x.done = done; Store.set('later', this.later); updateBubble(); } },
+};
+
+/* ---------------- 4. Feed fetching & parsing ---------------- */
+function withTimeout(ms) { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; }
+async function getText(url, opts = {}) {
+  const to = withTimeout(opts.timeout || FEED_TIMEOUT);
+  try {
+    const r = await fetch(url, { signal: to.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', headers: opts.headers });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.text();
+  } finally { to.done(); }
+}
+const xmlParser = new DOMParser();
+function kids(el) { return el ? Array.from(el.children) : []; }
+function child(el, ...names) {
+  // exact qualified name first (so <link> beats <atom:link>, <title> beats <media:title>), then bare local name
+  const ks = kids(el);
+  for (const nm of names) { const c = ks.find(k => k.nodeName.toLowerCase() === nm.toLowerCase()); if (c) return c; }
+  for (const nm of names) { const c = ks.find(k => k.localName === nm && !k.prefix); if (c) return c; }
+  return null;
+}
+function childText(el, ...names) { const c = child(el, ...names); return c ? c.textContent.trim() : ''; }
+
+function parseXmlFeed(xml, src) {
+  const doc = xmlParser.parseFromString(xml, 'text/xml');
+  if (doc.querySelector('parsererror') && !doc.querySelector('item,entry')) throw new Error('Feed could not be parsed');
+  let nodes = Array.from(doc.getElementsByTagName('item'));
+  const atom = !nodes.length;
+  if (atom) nodes = Array.from(doc.getElementsByTagName('entry'));
+  const out = [];
+  for (const n of nodes.slice(0, MAX_PER_FEED)) {
+    const title = htmlToText(childText(n, 'title'));
+    let link = '';
+    if (atom) { const ls = kids(n).filter(c => c.localName === 'link'); const alt = ls.find(l => (l.getAttribute('rel') || 'alternate') === 'alternate') || ls[0]; link = alt ? alt.getAttribute('href') : ''; }
+    else { link = childText(n, 'link'); if (!link) { const g = child(n, 'guid'); if (g && /^https?:/.test(g.textContent.trim())) link = g.textContent.trim(); } }
+    const rawDesc = childText(n, 'description', 'summary') || childText(n, 'content:encoded', 'encoded') || (atom ? childText(n, 'content') : '');
+    const encoded = childText(n, 'content:encoded', 'encoded');
+    const date = childText(n, 'pubDate', 'published', 'updated', 'dc:date', 'date');
+    let img = '';
+    for (const c of kids(n)) {
+      const nm = c.nodeName.toLowerCase();
+      if ((nm === 'media:content' || nm === 'media:thumbnail') && c.getAttribute('url')) {
+        const ty = (c.getAttribute('type') || c.getAttribute('medium') || 'image').toLowerCase();
+        if (ty.includes('image') || nm === 'media:thumbnail') { const w = +c.getAttribute('width') || 0; if (!img || w >= 400) img = c.getAttribute('url'); }
+      } else if (nm === 'media:group') {
+        const mc = kids(c).find(x => x.nodeName.toLowerCase() === 'media:content' && x.getAttribute('url')); if (mc && !img) img = mc.getAttribute('url');
+      } else if (nm === 'enclosure' && /image/i.test(c.getAttribute('type') || '') && !img) img = c.getAttribute('url');
+      else if (nm === 'itunes:image' && !img) img = c.getAttribute('href');
+    }
+    if (!img) img = firstImgInHtml(encoded) || firstImgInHtml(rawDesc);
+    out.push(makeItem(src, { title, link, desc: htmlToText(rawDesc), img, t: parseDate(date) }));
+  }
+  return out;
+}
+function parseRss2Json(j, src) {
+  if (!j || j.status !== 'ok') throw new Error((j && j.message) || 'Relay error');
+  return (j.items || []).slice(0, MAX_PER_FEED).map(x => {
+    const enc = x.enclosure || {};
+    const img = x.thumbnail || (enc.link && /image|jpe?g|png|webp/i.test((enc.type || '') + enc.link) ? enc.link : '') || enc.thumbnail || firstImgInHtml(x.content) || firstImgInHtml(x.description);
+    return makeItem(src, { title: htmlToText(x.title), link: x.link, desc: htmlToText(x.description || x.content), img, t: parseDate(x.pubDate) });
+  });
+}
+function upgradeImg(u) {
+  if (!u) return '';
+  u = u.replace(/&amp;/g, '&');
+  u = u.replace(/(ichef\.bbci\.co\.uk\/(?:ace\/)?(?:standard|news))\/\d+\//, '$1/800/');
+  u = u.replace(/(i\.guim\.co\.uk\/img\/.+?\?)(.*)$/, (m, a) => m); // guardian urls are signed; keep as-is
+  return safeUrl(u);
+}
+function makeItem(src, { title, link, desc, img, t }) {
+  link = safeUrl(link);
+  const now = Date.now();
+  if (t && t > now + 15 * 60000) t = null;     // a time far in the future is wrong — show no time rather than a made-up one
+  else if (t && t > now) t = now;               // minor publisher clock skew
+  return { id: hash(normLink(link || title + src.id)), title: (title || '').trim(), link, desc: cleanDesc(desc, title), img: upgradeImg(img), t: t || null, src: src.id, pub: src.pub, cat: src.cat, sub: src.sub ? [src.sub] : [] };
+}
+
+async function fetchHN(src) {
+  const j = JSON.parse(await getText('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30'));
+  return (j.hits || []).filter(h => h.title && (h.points || 0) >= 60).sort((a, b) => b.points - a.points).slice(0, 15).map(h => {
+    let host = ''; try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch {}
+    const it = makeItem(src, { title: h.title, link: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`, desc: `${h.points} points and ${h.num_comments || 0} comments on Hacker News${host ? ' · ' + host : ''}.`, img: '', t: (h.created_at_i || 0) * 1000 || null });
+    it.discuss = `https://news.ycombinator.com/item?id=${h.objectID}`;
+    return it;
+  });
+}
+async function fetchGuardian(cat) {
+  const sec = GUARDIAN_SECTIONS[cat];
+  const url = `https://content.guardianapis.com/search?section=${sec}&order-by=newest&page-size=20&show-fields=thumbnail,trailText&api-key=${encodeURIComponent(S.guardianKey)}`;
+  const j = JSON.parse(await getText(url));
+  if (!j.response || j.response.status !== 'ok') throw new Error('Guardian API: ' + ((j.response && j.response.message) || 'error'));
+  const src = { id: 'guardian-api-' + cat, pub: 'The Guardian', cat };
+  return j.response.results.map(r => makeItem(src, { title: r.webTitle, link: r.webUrl, desc: htmlToText((r.fields || {}).trailText), img: (r.fields || {}).thumbnail, t: parseDate(r.webPublicationDate) }));
+}
+async function fetchGNews(cat) {
+  const url = `https://gnews.io/api/v4/top-headlines?category=${GNEWS_CATS[cat]}&lang=en&country=us&max=10&apikey=${encodeURIComponent(S.gnewsKey)}`;
+  const j = JSON.parse(await getText(url));
+  if (j.errors) throw new Error('GNews: ' + [].concat(j.errors).join(' '));
+  return (j.articles || []).map(a => { const src = { id: 'gnews-' + cat, pub: (a.source && a.source.name) || 'GNews', cat }; return makeItem(src, { title: a.title, link: a.url, desc: a.description, img: a.image, t: parseDate(a.publishedAt) }); });
+}
+/* The free relay allows only a handful of uncached feeds per minute, so requests are spaced out
+   and a rate-limit response pauses the relay for a minute (the app tops up the missing feeds later). */
+const Relay = { next: 0, coolUntil: 0 };
+const RELAY_WAIT = 'Queued — the free relay limits new feeds; retrying';
+async function relayJson(feedUrl) {
+  if (Date.now() < Relay.coolUntil) throw new Error(RELAY_WAIT);
+  const slot = Math.max(Date.now(), Relay.next); Relay.next = slot + 400;
+  if (slot > Date.now()) await sleep(slot - Date.now());
+  if (Date.now() < Relay.coolUntil) throw new Error(RELAY_WAIT);
+  const key = (S.rss2jsonKey || '').trim();
+  try { return JSON.parse(await getText(RELAY_RSS2JSON + encodeURIComponent(feedUrl) + (key ? '&count=' + MAX_PER_FEED + '&api_key=' + encodeURIComponent(key) : ''))); }
+  catch (e) { if (/429/.test(e.message)) { Relay.coolUntil = Date.now() + 65000; throw new Error(RELAY_WAIT); } throw e; }
+}
+function relayOnly(src) { return !src.cors && src.type !== 'hn' && !workerBase(); }
+function workerBase() { const w = (S.workerUrl || '').trim().replace(/\/+$/, ''); return /^https:\/\//.test(w) ? w : ''; }
+
+/* Try the routes available for a source, in order of preference. */
+async function fetchSource(src) {
+  if (src.type === 'hn') return { items: await fetchHN(src), via: 'direct' };
+  const routes = [];
+  if (src.cors) routes.push('direct');
+  if (workerBase()) routes.push('worker');
+  if (S.useRelay) routes.push('rss2json');
+  if (!routes.length) throw new Error('Needs the Worker or relay (this publisher blocks direct browser requests)');
+  let lastErr;
+  for (const r of routes) {
+    try {
+      let items;
+      if (r === 'direct') items = parseXmlFeed(await getText(src.url), src);
+      else if (r === 'worker') items = parseXmlFeed(await getText(workerBase() + '/?url=' + encodeURIComponent(src.url)), src);
+      else items = parseRss2Json(await relayJson(src.url), src);
+      if (!items.length) throw new Error('Feed was empty');
+      return { items, via: r };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('Unavailable');
+}
+async function pool(tasks, n) {
+  const res = new Array(tasks.length); let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, tasks.length) }, async () => { while (i < tasks.length) { const k = i++; res[k] = await tasks[k](); } }));
+  return res;
+}
+</script>
+<script>
+'use strict';
+/* ---------------- 5. Story engine ---------------- */
+const STOP = new Set(('a about above after again against all also am amid among an and any are around as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how i if in into is it its itself just me more most my new no nor not now of off on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your says said say saying told tells report reports reported news live update updates latest watch video photos week weeks day days year years today yesterday tomorrow first last next one two three four five six seven eight nine ten get gets got make makes made take takes took back may might must per via amid us u.s s it\'s don\'t what\'s here\'s how\'s people time could like going still well way since even much many plus vs ap reuters new york times cnn bbc npr monday tuesday wednesday thursday friday saturday sunday morning night').split(/\s+/));
+function stem(t) {
+  if (t.length > 5 && t.endsWith('ies')) return t.slice(0, -3) + 'y';
+  if (t.length > 6 && t.endsWith('ing')) return t.slice(0, -3);
+  if (t.length > 5 && t.endsWith('ed')) return t.slice(0, -2);
+  if (t.length > 4 && t.endsWith('s') && !t.endsWith('ss') && !t.endsWith('us')) return t.slice(0, -1);
+  return t;
+}
+function tokens(text) {
+  return (text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’]s\b/g, '')
+    .split(/[^a-z0-9]+/).filter(t => t.length > 2 && !STOP.has(t) && !/^\d{1,2}$/.test(t)).map(stem);
+}
+
+/* Group stories that describe the same event. tf-idf vectors (headline weighted ×2),
+   greedy assignment to the closest cluster centroid — avoids the "chaining" of single-link. */
+function buildClusters(items) {
+  const N = items.length || 1, df = new Map();
+  const toks = items.map(it => {
+    const tt = tokens(it.title), dt = tokens(it.desc).slice(0, 45);
+    const m = new Map();
+    tt.forEach(t => m.set(t, (m.get(t) || 0) + 2));
+    dt.forEach(t => m.set(t, (m.get(t) || 0) + 1));
+    m.forEach((_, t) => df.set(t, (df.get(t) || 0) + 1));
+    return m;
+  });
+  const vecs = toks.map(m => {
+    const v = new Map(); let nn = 0;
+    m.forEach((tf, t) => { const d = df.get(t); if (d > N * 0.25) return; const w = (1 + Math.log(tf)) * Math.log(N / d); v.set(t, w); nn += w * w; });
+    return { v, n: Math.sqrt(nn) || 1 };
+  });
+  items.forEach((it, i) => VEC.set(it, vecs[i]));
+  const order = items.map((_, i) => i).sort((a, b) => (items[b].t || 0) - (items[a].t || 0));
+  const clusters = [], index = new Map();
+  for (const i of order) {
+    const it = items[i], { v, n } = vecs[i];
+    // candidate clusters share a distinctive token
+    const cand = new Set();
+    v.forEach((w, t) => { const l = index.get(t); if (l && df.get(t) <= Math.max(3, N * 0.05)) l.forEach(c => cand.add(c)); });
+    let best = null, bestS = 0;
+    cand.forEach(ci => {
+      const c = clusters[ci];
+      if (it.t && c.t && Math.abs(c.t - it.t) > 40 * 3600e3) return;
+      let dot = 0; v.forEach((w, t) => { const x = c.sum.get(t); if (x) dot += w * x; });
+      const s = dot / (n * c.norm);
+      if (s > bestS) { bestS = s; best = ci; }
+    });
+    const thr = 0.30;
+    if (best != null && bestS >= thr) {
+      const c = clusters[best]; c.items.push(it);
+      v.forEach((w, t) => { c.sum.set(t, (c.sum.get(t) || 0) + w / n); let l = index.get(t); if (!l) index.set(t, l = new Set()); l.add(best); });
+      let nn = 0; c.sum.forEach(x => nn += x * x); c.norm = Math.sqrt(nn) || 1;
+    } else {
+      const ci = clusters.length, sum = new Map();
+      v.forEach((w, t) => { sum.set(t, w / n); let l = index.get(t); if (!l) index.set(t, l = new Set()); l.add(ci); });
+      clusters.push({ items: [it], sum, norm: 1, t: it.t });
+    }
+  }
+  return clusters.map(finishCluster);
+}
+function itemQuality(it) { return (it.img ? 3 : 0) + (it.desc && it.desc.length > 60 ? 2 : 0) + (S.favorites.includes(it.pub) ? 2 : 0) + (it.src === 'hn' ? -2 : 0); }
+const VEC = new WeakMap();
+function centrality(it, c) { const x = VEC.get(it); if (!x || !c.sum) return 0; let d = 0; x.v.forEach((w, t) => { const s = c.sum.get(t); if (s) d += w * s; }); return d / (x.n * c.norm); }
+function finishCluster(c) {
+  const items = c.items.slice().sort((a, b) => (b.t || 0) - (a.t || 0));
+  // One entry per publisher for the "perspectives" list
+  const byPub = new Map(); items.forEach(it => { if (!byPub.has(it.pub)) byPub.set(it.pub, it); });
+  const times = items.map(i => i.t).filter(Boolean);
+  const catCount = {}; items.forEach(i => catCount[i.cat] = (catCount[i.cat] || 0) + (i.cat === 'local' ? .6 : 1)); // local outlets often carry national wire stories
+  const cat = Object.entries(catCount).sort((a, b) => b[1] - a[1])[0][0];
+  // lead = the report closest to the centre of the story (not a side piece), nudged by having a picture and summary
+  const lq = new Map(items.map(i => [i, itemQuality(i) + (items.length > 1 ? 8 * centrality(i, c) : 0)]));
+  const lead = items.slice().sort((a, b) => lq.get(b) - lq.get(a) || (a.t || 0) - (b.t || 0))[0];
+  const img = lead.img || (items.find(i => i.img) || {}).img || '';
+  return { id: 'c' + lead.id, lead, items, persp: [...byPub.values()], pubs: byPub.size, cat, cats: Object.keys(catCount), img,
+    t: times.length ? Math.max(...times) : null, t0: times.length ? Math.min(...times) : null, subs: [...new Set(items.flatMap(i => i.sub))] };
+}
+const CAT_WEIGHT = { world: 1.1, us: 1.08, business: 1, tech: 1, science: .95, sports: .78, local: .9, demo: 1 };
+function scoreCluster(c, now) {
+  const ageH = c.t ? Math.max(0, (now - c.t) / 3600e3) : 30;
+  const coverage = 1 + 1.7 * Math.log(c.pubs);
+  const recency = Math.exp(-ageH / 16);
+  const pref = S.mixCats.includes(c.cat) ? 1.08 : .9;
+  const fav = c.persp.some(i => S.favorites.includes(i.pub)) ? 1.12 : 1;
+  const hn = c.items.every(i => i.src === 'hn') ? .7 : 1;
+  return coverage * recency * (CAT_WEIGHT[c.cat] || 1) * pref * fav * hn * (c.img ? 1.06 : 1);
+}
+
+/* Trending: names & phrases that several different publishers are using right now. */
+const TREND_STOP = new Set(('The A An In On At For Of And Or But To From By With As Is Are Was Be It Its This That These Those What Why How When Where Who Which New First Last After Before Over Under Into About Than More Most Some Our Your Their His Her My We You They He She I Not No Yes Can Could Will Would Should May Might Must Has Have Had Do Does Did Up Out Off Just Here There Now Today Tonight Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December Mr Mrs Ms Dr US U.S. UK U.K. EU UN Inc Live Watch Video Photos Opinion Analysis Review Exclusive Breaking Update Updates Report Says Said News BBC NPR CNN ESPN CNBC NYT Reuters AP ABC CBS PBS NBC Fox Guardian Times Post Week Year Day Big Top Best Why How What One Two Three Four Five Six Seven Eight Nine Ten Dozens Hundreds Thousands Millions Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu Fri Sat Sun Chinese American Americans British Russian European Israeli Iranian Republican Republicans Democrat Democrats Democratic GOP United North South East West Here There Federal National World Sen Rep Gov Pres President CEO Minister Prime Secretary Former Police Court Judge Officials Official Study Scientists Researchers Experts People Man Woman Men Women Watch Listen Read Inside Meet Plus Also Still Even According').split(/\s+/));
+function phrasesOf(text) {
+  const out = new Set();
+  if (!text) return out;
+  const words = text.replace(/[“”"‘’]/g, ' ').replace(/[—–:;,!?()\[\]|]/g, ' | ').split(/\s+/).filter(Boolean);
+  const caps = words.filter(w => /^[A-Z]/.test(w)).length;
+  if (words.length >= 5 && caps / words.length > 0.6) return out; // Title Case Headline — unreliable
+  let run = [];
+  const flush = () => {
+    while (run.length && TREND_STOP.has(run[0].replace(/['’]s$/, '')) && !(run[0] === 'New' && /^(York|Jersey|Mexico|Zealand|Orleans|Delhi|Hampshire|England)/.test(run[1] || ''))) run.shift();
+    while (run.length && TREND_STOP.has(run[run.length - 1].replace(/['’]s$/, ''))) run.pop();
+    if (run.length && run.length <= 4) {
+      const p = run.join(' ').replace(/['’]s$/, '').replace(/[.]$/, '');
+      if (p.length >= 3 && !/^\d+$/.test(p) && !TREND_STOP.has(p) && !TREND_STOP.has(p + '.')) out.add(p);
+    }
+    run = [];
+  };
+  words.forEach((w, i) => {
+    const clean = w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9'’.]+$/g, '');
+    if (w === '|' || !clean) { flush(); return; }
+    const isCap = /^[A-Z][A-Za-z0-9'’.\-]*$/.test(clean) || /^[A-Z0-9]{2,}$/.test(clean);
+    const sentenceStart = i === 0 || /[.!?]$/.test(words[i - 1] || '');
+    if (isCap && !(sentenceStart && TREND_STOP.has(clean))) run.push(clean.replace(/\.$/, ''));
+    else if (run.length && /^(of|de|al|bin|von|van|the)$/.test(clean) && run.length < 3) run.push(clean);
+    else flush();
+    if (/[.!?]$/.test(w)) flush();
+  });
+  flush();
+  return out;
+}
+function computeTrending(items, now) {
+  const map = new Map();
+  for (const it of items) {
+    if (it.t && now - it.t > 30 * 3600e3) continue;
+    const ps = new Set([...phrasesOf(it.title), ...phrasesOf(it.desc)]);
+    ps.forEach(p => {
+      const k = p.toLowerCase();
+      let e = map.get(k); if (!e) map.set(k, e = { label: p, pubs: new Set(), n: 0, cats: {} });
+      e.pubs.add(it.pub); e.n++; e.cats[it.cat] = (e.cats[it.cat] || 0) + 1;
+    });
+  }
+  let list = [...map.values()].filter(e => e.pubs.size >= 3).map(e => ({ ...e, score: e.pubs.size * 2 + Math.log(e.n) + e.label.split(' ').length * .4 }));
+  list.sort((a, b) => b.score - a.score);
+  const out = [];
+  for (const e of list) {
+    const lk = e.label.toLowerCase();
+    if (out.some(o => { const ok = o.label.toLowerCase(); return ok.includes(lk) || lk.includes(ok); })) continue;
+    out.push({ label: e.label, pubs: e.pubs.size, n: e.n, cat: Object.entries(e.cats).sort((a, b) => b[1] - a[1])[0][0] });
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
+/* Build everything the views need from the flat item list. */
+function hiddenMatch(it) {
+  if (S.hiddenPubs.includes(it.pub)) return true;
+  if (!S.hiddenTopics.length) return false;
+  const hay = (it.title + ' ' + it.desc).toLowerCase();
+  return S.hiddenTopics.some(t => { const k = t.toLowerCase().trim(); if (!k) return false; return new RegExp('(^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)', 'i').test(hay); });
+}
+function tagSubtopics(it) {
+  const list = SUBTOPICS[it.cat] || [];
+  const hay = it.title + ' ' + it.desc;
+  const subs = new Set(it.sub || []);
+  list.forEach(([name, re]) => { if (re.test(hay)) subs.add(name); });
+  it.sub = [...subs];
+}
+/* No ads or sponsored content: drop affiliate, betting-promo and shopping-deal posts that some feeds mix in. */
+const PROMO_RE = /\b(promo codes?|bonus codes?|bonus bets|sign-?up bonus|betting offer|sportsbook promo|sponsored( content| post)?|paid (post|content)|partner content|coupon codes?|deals? of the day|best deals|today['’]s deals|early black friday|cyber monday deals?)\b|^(deals?|sponsored)\b|\bdeals?:/i;
+const LOCAL_RE = new RegExp(SUBTOPICS.local.map(s => s[1].source).join('|'));
+function analyze(allItems) {
+  const now = Date.now();
+  const enabled = new Set(SOURCES.filter(s => !S.disabled.includes(s.id)).map(s => s.id));
+  const items = allItems.filter(it => (it.demo || enabled.has(it.src) || /^(guardian-api|gnews)-/.test(it.src)) && it.title && !hiddenMatch(it)
+    && !PROMO_RE.test(it.title) && !(SRC[it.src] && SRC[it.src].localOnly && !LOCAL_RE.test(it.title + ' ' + it.desc)));
+  items.forEach(tagSubtopics);
+  const clusters = buildClusters(items);
+  clusters.forEach(c => c.score = scoreCluster(c, now));
+  clusters.sort((a, b) => b.score - a.score);
+  const byId = new Map(); clusters.forEach(c => c.items.forEach(i => byId.set(i.id, c)));
+
+  // Top stories: diversity caps per category
+  const caps = { sports: 1, local: 1, science: 2 }, used = {}, top = [];
+  for (const c of clusters) {
+    if (top.length >= 8) break;
+    const k = c.cat; if ((used[k] || 0) >= (caps[k] || 3)) continue;
+    used[k] = (used[k] || 0) + 1; top.push(c);
+  }
+  let feature = top.slice(0, 3).find(c => c.img) || top[0];
+  const topRest = top.filter(c => c !== feature);
+
+  const shown = new Set(top.map(c => c.id));
+  const developing = clusters.filter(c => c.pubs >= 3 && c.t && now - c.t < 18 * 3600e3)
+    .sort((a, b) => (b.pubs - a.pubs) || (b.t - a.t)).slice(0, 4);
+  const radar = clusters.filter(c => c.pubs >= 2 && c.t0 && now - c.t0 < 4 * 3600e3)
+    .sort((a, b) => (b.pubs / Math.max(.5, (now - b.t0) / 3600e3)) - (a.pubs / Math.max(.5, (now - a.t0) / 3600e3))).slice(0, 4);
+  const trending = computeTrending(items, now);
+  // Morning briefing: 10 stories, diversity across sections
+  const bcaps = { sports: 1, local: 1, science: 2, tech: 2, business: 2 }, bused = {}, brief = [];
+  for (const c of clusters) { if (brief.length >= 10) break; const k = c.cat; if ((bused[k] || 0) >= (bcaps[k] || 3)) continue; bused[k] = (bused[k] || 0) + 1; brief.push(c); }
+  return { items, clusters, byId, feature, topRest, top, developing, radar, trending, brief, shown, now };
+}
+</script>
+<script>
+'use strict';
+/* ---------------- 6. AI (optional — Anthropic Claude, key stays on this device) ---------------- */
+const AI_MODELS = [
+  ['claude-opus-5-5',   'Claude Opus 5.5 — best quality'],
+  ['claude-sonnet-5-5', 'Claude Sonnet 5.5 — faster, lower cost'],
+  ['claude-haiku-5-5',  'Claude Haiku 5.5 — fastest, lowest cost'],
+];
+const AI_SYSTEM = `You are the news assistant inside "Daily Brief", a personal news reader.
+You are given headlines and short publisher-written summaries (not full articles) for a story, sometimes from several publishers.
+Rules:
+- Base factual statements on the provided material (and the original article, if you fetched it). Never invent quotes, numbers, names, or events.
+- If the material does not cover something, say so plainly ("The available reports don't say…").
+- You may add brief, widely known background context, but label it as background.
+- Be neutral and concise. Plain text only; use "- " for bullet points and **bold** sparingly. No headings.`;
+
+function aiReady() { return !!(S.aiKey && S.aiKey.trim()); }
+function storyMaterial(it, cluster) {
+  const lines = [`PRIMARY STORY`, `Headline: ${it.title}`, `Publisher: ${it.pub}`, `Section: ${(CATS[it.cat] || {}).name || it.cat}`,
+    `Published: ${it.t ? new Date(it.t).toISOString() : 'unknown'}`, `Summary: ${it.desc || '(no summary provided)'}`, `URL: ${it.link || '(none)'}`];
+  const others = cluster ? cluster.items.filter(x => x.id !== it.id).slice(0, 8) : [];
+  if (others.length) {
+    lines.push('', 'RELATED COVERAGE FROM OTHER REPORTS');
+    others.forEach(o => lines.push(`- ${o.pub} (${o.t ? new Date(o.t).toISOString() : 'time unknown'}): ${o.title} — ${o.desc || ''}`));
+  }
+  return lines.join('\n');
+}
+async function callClaude(messages, { maxTokens = 4000, webFetch = false } = {}) {
+  if (!aiReady()) throw new Error('AI is not configured. Add an Anthropic API key in Settings → AI.');
+  const model = S.aiModel || 'claude-opus-5-5';
+  const headers = {
+    'content-type': 'application/json',
+    'x-api-key': S.aiKey.trim(),
+    'anthropic-version': '2026-10-21',
+    'anthropic-dangerous-direct-browser-access': 'true',
+  };
+  const body = { model, max_tokens: maxTokens, system: AI_SYSTEM, messages: messages.slice(), output_config: { effort: 'low' } };
+  if (model === 'claude-opus-5-5' || model === 'claude-sonnet-5-5') {
+    headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+    body.fallbacks = 'default';
+  }
+  if (webFetch && model !== 'claude-haiku-5-5') body.tools = [{ type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 1 }];
+  let text = '';
+  for (let turn = 0; turn < 3; turn++) {
+    const to = withTimeout(120000);
+    let r;
+    try { r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body), signal: to.signal }); }
+    catch (e) { throw new Error(e.name === 'AbortError' ? 'The AI request timed out.' : 'Could not reach the AI service. Check your connection.'); }
+    finally { to.done(); }
+    let j = null; try { j = await r.json(); } catch {}
+    if (!r.ok) {
+      const msg = (j && j.error && j.error.message) || ('HTTP ' + r.status);
+      if (r.status === 400 && body.fallbacks && /fallback|beta/i.test(msg)) { delete body.fallbacks; delete headers['anthropic-beta']; turn--; continue; } // older accounts: retry without refusal fallbacks
+      if (r.status === 401) throw new Error('The API key was rejected (401). Check it in Settings → AI.');
+      if (r.status === 429) throw new Error('Rate limit reached. Try again in a minute.');
+      if (r.status === 529 || r.status === 503) throw new Error('The AI service is busy right now. Try again shortly.');
+      throw new Error(msg);
+    }
+    if (j.stop_reason === 'refusal') throw new Error('The model declined to answer this request.');
+    text += (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    if (j.stop_reason === 'pause_turn') { body.messages = body.messages.concat([{ role: 'assistant', content: j.content }]); continue; }
+    if (j.stop_reason === 'max_tokens' && !text) throw new Error('The answer was cut off. Try again.');
+    return text.trim();
+  }
+  return text.trim();
+}
+const AI_CACHE_MAX = 60;
+function aiCacheGet(k) { const c = Store.get('ai', {}); return c[k] || null; }
+function aiCacheSet(k, v) { const c = Store.get('ai', {}); c[k] = { v, at: Date.now(), m: S.aiModel }; const keys = Object.keys(c).sort((a, b) => c[b].at - c[a].at); keys.slice(AI_CACHE_MAX).forEach(x => delete c[x]); Store.set('ai', c); }
+
+/* Tiny, safe Markdown-ish renderer: paragraphs, "- " bullets, **bold**. Input is escaped first. */
+function renderAiText(t) {
+  const lines = esc(t).split(/\n/);
+  let html = '', inList = false;
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  for (let ln of lines) {
+    const m = ln.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);
+    if (m) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(m[1])}</li>`; continue; }
+    if (inList) { html += '</ul>'; inList = false; }
+    if (ln.trim()) html += `<p>${inline(ln.trim())}</p>`;
+  }
+  if (inList) html += '</ul>';
+  return html;
+}
+
+/* ---------------- 7. Weather (Open-Meteo, free, no key) ---------------- */
+const WX = { 0:['Clear','☀️','🌙'], 1:['Mostly clear','🌤️','🌙'], 2:['Partly cloudy','⛅','☁️'], 3:['Cloudy','☁️','☁️'], 45:['Fog','🌫️','🌫️'], 48:['Fog','🌫️','🌫️'],
+  51:['Drizzle','🌦️','🌧️'], 53:['Drizzle','🌦️','🌧️'], 55:['Drizzle','🌧️','🌧️'], 56:['Freezing drizzle','🌧️','🌧️'], 57:['Freezing drizzle','🌧️','🌧️'],
+  61:['Light rain','🌦️','🌧️'], 63:['Rain','🌧️','🌧️'], 65:['Heavy rain','🌧️','🌧️'], 66:['Freezing rain','🌧️','🌧️'], 67:['Freezing rain','🌧️','🌧️'],
+  71:['Light snow','🌨️','🌨️'], 73:['Snow','🌨️','🌨️'], 75:['Heavy snow','❄️','❄️'], 77:['Snow grains','🌨️','🌨️'], 80:['Showers','🌦️','🌧️'], 81:['Showers','🌧️','🌧️'], 82:['Heavy showers','🌧️','🌧️'],
+  85:['Snow showers','🌨️','🌨️'], 86:['Snow showers','🌨️','🌨️'], 95:['Thunderstorm','⛈️','⛈️'], 96:['Thunderstorm','⛈️','⛈️'], 99:['Thunderstorm','⛈️','⛈️'] };
+function wxPlace() {
+  if (S.weather === 'here' && S.wxLat != null) return { lat: S.wxLat, lon: S.wxLon, name: 'Here' };
+  if (S.weather === 'bellevue') return { lat: 47.6101, lon: -122.2015, name: 'Bellevue' };
+  if (S.weather === 'redmond') return { lat: 47.674, lon: -122.1215, name: 'Redmond' };
+  return { lat: 47.6062, lon: -122.3321, name: 'Seattle' };
+}
+async function loadWeather(force) {
+  if (S.weather === 'off') return null;
+  const p = wxPlace(), key = `${p.lat.toFixed(2)},${p.lon.toFixed(2)},${S.wxUnit}`;
+  const c = Store.get('wx', null);
+  if (!force && c && c.key === key && Date.now() - c.at < 30 * 60000) return c;
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&temperature_unit=${S.wxUnit === 'C' ? 'celsius' : 'fahrenheit'}`;
+    const j = JSON.parse(await getText(u, { timeout: 8000 }));
+    const w = { key, at: Date.now(), name: p.name, temp: Math.round(j.current.temperature_2m), code: j.current.weather_code, day: !!j.current.is_day,
+      hi: j.daily ? Math.round(j.daily.temperature_2m_max[0]) : null, lo: j.daily ? Math.round(j.daily.temperature_2m_min[0]) : null };
+    Store.set('wx', w); return w;
+  } catch { return c && c.key === key ? c : null; }
+}
+function wxHtml(w) {
+  if (!w) return '';
+  const d = WX[w.code] || ['', '🌡️', '🌡️'];
+  const stale = Date.now() - w.at > 3 * 3600e3;
+  return `<span class="wx" title="${esc(d[0])}${w.hi != null ? ` · H ${w.hi}° L ${w.lo}°` : ''}${stale ? ' · not current' : ''}">${w.day ? d[1] : d[2]} <b>${w.temp}°</b> ${esc(w.name)}</span>`;
+}
+</script>
+<script>
+'use strict';
+/* ---------------- 8. UI ---------------- */
+const State = {
+  items: [], fetchedAt: null, status: {}, an: null, refreshing: false, failed: false, demo: false,
+  route: { view: 'home', param: '' }, sub: {}, sort: {}, more: {}, savedTab: 'saved', searchCat: 'all', q: '', wx: null,
+  scrollPos: {}, readerPushed: false, readerId: null, chats: {},
+};
+const main = $('#main');
+
+/* ---------- small renderers ---------- */
+const catColor = c => (CATS[c] || { color: 'var(--c-demo)' }).color;
+const catShort = c => (CATS[c] || { short: 'Demo' }).short;
+const shortPub = p => p.replace(/^The /, '');
+function imgTag(src, eager) { return `<img src="${esc(src)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimgerr');this.remove()">`; }
+function leadFor(c, cat) { if (!cat || c.lead.cat === cat) return c.lead; return c.items.filter(i => i.cat === cat).sort((a, b) => itemQuality(b) - itemQuality(a))[0] || c.lead; }
+function kickerHtml(c, it, o = {}) {
+  const sub = (it.sub || []).find(s => s !== o.hideSub);
+  const dev = c && c.pubs >= 3 && c.t && (State.an.now - c.t) < 6 * 3600e3;
+  return `<div class="kicker"><span>${esc(catShort(it.cat))}</span>${sub ? `<span class="sep">·</span><span>${esc(sub)}</span>` : ''}${dev && !o.noLive ? `<span class="sep">·</span><span class="live">Developing</span>` : ''}</div>`;
+}
+function metaHtml(it, c, o = {}) {
+  return `<div class="meta"><span class="pub">${esc(it.pub)}</span>${it.t ? `<span class="dot"></span><time datetime="${new Date(it.t).toISOString()}">${ago(it.t)}</time>` : ''}${c && c.pubs > 1 && !o.noSrcs ? `<span class="srcs">${icon('layers', 'xs')}${c.pubs} sources</span>` : ''}${it.demo ? '<span class="badge-demo">DEMO</span>' : ''}</div>`;
+}
+function actionsHtml(it) {
+  const saved = Lib.has('saved', it.id);
+  return `<div class="row-actions">${it.link ? `<a class="orig" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Read at ${esc(shortPub(it.pub))}${icon('ext', 'xs')}</a>` : ''}
+    <button class="iconbtn ${saved ? 'on' : ''}" data-act="save" data-id="${it.id}" aria-label="${saved ? 'Remove from saved' : 'Save'}">${icon(saved ? 'bookmark-f' : 'bookmark', 'sm')}</button>
+    <button class="iconbtn" data-act="share" data-id="${it.id}" aria-label="Share">${icon('share', 'sm')}</button>
+    <button class="iconbtn" data-act="more" data-id="${it.id}" aria-label="More options">${icon('more', 'sm')}</button></div>`;
+}
+function cardFeature(c, o = {}) {
+  const it = leadFor(c, o.cat), img = it.img || c.img;
+  return `<article class="feature tap ${img ? '' : 'noimg'} ${Lib.read.has(it.id) ? 'is-read' : ''}" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}">
+    ${img ? `<div class="media">${imgTag(img, true)}</div>` : ''}
+    <div class="body">${kickerHtml(c, it, o)}<h2 class="hl">${esc(it.title)}</h2>${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${metaHtml(it, c)}${actionsHtml(it)}</div></article>`;
+}
+function cardRow(c, o = {}) {
+  const it = leadFor(c, o.cat), img = o.thumb === false ? '' : (it.img || c.img);
+  return `<article class="row tap ${Lib.read.has(it.id) ? 'is-read' : ''}" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}">
+    <div class="txt">${kickerHtml(c, it, o)}<h3 class="hl">${esc(it.title)}</h3>${o.desc !== false && it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${metaHtml(it, c)}</div>
+    ${img ? `<div class="thumb">${imgTag(img)}</div>` : ''}${o.actions ? actionsHtml(it) : ''}</article>`;
+}
+function cardCompact(c, n) {
+  const it = c.lead || c;
+  return `<article class="crow tap ${n ? 'numbered' : ''} ${Lib.read.has(it.id) ? 'is-read' : ''}" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}">
+    ${n ? `<span class="num">${n}</span>` : ''}<div class="txt"><h3 class="hl">${esc(it.title)}</h3>${metaHtml(it, c.lead ? c : null)}</div></article>`;
+}
+function cardCluster(c) {
+  const it = c.lead, others = c.persp.filter(x => x.id !== it.id).slice(0, 3);
+  const bars = Math.min(8, c.pubs);
+  return `<article class="cluster tap" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}">
+    <div class="kicker"><span class="live">Developing</span><span class="sep">·</span><span>${esc(catShort(c.cat))}</span><span class="sep">·</span><span>${c.pubs} publishers</span></div>
+    <h3 class="hl">${esc(it.title)}</h3>
+    <div class="cover-bar" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i class="${i < bars ? '' : 'off'}"></i>`).join('')}</div>
+    <div class="persp">${[it, ...others].map(x => `<div class="persp-row"><span class="p">${esc(shortPub(x.pub))}</span><span class="t">${esc(x.title)}<span class="tm">${x.t ? ago(x.t) : ''}</span></span></div>`).join('')}</div>
+  </article>`;
+}
+function radarRow(c) {
+  const it = c.lead, mins = Math.max(1, Math.round((State.an.now - c.t0) / 60000));
+  const span = mins < 60 ? `${mins} min` : `${Math.round(mins / 60)} hr`;
+  return `<article class="radar-row tap" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}">
+    <span class="radar-ic">${icon('radar', 'sm')}</span>
+    <div><div class="kicker"><span>${esc(catShort(c.cat))}</span><span class="sep">·</span><span style="color:var(--accent)">${c.pubs} sources in ${span}</span></div>
+    <h3 class="hl">${esc(it.title)}</h3>${metaHtml(it, null)}</div></article>`;
+}
+function secHead(title, ic, moreHref, moreLabel = 'See all') {
+  return `<div class="sec-h"><h2>${ic ? icon(ic) : ''}${esc(title)}</h2>${moreHref ? `<a class="more" href="${moreHref}">${moreLabel}</a>` : ''}</div>`;
+}
+function catChips(active, sticky) {
+  const chips = CAT_ORDER.map(k => `<a class="chip tap ${k === active ? 'on' : ''}" href="#/c/${k}" style="--cat:${CATS[k].color}"><span class="cdot"></span>${CATS[k].short}</a>`).join('');
+  return sticky ? `<div class="sticky-chips"><nav class="chips" aria-label="Sections">${chips}</nav></div>` : `<nav class="chips" aria-label="Sections">${chips}</nav>`;
+}
+function skeleton(n = 4) {
+  return `<div class="feature" aria-hidden="true"><div class="media sk" style="border-radius:0"></div><div class="body"><div class="sk" style="height:12px;width:30%"></div><div class="sk" style="height:24px;margin-top:12px"></div><div class="sk" style="height:24px;width:70%;margin-top:8px"></div><div class="sk" style="height:14px;width:50%;margin-top:14px"></div></div></div>
+  <div class="group" style="margin-top:12px" aria-hidden="true">${Array.from({ length: n }, () => `<div class="row"><div><div class="sk" style="height:11px;width:25%"></div><div class="sk" style="height:18px;margin-top:10px"></div><div class="sk" style="height:18px;width:60%;margin-top:6px"></div></div><div class="thumb sk"></div></div>`).join('')}</div>`;
+}
+function statusBanner() {
+  if (State.demo) return `<div class="banner demo">${icon('info')}<div><b>Demo mode — these are sample stories, not real news.</b> They exist only to preview the layout. <button data-act="exit-demo">Exit demo</button></div></div>`;
+  if (!navigator.onLine && State.fetchedAt) return `<div class="banner">${icon('offline')}<div><b>You're offline.</b> Showing headlines saved at ${esc(fullTime(State.fetchedAt))}. They may be out of date.</div></div>`;
+  if (State.failed && State.fetchedAt) return `<div class="banner">${icon('warn')}<div><b>Couldn't reach the news sources.</b> Showing headlines saved at ${esc(fullTime(State.fetchedAt))} — they may be out of date. <button data-act="refresh">Try again</button></div></div>`;
+  if (State.fetchedAt && Date.now() - State.fetchedAt > 3 * 3600e3 && !State.refreshing) return `<div class="banner">${icon('clock')}<div>These headlines were last updated ${esc(fullTime(State.fetchedAt))}. <button data-act="refresh">Refresh now</button></div></div>`;
+  return '';
+}
+function footHtml() {
+  const st = Object.values(State.status), ok = st.filter(s => s.ok).length, bad = st.filter(s => !s.ok).length;
+  return `<p class="foot">${State.fetchedAt ? `Last updated ${esc(fullTime(State.fetchedAt))}` : 'Not updated yet'}${st.length ? ` · ${ok} of ${st.length} sources responded` : ''}${bad ? ` · <button data-act="go-sources">details</button>` : ''}<br>Headlines and summaries link to the original publishers.<br>No ads. No tracking. Ever.</p>`;
+}
+function emptyState() {
+  if (State.refreshing) return skeleton(5);
+  const offline = !navigator.onLine;
+  return `<div class="empty">${`<div class="big">${icon(offline ? 'offline' : 'compass')}</div>`}
+    <h3>${offline ? "You're offline" : 'No headlines yet'}</h3>
+    <p>${offline ? "Daily Brief hasn't saved any headlines on this device yet. Connect to the internet and pull down to refresh." : "Daily Brief couldn't load any stories. Check your connection, or open Settings → News sources to see what happened."}</p>
+    <div class="btns"><button class="btn primary" data-act="refresh">${icon('refresh', 'sm')}Try again</button><button class="btn" data-act="demo">Preview with demo stories</button></div></div>`;
+}
+
+/* ---------- Home ---------- */
+function dayPart() { const g = greeting().replace('Good ', ''); return g[0].toUpperCase() + g.slice(1); }
+function greeting() { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+function viewHome() {
+  const an = State.an, now = new Date();
+  let h = `<div class="mast"><div class="mast-logo">Daily Brief<span class="dot"></span></div>
+    <div class="mast-row"><div><div class="mast-date">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div><div class="mast-greet">${greeting()}</div></div><span id="wxSlot">${wxHtml(State.wx)}</span></div></div>`;
+  h += statusBanner();
+  if (!an || !an.clusters.length) return h + `<div style="margin-top:16px">${emptyState()}</div>`;
+  const mins = Math.max(1, Math.round(an.brief.reduce((s, c) => s + readSecs(c.lead.title + ' ' + c.lead.desc), 0) / 60 + 1));
+  h += `<button class="brief-cta tap" data-act="go-brief"><span class="cup">${icon('coffee')}</span><span><b>Your ${dayPart()} Briefing</b><span>${an.brief.length} stories that matter · about ${mins} min</span></span><svg class="ico go"><use href="#i-right"/></svg></button>`;
+  h += `<div class="sec" style="margin-top:18px">${catChips('')}</div>`;
+
+  const shown = new Set();
+  const mark = c => shown.add(c.id);
+  // Top stories
+  h += `<section class="sec">${secHead("Today's Top Stories", '')}`;
+  if (an.feature) { h += cardFeature(an.feature); mark(an.feature); }
+  const rest = an.topRest.slice(0, 7); rest.forEach(mark);
+  if (rest.length) h += `<div class="group" style="margin-top:12px">${rest.map(c => cardRow(c, { actions: true })).join('')}</div>`;
+  h += `</section>`;
+  // Trending
+  if (an.trending.length) h += `<section class="sec">${secHead('Trending Now', 'flame')}<div class="chips">${an.trending.map((t, i) => `<button class="chip trend tap" data-act="trend" data-q="${esc(t.label)}"><span class="rank">${i + 1}</span>${esc(t.label)}<span class="n">${t.pubs}</span></button>`).join('')}</div></section>`;
+  // Radar
+  if (an.radar.length) h += `<section class="sec">${secHead('News Radar', 'radar')}<p class="sec-sub">Stories suddenly being picked up by several newsrooms.</p><div class="group">${an.radar.map(radarRow).join('')}</div></section>`;
+  // Daily mix
+  const per = S.homeCount >= 30 ? 2 : 1;
+  const mixBlocks = [];
+  for (const cat of CAT_ORDER.filter(k => S.mixCats.includes(k))) {
+    const list = an.clusters.filter(c => c.cat === cat && !shown.has(c.id)).slice(0, per);
+    if (!list.length) continue;
+    list.forEach(mark);
+    mixBlocks.push(`<div class="group" style="--cat:${CATS[cat].color}"><div class="mix-h"><div class="kicker"><span class="cdot" style="width:8px;height:8px;border-radius:50%;background:var(--cat)"></span>${CATS[cat].name}</div><a class="more" href="#/c/${cat}">More</a></div>${list.map((c, i) => cardRow(c, { desc: i === 0, thumb: i === 0 })).join('')}</div>`);
+  }
+  if (mixBlocks.length) h += `<section class="sec">${secHead('Your Daily Mix', 'mix')}<div class="grid2">${mixBlocks.join('')}</div></section>`;
+  // Developing
+  if (an.developing.length) h += `<section class="sec">${secHead('Developing Stories', 'layers')}<p class="sec-sub">Events several publishers are actively reporting — tap to compare coverage.</p><div class="grid2">${an.developing.map(c => `<div class="group">${cardCluster(c)}</div>`).join('')}</div></section>`;
+  // More headlines
+  const remaining = Math.max(0, S.homeCount - shown.size);
+  const more = an.clusters.filter(c => !shown.has(c.id)).slice(0, remaining);
+  if (more.length) h += `<section class="sec">${secHead('More Headlines', 'list')}<div class="group">${more.map(c => cardCompact(c)).join('')}</div></section>`;
+  h += footHtml();
+  return h;
+}
+
+/* ---------- Category ---------- */
+function viewCat(cat) {
+  if (!CATS[cat]) cat = 'world';
+  const an = State.an, sub = State.sub[cat] || '', sort = State.sort[cat] || 'top';
+  let h = `<div class="page-h" style="--cat:${CATS[cat].color}"><h1>${CATS[cat].name}</h1><p>${State.fetchedAt ? 'Updated ' + esc(ago(State.fetchedAt).toLowerCase().replace('just now', 'just now')) : ''}</p></div>`;
+  h += catChips(cat, true);
+  h += statusBanner();
+  if (!an || !an.clusters.length) return h + `<div style="margin-top:16px">${emptyState()}</div>`;
+  let list = an.clusters.filter(c => c.cats.includes(cat));
+  const counts = {}; list.forEach(c => c.items.filter(i => i.cat === cat).flatMap(i => i.sub).forEach(s => counts[s] = (counts[s] || 0) + 1));
+  const subs = (SUBTOPICS[cat] || []).map(s => s[0]).filter(s => counts[s]);
+  if (subs.length) h += `<div class="sub-chips" style="--cat:${CATS[cat].color}"><div class="chips"><button class="chip tap ${!sub ? 'on' : ''}" data-act="sub" data-cat="${cat}" data-v="">All</button>${subs.map(s => `<button class="chip tap ${sub === s ? 'on' : ''}" data-act="sub" data-cat="${cat}" data-v="${esc(s)}">${esc(s)}<span class="n">${counts[s]}</span></button>`).join('')}</div></div>`;
+  h += `<div class="seg" style="margin-top:12px" role="tablist"><button class="${sort === 'top' ? 'on' : ''}" data-act="sort" data-cat="${cat}" data-v="top">Top</button><button class="${sort === 'latest' ? 'on' : ''}" data-act="sort" data-cat="${cat}" data-v="latest">Latest</button></div>`;
+  if (sub) list = list.filter(c => c.items.some(i => i.cat === cat && i.sub.includes(sub)));
+  if (sort === 'latest') list = list.slice().sort((a, b) => (b.t || 0) - (a.t || 0));
+  const limit = State.more[cat] || S.catCount;
+  const total = list.length; list = list.slice(0, limit);
+  if (!list.length) return h + `<div class="empty"><div class="big">${icon('search')}</div><h3>Nothing here right now</h3><p>No current ${esc(sub || CATS[cat].short)} stories. Try another topic or refresh.</p></div>` + footHtml();
+  const o = { cat, hideSub: sub };
+  const [first, ...rest] = list;
+  h += `<div style="margin-top:14px">${sort === 'top' ? cardFeature(first, o) : ''}</div>`;
+  const rows = sort === 'top' ? rest : list;
+  if (rows.length) h += `<div class="group" style="margin-top:12px">${rows.map(c => cardRow(c, o)).join('')}</div>`;
+  if (total > limit) h += `<button class="btn block showmore" data-act="showmore" data-cat="${cat}">Show more (${total - limit})</button>`;
+  h += footHtml();
+  return h;
+}
+
+/* ---------- Saved & Reading List ---------- */
+function savedRow(x, list) {
+  const done = list === 'later' && x.done;
+  return `<article class="row tap ${done ? 'is-read' : ''}" data-open="${x.id}" tabindex="0" role="button" style="--cat:${catColor(x.cat)}">
+    <div class="txt"><div class="kicker"><span>${esc(catShort(x.cat))}</span>${done ? '<span class="sep">·</span><span style="color:var(--ok)">Finished</span>' : ''}</div>
+    <h3 class="hl">${esc(x.title)}</h3>${metaHtml(x, null)}</div>
+    ${x.img ? `<div class="thumb">${imgTag(x.img)}</div>` : ''}
+    <div class="row-actions">${x.link ? `<a class="orig" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Read at ${esc(shortPub(x.pub))}${icon('ext', 'xs')}</a>` : ''}
+    ${list === 'later' ? `<button class="iconbtn ${done ? 'on' : ''}" data-act="toggle-done" data-id="${x.id}" aria-label="${done ? 'Mark as unread' : 'Mark as finished'}">${icon('check', 'sm')}</button>` : ''}
+    <button class="iconbtn" data-act="share" data-id="${x.id}" aria-label="Share">${icon('share', 'sm')}</button>
+    <button class="iconbtn" data-act="remove" data-list="${list}" data-id="${x.id}" aria-label="Remove">${icon('trash', 'sm')}</button></div></article>`;
+}
+function viewSaved() {
+  const tab = State.savedTab;
+  const list = Lib[tab === 'later' ? 'later' : 'saved'];
+  let h = `<div class="page-h"><h1>Saved</h1><p>Stored on this device — available offline.</p></div>`;
+  h += `<div class="seg" style="margin-top:12px"><button class="${tab === 'saved' ? 'on' : ''}" data-act="savedtab" data-v="saved">Saved · ${Lib.saved.length}</button><button class="${tab === 'later' ? 'on' : ''}" data-act="savedtab" data-v="later">Reading List · ${Lib.later.filter(x => !x.done).length}</button></div>`;
+  if (!list.length) {
+    h += tab === 'saved'
+      ? `<div class="empty"><div class="big">${icon('bookmark')}</div><h3>Nothing saved yet</h3><p>Tap the bookmark on any story to keep it here. Saved stories stay on your iPhone, even offline.</p></div>`
+      : `<div class="empty"><div class="big">${icon('glasses')}</div><h3>Your reading list is empty</h3><p>Add stories you want to come back to with <b>Read Later</b> in a story's options. Tick them off when you're done.</p></div>`;
+    return h;
+  }
+  const sorted = tab === 'later' ? list.slice().sort((a, b) => (!!a.done - !!b.done) || b.addedAt - a.addedAt) : list;
+  h += `<div class="group" style="margin-top:14px">${sorted.map(x => savedRow(x, tab === 'later' ? 'later' : 'saved')).join('')}</div>`;
+  if (tab === 'later' && list.some(x => x.done)) h += `<button class="btn block ghost showmore" data-act="clear-done">Remove finished stories</button>`;
+  return h;
+}
+
+/* ---------- Search ---------- */
+function highlight(text, words) {
+  let s = esc(text);
+  words.forEach(w => { if (w.length < 2) return; s = s.replace(new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+  return s;
+}
+function viewSearch() {
+  const q = State.q;
+  let h = `<div class="page-h"><h1>Search</h1></div>
+    <form class="search-box" data-form="search" role="search">${icon('search', 'sm')}<input id="q" type="search" enterkeyhint="search" placeholder="Headlines, topics, publishers…" value="${esc(q)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search news"><button type="button" class="iconbtn" data-act="clearq" aria-label="Clear" style="${q ? '' : 'visibility:hidden'}">${icon('x', 'sm')}</button></form>
+    <div class="chips" style="margin-top:12px"><button class="chip tap ${State.searchCat === 'all' ? 'on' : ''}" data-act="scat" data-v="all">All</button>${CAT_ORDER.map(k => `<button class="chip tap ${State.searchCat === k ? 'on' : ''}" data-act="scat" data-v="${k}" style="--cat:${CATS[k].color}"><span class="cdot"></span>${CATS[k].short}</button>`).join('')}</div>
+    <div id="results">${searchResults()}</div>`;
+  return h;
+}
+function searchResults() {
+  const q = State.q.trim();
+  const an = State.an;
+  if (!q) {
+    const recent = Store.get('recentq', []);
+    let h = '';
+    if (recent.length) h += `<section class="sec">${secHead('Recent', 'clock')}<div class="chips">${recent.map(r => `<button class="chip tap" data-act="trend" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div></section>`;
+    if (an && an.trending.length) h += `<section class="sec">${secHead('Trending Now', 'flame')}<div class="chips">${an.trending.map((t, i) => `<button class="chip trend tap" data-act="trend" data-q="${esc(t.label)}"><span class="rank">${i + 1}</span>${esc(t.label)}</button>`).join('')}</div></section>`;
+    return h || `<div class="empty"><div class="big">${icon('search')}</div><h3>Search the news</h3><p>Search headlines, summaries, publishers and sections — including your saved stories.</p></div>`;
+  }
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const match = it => { const hay = `${it.title} ${it.desc} ${it.pub} ${(CATS[it.cat] || {}).name || ''} ${(it.sub || []).join(' ')}`.toLowerCase(); return words.every(w => hay.includes(w)) && (State.searchCat === 'all' || it.cat === State.searchCat); };
+  const seen = new Set(), res = [];
+  if (an) for (const c of an.clusters) { const hit = c.items.find(match); if (hit) { res.push({ it: hit, c }); c.items.forEach(i => seen.add(i.id)); } }
+  [...Lib.saved, ...Lib.later].forEach(x => { if (!seen.has(x.id) && match(x)) { seen.add(x.id); res.push({ it: x, c: null, saved: true }); } });
+  res.sort((a, b) => (b.it.title.toLowerCase().includes(words[0]) - a.it.title.toLowerCase().includes(words[0])) || ((b.c ? b.c.score : 0) - (a.c ? a.c.score : 0)));
+  if (!res.length) return `<div class="empty"><div class="big">${icon('search')}</div><h3>No matches</h3><p>Nothing in the current headlines matches “${esc(q)}”. Try fewer words or another section.</p></div>`;
+  return `<p class="sec-sub" style="margin:16px 2px 10px">${res.length} result${res.length === 1 ? '' : 's'}</p><div class="group">${res.slice(0, 80).map(({ it, c, saved }) => `<article class="row tap" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}"><div class="txt"><div class="kicker"><span>${esc(catShort(it.cat))}</span>${saved ? '<span class="sep">·</span><span>Saved</span>' : ''}</div><h3 class="hl">${highlight(it.title, words)}</h3>${it.desc ? `<p class="desc">${highlight(it.desc, words)}</p>` : ''}${metaHtml(it, c)}</div>${it.img ? `<div class="thumb">${imgTag(it.img)}</div>` : ''}</article>`).join('')}</div>`;
+}
+
+/* ---------- Morning briefing ---------- */
+function viewBriefing() {
+  const an = State.an;
+  const part = dayPart();
+  let h = `<div class="brief-h"><div class="kicker">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div><h1>Your ${part} Briefing</h1>`;
+  if (!an || !an.brief.length) return h + `</div>` + statusBanner() + emptyState();
+  const secs = an.brief.reduce((s, c) => s + readSecs(c.lead.title + ' ' + c.lead.desc), 0);
+  h += `<p>The ${an.brief.length} stories that matter most right now · about ${Math.max(1, Math.round(secs / 60 + 1))} min${State.fetchedAt ? ` · updated ${esc(clockTime(State.fetchedAt))}` : ''}</p></div>`;
+  h += statusBanner();
+  h += `<div class="ai-box" style="margin-top:16px">${aiReady()
+    ? `<div class="ai-btns"><button class="btn" data-act="ai-brief">${icon('sparkle', 'sm')}Write my AI briefing</button></div><div class="ai-out" id="aiBrief">${(() => { const c = aiCacheGet('brief:' + an.brief.map(c => c.lead.id).join(',')); return c ? renderAiText(c.v) : ''; })()}</div><div class="ai-foot">Written by AI from the headlines and summaries below. It can make mistakes — check the original reporting.</div>`
+    : `<div class="ai-off">${icon('sparkle', 'sm')} Want a written briefing? AI is optional and not configured. <button data-act="go-ai">Set up AI in Settings</button></div>`}</div>`;
+  h += `<div class="group" style="margin-top:14px">${an.brief.map((c, i) => { const it = c.lead; return `<article class="bitem tap ${Lib.read.has(it.id) ? 'is-read' : ''}" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}"><span class="n">${i + 1}</span><div>${kickerHtml(c, it)}<h3 class="hl">${esc(it.title)}</h3>${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${metaHtml(it, c)}</div></article>`; }).join('')}</div>`;
+  h += `<div class="done"><div class="check">${icon('check')}</div><h3>You're caught up.</h3><p>That's the briefing. Enjoy your day.</p><div class="btns"><a class="btn" href="#/home">Back to Home</a></div></div>`;
+  return h;
+}
+
+/* ---------- Settings ---------- */
+function sw(key, on, extra = '') { return `<input type="checkbox" class="sw" data-s="${key}" ${on ? 'checked' : ''} ${extra}>`; }
+function sel(key, val, opts) { return `<select data-s="${key}" aria-label="${key}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`; }
+function viewSettings() {
+  const st = State.status;
+  const okN = Object.values(st).filter(s => s.ok).length, totN = Object.keys(st).length;
+  const kb = Math.round(Store.size() / 1024);
+  let h = `<div class="page-h"><h1>Settings</h1><p>Everything is stored only on this device.</p></div>`;
+  h += `<div class="set-h">Appearance</div><div class="set">
+    <div class="srow"><span class="lbl">Theme</span><div class="seg" style="min-width:220px">${['system', 'light', 'dark'].map(t => `<button class="${S.theme === t ? 'on' : ''}" data-act="theme" data-v="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+    <div class="srow"><span class="lbl">Text size<small>Headlines and story text</small></span><div class="stepper"><button data-act="scale" data-v="-1" aria-label="Smaller text">−</button><span id="scaleVal">${Math.round(S.scale * 100)}%</span><button data-act="scale" data-v="1" aria-label="Larger text">+</button></div></div></div>`;
+  h += `<div class="set-h">Your news</div><div class="set">
+    <div class="srow col"><span class="lbl">Preferred sections<small>Shown in Your Daily Mix and favoured in Top Stories</small></span><div class="chips" style="margin:10px 0 2px;padding:0;flex-wrap:wrap;overflow:visible">${CAT_ORDER.map(k => `<button class="chip tap ${S.mixCats.includes(k) ? 'on' : ''}" data-act="mixcat" data-v="${k}">${CATS[k].short}</button>`).join('')}</div></div>
+    <div class="srow"><span class="lbl">Stories on Home</span>${sel('homeCount', S.homeCount, [[20, '20 — quickest'], [30, '30'], [40, '40'], [50, '50']])}</div>
+    <div class="srow"><span class="lbl">Stories per section</span>${sel('catCount', S.catCount, [[20, '20'], [40, '40'], [60, '60'], [100, '100']])}</div>
+    <div class="srow"><span class="lbl">Automatic refresh</span>${sel('refreshMin', S.refreshMin, [[0, 'Off'], [15, 'Every 15 min'], [30, 'Every 30 min'], [60, 'Every hour'], [120, 'Every 2 hours']])}</div></div>`;
+  // Hidden
+  h += `<div class="set-h">Hidden topics &amp; publishers</div><div class="set"><div class="srow col"><span class="lbl">Hidden topics<small>Stories mentioning these words are left out</small></span>
+    <div style="margin-top:8px">${S.hiddenTopics.length ? S.hiddenTopics.map(t => `<span class="tag">${esc(t)}<button data-act="unhide-topic" data-v="${esc(t)}" aria-label="Show ${esc(t)} again">${icon('x', 'xs')}</button></span>`).join('') : '<span class="val">None</span>'}</div>
+    <form class="addrow" data-form="hide-topic"><input name="t" placeholder="Add a topic, e.g. celebrity" autocomplete="off" aria-label="Topic to hide"><button class="btn" type="submit">Hide</button></form></div>
+    <div class="srow col"><span class="lbl">Hidden publishers</span><div style="margin-top:8px">${S.hiddenPubs.length ? S.hiddenPubs.map(t => `<span class="tag">${esc(t)}<button data-act="unhide-pub" data-v="${esc(t)}" aria-label="Show ${esc(t)} again">${icon('x', 'xs')}</button></span>`).join('') : '<span class="val">None — use a story\'s ••• menu to hide a publisher</span>'}</div></div></div>`;
+  // Publishers
+  h += `<div class="set-h">Publishers</div><p class="set-f" style="margin-top:-2px;margin-bottom:8px">Switch feeds on or off. Star your preferred publishers to give them a boost.</p>`;
+  for (const cat of CAT_ORDER) {
+    const srcs = SOURCES.filter(s => s.cat === cat);
+    const on = srcs.filter(s => !S.disabled.includes(s.id)).length;
+    h += `<details class="set" style="margin-top:8px"><summary class="srow"><span class="lbl">${CATS[cat].name}<small>${on} of ${srcs.length} feeds on</small></span><svg class="ico sm chev"><use href="#i-right"/></svg></summary>
+      ${srcs.map(s => { const ss = st[s.id]; return `<div class="srow srcrow"><button class="star ${S.favorites.includes(s.pub) ? 'on' : ''}" data-act="fav" data-v="${esc(s.pub)}" aria-label="Prefer ${esc(s.pub)}">${icon('star', 'sm')}</button><span class="lbl">${esc(s.pub)}${s.sub ? ' · ' + esc(s.sub) : ''}<small>${ss ? (ss.ok ? `<span class="stat ok">${ss.n} stories · ${ss.via === 'rss2json' ? 'via relay' : ss.via === 'worker' ? 'via Worker' : 'direct'}</span>` : `<span class="stat ${ss.err === RELAY_WAIT ? 'warn' : 'bad'}">${esc(ss.err)}</span>`) : (S.disabled.includes(s.id) ? 'Off' : '<span class="stat">Not loaded yet</span>')}</small></span>${sw('src:' + s.id, !S.disabled.includes(s.id), `aria-label="${esc(s.pub)} feed"`)}</div>`; }).join('')}</details>`;
+  }
+  // Connection
+  h += `<div class="set-h" id="sources">News sources &amp; connection</div><div class="set">
+    <div class="srow"><span class="lbl">Status<small>${totN ? `${okN} of ${totN} feeds responded${State.fetchedAt ? ' · ' + esc(fullTime(State.fetchedAt)) : ''}` : 'Not refreshed yet'}</small></span><span class="stat ${totN && okN === totN ? 'ok' : okN ? 'warn' : 'bad'}">${totN && okN === totN ? 'All good' : okN ? 'Partial' : 'Offline'}</span></div>
+    <div class="srow"><span class="lbl">Free relay for blocked feeds<small>Uses rss2json.com for publishers that block browsers</small></span>${sw('useRelay', S.useRelay)}</div>
+    <div class="srow col"><span class="lbl">rss2json API key<small>Optional, free account at rss2json.com — lifts the relay's new-feed limit</small></span><form class="addrow" data-form="key" data-k="rss2jsonKey"><input name="k" type="password" placeholder="${S.rss2jsonKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="rss2json API key"><button class="btn" type="submit">${S.rss2jsonKey ? 'Replace' : 'Save'}</button></form>${S.rss2jsonKey ? `<button class="btn ghost" data-act="clear-key" data-k="rss2jsonKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div>
+    <div class="srow col"><span class="lbl">Cloudflare Worker URL<small>Optional — faster, more reliable, private. See README.</small></span><form class="addrow" data-form="worker"><input name="u" type="url" inputmode="url" placeholder="https://daily-brief.yourname.workers.dev" value="${esc(S.workerUrl)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Worker URL"><button class="btn" type="submit">Save</button></form><div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" data-act="test-worker" style="padding:0">Test Worker</button></div></div>
+    <div class="srow col"><span class="lbl">The Guardian API key<small>Optional, free from open-platform.theguardian.com</small></span><form class="addrow" data-form="key" data-k="guardianKey"><input name="k" type="password" placeholder="${S.guardianKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="Guardian API key"><button class="btn" type="submit">${S.guardianKey ? 'Replace' : 'Save'}</button></form>${S.guardianKey ? `<button class="btn ghost" data-act="clear-key" data-k="guardianKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div>
+    <div class="srow col"><span class="lbl">GNews API key<small>Optional, free tier at gnews.io (100 requests/day; used at most hourly)</small></span><form class="addrow" data-form="key" data-k="gnewsKey"><input name="k" type="password" placeholder="${S.gnewsKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="GNews API key"><button class="btn" type="submit">${S.gnewsKey ? 'Replace' : 'Save'}</button></form>${S.gnewsKey ? `<button class="btn ghost" data-act="clear-key" data-k="gnewsKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div></div>
+    <p class="set-f">Most publishers' feeds load straight into your browser. A few block that, so Daily Brief asks a relay to fetch the public RSS feed for it. The relay only sees which public feed is requested — never your saved stories or settings.</p>`;
+  // AI
+  h += `<div class="set-h">AI (optional)</div><div class="set">
+    <div class="srow"><span class="lbl">Status<small>${aiReady() ? 'Key saved on this device' : 'Not configured — AI features are hidden'}</small></span><span class="stat ${aiReady() ? 'ok' : ''}">${aiReady() ? 'Ready' : 'Off'}</span></div>
+    <div class="srow col"><span class="lbl">Anthropic API key<small>From console.anthropic.com → API Keys. Pay-as-you-go; typically a fraction of a cent to a few cents per request.</small></span><form class="addrow" data-form="key" data-k="aiKey"><input name="k" type="password" placeholder="${S.aiKey ? '•••••••• saved' : 'sk-ant-…'}" autocomplete="off" aria-label="Anthropic API key"><button class="btn" type="submit">${S.aiKey ? 'Replace' : 'Save'}</button></form>${S.aiKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px;gap:16px"><button class="btn ghost" data-act="test-ai" style="padding:0">Test key</button><button class="btn ghost" data-act="clear-key" data-k="aiKey" style="padding:0">Remove key</button></div>` : ''}</div>
+    <div class="srow"><span class="lbl">Model</span>${sel('aiModel', S.aiModel, AI_MODELS)}</div>
+    <div class="srow"><span class="lbl">Let AI read the original article<small>Uses web fetch (not with Haiku). Better answers, more tokens.</small></span>${sw('aiWebFetch', S.aiWebFetch)}</div></div>
+    <p class="set-f">Your key is stored only in this browser's local storage and is sent only to api.anthropic.com. It is never part of the app's code or GitHub repository. Anyone with access to this unlocked device could use it.</p>`;
+  // Weather
+  h += `<div class="set-h">Weather</div><div class="set">
+    <div class="srow"><span class="lbl">Location</span>${sel('weather', S.weather, [['off', 'Off'], ['seattle', 'Seattle'], ['bellevue', 'Bellevue'], ['redmond', 'Redmond'], ['here', 'My current location']])}</div>
+    <div class="srow"><span class="lbl">Units</span><div class="seg" style="min-width:120px">${['F', 'C'].map(u => `<button class="${S.wxUnit === u ? 'on' : ''}" data-act="wxunit" data-v="${u}">°${u}</button>`).join('')}</div></div></div><p class="set-f">Weather from Open-Meteo (free, no key).</p>`;
+  // Data
+  h += `<div class="set-h">Data</div><div class="set">
+    <div class="srow"><span class="lbl">Storage used</span><span class="val">${kb} KB</span></div>
+    <button class="srow btnrow" data-act="clear-cache">Clear cached headlines</button>
+    <button class="srow btnrow danger" data-act="reset">Reset preferences…</button></div>
+    <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept.</p>`;
+  h += `<div class="set-h">About</div><div class="set"><button class="srow" data-act="help" style="width:100%;text-align:left"><span class="lbl">Controls &amp; shortcuts</span>${icon('help', 'sm')}</button><div class="srow"><span class="lbl">Version</span><span class="val">${APP_VERSION}</span></div></div>
+    <p class="foot">Daily Brief shows headlines and short summaries supplied by each publisher's public feed and links to the original article. No ads, no sponsored stories, no tracking.</p>`;
+  return h;
+}
+</script>
+<script>
+'use strict';
+/* ---------------- 9. App shell ---------------- */
+
+/* ----- Theme & text size ----- */
+function applyTheme() {
+  const r = document.documentElement;
+  if (S.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
+  const dark = S.theme === 'dark' || (S.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', S.theme === 'system' ? (m.media.includes('dark') ? '#0E0E10' : '#F7F5F0') : (dark ? '#0E0E10' : '#F7F5F0')));
+}
+function applyScale() { document.documentElement.style.setProperty('--scale', S.scale); }
+function changeScale(dir) {
+  S.scale = Math.round(clamp(S.scale + dir * 0.05, 0.85, 1.4) * 100) / 100; saveSettings(); applyScale();
+  const v = $('#scaleVal'); if (v) v.textContent = Math.round(S.scale * 100) + '%';
+  toast(`Text size ${Math.round(S.scale * 100)}%`);
+}
+
+/* ----- Toast, sheet, modal ----- */
+let toastT;
+function toast(msg, action, fn) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${esc(action)}</button>` : ''}`;
+  if (action) t.querySelector('button').onclick = () => { hideToast(); fn(); };
+  t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(hideToast, action ? 5000 : 2200);
+}
+function hideToast() { $('#toast').classList.remove('show'); }
+let sheetOpen = false;
+function showSheet({ title, sub, options }) {
+  const sh = $('#sheet');
+  sh.innerHTML = `<div class="card">${title || sub ? `<div class="head">${title ? `<b>${esc(title)}</b>` : ''}${sub ? esc(sub) : ''}</div>` : ''}${options.map((o, i) => `<button class="opt ${o.danger ? 'danger' : ''}" data-i="${i}">${o.icon ? icon(o.icon) : ''}<span>${esc(o.label)}</span></button>`).join('')}</div><div class="card"><button class="opt cancel" data-i="-1">Cancel</button></div>`;
+  sh.querySelectorAll('.opt').forEach(b => b.onclick = () => { const i = +b.dataset.i; closeSheet(); if (i >= 0) setTimeout(() => options[i].fn(), 120); });
+  $('#scrim').classList.add('open'); sh.classList.add('open'); sheetOpen = true;
+  setTimeout(() => { const b = sh.querySelector('.opt'); b && b.focus({ preventScroll: true }); }, 50);
+}
+function closeSheet() { $('#sheet').classList.remove('open'); if (!modalOpen) $('#scrim').classList.remove('open'); sheetOpen = false; }
+let modalOpen = false;
+function showModal(html) { $('#modalBox').innerHTML = html; $('#modal').classList.add('open'); $('#scrim').classList.add('open'); modalOpen = true; }
+function closeModal() { $('#modal').classList.remove('open'); if (!sheetOpen) $('#scrim').classList.remove('open'); modalOpen = false; }
+$('#scrim').onclick = () => { closeSheet(); closeModal(); };
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+function showHelp() {
+  showModal(`<h2>Controls</h2><p style="color:var(--ink-3);margin:0;font-size:14px">Daily Brief works with touch, mouse and keyboard.</p>
+  <h4>Touch</h4><div class="keys">
+    <span><kbd>Pull down</kbd></span><span>Refresh the news (top of any page)</span>
+    <span><kbd>Tap</kbd></span><span>Open a story in clean reading mode</span>
+    <span><kbd>Long-press</kbd></span><span>Story options: save, read later, share, hide</span>
+    <span><kbd>Swipe down</kbd></span><span>Close a story</span>
+    <span><kbd>Tap a topic</kbd></span><span>Search everything about a trending topic</span></div>
+  <h4>Keyboard</h4><div class="keys">
+    <span><kbd>1</kbd>–<kbd>5</kbd></span><span>Home · World · Tech · Sports · Saved</span>
+    <span><kbd>/</kbd></span><span>Search</span>
+    <span><kbd>R</kbd></span><span>Refresh</span>
+    <span><kbd>B</kbd></span><span>Morning briefing</span>
+    <span><kbd>,</kbd></span><span>Settings</span>
+    <span><kbd>+</kbd> <kbd>−</kbd></span><span>Text size</span>
+    <span><kbd>S</kbd></span><span>Save the open story</span>
+    <span><kbd>L</kbd></span><span>Add the open story to Reading List</span>
+    <span><kbd>O</kbd></span><span>Open the original article</span>
+    <span><kbd>Esc</kbd></span><span>Close story, sheet or this help</span>
+    <span><kbd>?</kbd></span><span>Show this help</span></div>
+  <h4>Install on iPhone</h4><p style="font-size:14.5px;color:var(--ink-2);margin:0;line-height:1.45">In Safari tap <b>Share</b> → <b>Add to Home Screen</b>. Daily Brief then opens full-screen like a native app and keeps working offline.</p>
+  <div class="btns"><button class="btn primary block" onclick="closeModal()">Done</button></div>`);
+}
+
+/* ----- Story lookup & actions ----- */
+function storyById(id) {
+  if (State.an) { const c = State.an.byId.get(id); if (c) return c.items.find(i => i.id === id); }
+  return Lib.saved.find(x => x.id === id) || Lib.later.find(x => x.id === id) || State.items.find(i => i.id === id) || null;
+}
+function refreshSaveButtons(id) {
+  const on = Lib.has('saved', id);
+  $$(`[data-act="save"][data-id="${id}"]`).forEach(b => { b.classList.toggle('on', on); b.innerHTML = icon(on ? 'bookmark-f' : 'bookmark', 'sm'); b.setAttribute('aria-label', on ? 'Remove from saved' : 'Save'); });
+  if (State.readerId === id) { const b = $('#rdSave'); b.classList.toggle('on', on); b.innerHTML = icon(on ? 'bookmark-f' : 'bookmark'); const a = $('#rdActSave'); if (a) { a.classList.toggle('on', on); a.innerHTML = icon(on ? 'bookmark-f' : 'bookmark') + (on ? 'Saved' : 'Save'); } }
+}
+function toggleSave(it) { if (!it) return; const on = Lib.toggle('saved', it); refreshSaveButtons(it.id); toast(on ? 'Saved' : 'Removed from Saved', on ? 'View' : 'Undo', () => on ? go('#/saved') : (Lib.toggle('saved', it), refreshSaveButtons(it.id))); if (State.route.view === 'saved') render(); }
+function toggleLater(it) {
+  if (!it) return; const on = Lib.toggle('later', it); toast(on ? 'Added to Reading List' : 'Removed from Reading List');
+  const a = $('#rdActLater'); if (a && State.readerId === it.id) { a.classList.toggle('on', on); a.innerHTML = icon('glasses') + (on ? 'On List' : 'Read Later'); }
+  if (State.route.view === 'saved') render();
+}
+async function shareStory(it) {
+  if (!it) return;
+  if (!it.link) { toast('This demo story has no link to share'); return; }
+  const data = { title: it.title, text: `${it.title} — ${it.pub}`, url: it.link };
+  if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e.name !== 'AbortError') toast('Sharing failed'); } return; }
+  try { await navigator.clipboard.writeText(`${it.title}\n${it.link}`); toast('Link copied'); } catch { prompt('Copy this link', it.link); }
+}
+function hideTopic(t) { if (!S.hiddenTopics.some(x => x.toLowerCase() === t.toLowerCase())) S.hiddenTopics.push(t); saveSettings(); reanalyze(); toast(`Hiding stories about “${t}”`, 'Undo', () => { S.hiddenTopics = S.hiddenTopics.filter(x => x !== t); saveSettings(); reanalyze(); }); }
+function hidePub(p) { if (!S.hiddenPubs.includes(p)) S.hiddenPubs.push(p); saveSettings(); reanalyze(); toast(`Hiding ${p}`, 'Undo', () => { S.hiddenPubs = S.hiddenPubs.filter(x => x !== p); saveSettings(); reanalyze(); }); }
+function storyOptions(it) {
+  if (!it) return;
+  const c = State.an && State.an.byId.get(it.id);
+  const topics = [...new Set([...phrasesOf(it.title)].filter(p => p.length > 3))].slice(0, 2);
+  const saved = Lib.has('saved', it.id), later = Lib.has('later', it.id);
+  const opts = [
+    { label: saved ? 'Remove from Saved' : 'Save', icon: saved ? 'bookmark-f' : 'bookmark', fn: () => toggleSave(it) },
+    { label: later ? 'Remove from Reading List' : 'Read Later', icon: 'glasses', fn: () => toggleLater(it) },
+    { label: 'Share', icon: 'share', fn: () => shareStory(it) },
+  ];
+  if (it.link) opts.push({ label: `Open at ${shortPub(it.pub)}`, icon: 'ext', fn: () => window.open(it.link, '_blank', 'noopener') });
+  if (c && c.pubs > 1) opts.push({ label: `Compare ${c.pubs} publishers`, icon: 'layers', fn: () => openStory(it.id) });
+  topics.forEach(t => opts.push({ label: `Hide stories about “${t}”`, icon: 'eyeoff', danger: true, fn: () => hideTopic(t) }));
+  if (!it.demo) opts.push({ label: `Hide ${shortPub(it.pub)}`, icon: 'eyeoff', danger: true, fn: () => hidePub(it.pub) });
+  showSheet({ title: it.title, sub: it.pub, options: opts });
+}
+
+/* ----- Reader (clean reading mode) ----- */
+const reader = $('#reader');
+function readerHtml(it) {
+  const c = State.an && State.an.byId.get(it.id);
+  const saved = Lib.has('saved', it.id), later = Lib.has('later', it.id);
+  const secs = readSecs(it.title + ' ' + it.desc);
+  let h = '';
+  if (it.demo) h += `<div class="banner demo" style="margin:0 0 14px">${icon('info')}<div><b>Demo story — not real news.</b></div></div>`;
+  h += `<div style="--cat:${catColor(it.cat)}">${c ? kickerHtml(c, it) : `<div class="kicker"><span>${esc(catShort(it.cat))}</span></div>`}</div>
+    <h1>${esc(it.title)}</h1>
+    <div class="meta"><span class="pub">${esc(it.pub)}</span>${it.t ? `<span class="dot"></span><time>${esc(fullTime(it.t))}</time>` : '<span class="dot"></span><span>Time not provided</span>'}<span class="dot"></span><span>Summary · ${fmtRead(secs)}</span></div>`;
+  if (it.img) h += `<div class="hero">${imgTag(it.img, true)}</div>`;
+  h += it.desc ? `<p class="lede">${esc(it.desc)}</p>` : `<p class="lede" style="color:var(--ink-3)">${esc(it.pub)} didn't include a summary with this headline.</p>`;
+  h += `<p class="note">${icon('info', 'xs')}Headline and summary from ${esc(it.pub)}. The full story is on the publisher's site.</p>`;
+  h += `<div class="cta">${it.link ? `<a class="btn primary" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Read the full story at ${esc(shortPub(it.pub))}${icon('ext', 'sm')}</a>` : `<button class="btn" disabled>Demo stories have no original article</button>`}</div>`;
+  if (it.discuss) h += `<div class="btns" style="margin-top:8px"><a class="btn ghost" href="${esc(it.discuss)}" target="_blank" rel="noopener noreferrer">Discussion on Hacker News${icon('ext', 'xs')}</a></div>`;
+  h += `<div class="actions">
+    <button id="rdActSave" class="${saved ? 'on' : ''}" data-act="save" data-id="${it.id}">${icon(saved ? 'bookmark-f' : 'bookmark')}${saved ? 'Saved' : 'Save'}</button>
+    <button id="rdActLater" class="${later ? 'on' : ''}" data-act="later" data-id="${it.id}">${icon('glasses')}${later ? 'On List' : 'Read Later'}</button>
+    <button data-act="share" data-id="${it.id}">${icon('share')}Share</button>
+    <button data-act="more" data-id="${it.id}">${icon('more')}More</button></div>`;
+  // AI
+  h += `<h3>${icon('sparkle')}AI Insights</h3><div class="ai-box">`;
+  if (it.demo) h += `<div class="ai-off">AI isn't available for demo stories.</div>`;
+  else if (!aiReady()) h += `<div class="ai-off">AI features are optional and <b>not configured</b>. Add an Anthropic API key to get a bullet-point summary, why it matters, and answers to your questions about this story. <button data-act="go-ai">Set up AI</button></div>`;
+  else {
+    const cs = aiCacheGet('sum:' + it.id), cw = aiCacheGet('why:' + it.id);
+    const chat = State.chats[it.id] || [];
+    h += `<div class="ai-btns"><button class="btn" data-act="ai-sum" data-id="${it.id}">${icon('list', 'sm')}Summarize</button><button class="btn" data-act="ai-why" data-id="${it.id}">${icon('info', 'sm')}Why it matters</button></div>
+      <div class="ai-out" id="aiOut">${cs ? `<div class="who">Summary</div>${renderAiText(cs.v)}` : ''}${cw ? `<div class="who">Why it matters</div>${renderAiText(cw.v)}` : ''}${chat.map(m => m.role === 'user' ? `<div class="q">${esc(m.content)}</div>` : renderAiText(m.content)).join('')}</div>
+      <form class="ai-ask" data-form="ask" data-id="${it.id}"><input name="q" placeholder="Ask about this story…" autocomplete="off" enterkeyhint="send" aria-label="Ask about this story"><button class="iconbtn" type="submit" aria-label="Ask">${icon('send', 'sm')}</button></form>
+      <div class="ai-foot">${esc((AI_MODELS.find(m => m[0] === S.aiModel) || [, S.aiModel])[1].split(' — ')[0])} · uses the headline and summaries${S.aiWebFetch && S.aiModel !== 'claude-haiku-5-5' ? ' and may read the original article' : ''}. AI can make mistakes.</div>`;
+  }
+  h += `</div>`;
+  // Multiple perspectives
+  if (c && c.pubs > 1) {
+    const others = c.persp.filter(x => x.pub !== it.pub);
+    h += `<h3>${icon('layers')}Multiple Perspectives</h3><p class="sec-sub" style="margin:-4px 0 10px">${c.pubs} publishers are covering this story.</p><div class="group">${others.map(x => `<article class="crow tap" data-open="${x.id}" tabindex="0" role="button"><div class="kicker" style="color:var(--ink-2)">${esc(x.pub)}</div><h3 class="hl" style="margin-top:4px">${esc(x.title)}</h3>${x.desc ? `<p class="desc" style="-webkit-line-clamp:2">${esc(x.desc)}</p>` : ''}<div class="meta">${x.t ? ago(x.t) : ''}${x.link ? `<span class="dot"></span><a class="pub" style="color:var(--accent)" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Original ↗</a>` : ''}</div></article>`).join('')}</div>`;
+  }
+  // More in section
+  if (State.an && !it.demo) {
+    const more = State.an.clusters.filter(x => x.cat === it.cat && !x.items.some(i => i.id === it.id)).slice(0, 4);
+    if (more.length) h += `<h3>More in ${esc(catShort(it.cat))}</h3><div class="group">${more.map(x => cardRow(x, { desc: false })).join('')}</div>`;
+  }
+  return h;
+}
+function openStory(id, fromHash) {
+  const it = storyById(id);
+  if (!it) { if (fromHash) setHash(currentPath(), true); toast('That story is no longer available'); return; }
+  State.readerId = id;
+  Lib.markRead(id);
+  $('#rdBody').innerHTML = readerHtml(it);
+  refreshSaveButtons(id);
+  reader.scrollTop = 0;
+  if (!reader.classList.contains('open')) {
+    State.scrollPos.__reader = scrollY;
+    reader.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => $('#rdClose').focus({ preventScroll: true }), 60);
+  }
+  if (!fromHash) {
+    if (State.readerPushed || parseRoute().story) setHash(currentPath() + '?s=' + id, true); // story → related story: replace, so one close returns to the list
+    else { setHash(currentPath() + '?s=' + id); State.readerPushed = true; }
+  }
+  $$(`[data-open="${id}"]`).forEach(e => e.classList.add('is-read'));
+}
+function closeReader(fromHash) {
+  if (!reader.classList.contains('open')) return;
+  reader.classList.remove('open'); document.documentElement.style.overflow = '';
+  State.readerId = null;
+  if (!fromHash) { if (State.readerPushed) history.back(); else setHash(currentPath(), true); }
+  State.readerPushed = false;
+}
+$('#rdClose').onclick = () => closeReader();
+$('#rdSave').onclick = () => toggleSave(storyById(State.readerId));
+$('#rdShare').onclick = () => shareStory(storyById(State.readerId));
+$('#rdSmaller').onclick = () => changeScale(-1);
+$('#rdBigger').onclick = () => changeScale(1);
+// swipe down to close
+(() => {
+  let y0 = null, dy = 0;
+  reader.addEventListener('touchstart', e => { if (reader.scrollTop <= 0) { y0 = e.touches[0].clientY; dy = 0; } else y0 = null; }, { passive: true });
+  reader.addEventListener('touchmove', e => {
+    if (y0 == null) return; dy = e.touches[0].clientY - y0;
+    if (dy > 0 && reader.scrollTop <= 0) { reader.classList.add('dragging'); reader.style.transform = `translateY(${dy * .9}px)`; } else { reader.style.transform = ''; }
+  }, { passive: true });
+  reader.addEventListener('touchend', () => {
+    reader.classList.remove('dragging'); reader.style.transform = '';
+    if (y0 != null && dy > 110) closeReader();
+    y0 = null; dy = 0;
+  });
+})();
+
+/* ----- AI actions ----- */
+function aiOutEl() { return $('#aiOut'); }
+async function aiRun(kind, it) {
+  const out = aiOutEl(); if (!out) return;
+  const key = kind + ':' + it.id;
+  const label = kind === 'sum' ? 'Summary' : 'Why it matters';
+  const cached = aiCacheGet(key);
+  if (cached) { out.insertAdjacentHTML('beforeend', ''); return; }
+  const slot = document.createElement('div'); slot.innerHTML = `<div class="who">${label}</div><span class="dots"><i></i><i></i><i></i></span>`; out.appendChild(slot);
+  const c = State.an && State.an.byId.get(it.id);
+  const ask = kind === 'sum'
+    ? 'Summarize this story in 3 to 5 bullet points, one short sentence each. If the material is thin, use fewer bullets and note what is not yet known. Output only the bullets.'
+    : 'In 2 to 4 sentences, explain why this story matters and who it affects. Keep what the reports say separate from background context. Do not speculate.';
+  try {
+    const txt = await callClaude([{ role: 'user', content: `${storyMaterial(it, c)}\n\nTASK: ${ask}${S.aiWebFetch ? '\nYou may fetch the primary story URL once if the summaries are not enough.' : ''}` }], { webFetch: S.aiWebFetch });
+    aiCacheSet(key, txt);
+    slot.innerHTML = `<div class="who">${label}</div>${renderAiText(txt)}`;
+  } catch (e) { slot.innerHTML = `<div class="who">${label}</div><p class="err">${esc(e.message)}</p>`; }
+}
+async function aiAsk(it, q) {
+  const out = aiOutEl(); if (!out || !q) return;
+  const chat = State.chats[it.id] || (State.chats[it.id] = []);
+  out.insertAdjacentHTML('beforeend', `<div class="q">${esc(q)}</div>`);
+  const slot = document.createElement('div'); slot.innerHTML = `<span class="dots"><i></i><i></i><i></i></span>`; out.appendChild(slot);
+  const c = State.an && State.an.byId.get(it.id);
+  const msgs = [{ role: 'user', content: `${storyMaterial(it, c)}\n\nI'll ask questions about this story. Answer briefly (under 120 words) unless I ask for more.${S.aiWebFetch ? ' You may fetch the primary story URL once if needed.' : ''}\n\nQuestion: ${chat.length ? chat[0].content : q}` }];
+  if (chat.length) { msgs.push({ role: 'assistant', content: chat[1] ? chat[1].content : '' }); for (let i = 2; i < chat.length; i += 2) { msgs.push({ role: 'user', content: chat[i].content }); if (chat[i + 1]) msgs.push({ role: 'assistant', content: chat[i + 1].content }); } msgs.push({ role: 'user', content: q }); }
+  try {
+    const txt = await callClaude(msgs.filter(m => m.content), { webFetch: S.aiWebFetch });
+    chat.push({ role: 'user', content: q }, { role: 'assistant', content: txt });
+    slot.innerHTML = renderAiText(txt);
+  } catch (e) { slot.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+async function aiBriefing() {
+  const an = State.an, out = $('#aiBrief'); if (!an || !out) return;
+  const key = 'brief:' + an.brief.map(c => c.lead.id).join(',');
+  out.innerHTML = `<span class="dots"><i></i><i></i><i></i></span>`;
+  const material = an.brief.map((c, i) => `${i + 1}. [${CATS[c.cat] ? CATS[c.cat].name : c.cat}] ${c.lead.title} — ${c.lead.desc} (${c.persp.map(p => p.pub).join(', ')})`).join('\n');
+  try {
+    const txt = await callClaude([{ role: 'user', content: `Here are today's ${an.brief.length} most important stories (headline — summary (publishers)):\n${material}\n\nWrite a concise ${greeting().replace('Good ', '').toLowerCase()} briefing someone can read in under three minutes. Start with one sentence on the overall picture. Then one bullet per story: a short **bold lead-in** followed by one or two sentences. Use only this information.` }], { maxTokens: 6000 });
+    aiCacheSet(key, txt); out.innerHTML = renderAiText(txt);
+  } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+/* ----- Data: load, refresh, analyze ----- */
+function reanalyze() { State.an = analyze(State.items); if (State.route.view !== 'settings') render(true); }
+function loadCache() {
+  const c = Store.get('cache', null);
+  if (c && Array.isArray(c.items)) { State.items = c.items; State.fetchedAt = c.fetchedAt || null; State.status = c.status || {}; }
+  State.an = analyze(State.items);
+}
+function saveCache() { Store.set('cache', { items: State.items, fetchedAt: State.fetchedAt, status: State.status }); }
+function setRefreshing(on) {
+  State.refreshing = on;
+  $('#tbRefresh').classList.toggle('spin', on);
+  $('#tbRefresh').setAttribute('aria-label', on ? 'Refreshing' : 'Refresh');
+}
+async function refresh(opts = {}) {
+  if (State.refreshing) return;
+  if (State.demo) exitDemo(true);
+  if (!navigator.onLine) { State.failed = true; render(true); if (!opts.quiet) toast("You're offline — showing saved headlines"); return; }
+  setRefreshing(true);
+  const firstLoad = !State.items.length;
+  if (firstLoad) render(true);
+  const now0 = Date.now();
+  const kept = new Set(); // sources not re-fetched this time: their cached stories stay
+  let active = SOURCES.filter(s => !S.disabled.includes(s.id)).filter(s => {
+    const p = State.status[s.id];
+    if (opts.onlyFailed && p && p.ok) { kept.add(s.id); return false; }
+    // relay-only feeds fetched in the last 15 min are kept (the free relay is rate-limited)
+    if (relayOnly(s) && p && p.ok && now0 - p.at < 15 * 60000 && State.items.some(i => i.src === s.id)) { kept.add(s.id); return false; }
+    return true;
+  });
+  // direct feeds first, then relay feeds that have waited longest
+  active.sort((a, b) => (relayOnly(a) - relayOnly(b)) || (((State.status[a.id] || {}).at || 0) - ((State.status[b.id] || {}).at || 0)));
+  const fresh = [], status = {};
+  kept.forEach(id => status[id] = State.status[id]);
+  let okCount = kept.size, finished = false;
+  const progressive = debounce(() => { if (!finished && firstLoad && fresh.length > 40) { State.items = fresh.slice(); State.an = analyze(State.items); render(true); } }, 600);
+  const tasks = active.map(src => async () => {
+    try {
+      const { items, via } = await fetchSource(src);
+      fresh.push(...items); status[src.id] = { ok: true, n: items.length, via, at: Date.now() }; okCount++;
+      progressive();
+    } catch (e) {
+      const prev = State.status[src.id];
+      status[src.id] = { ok: false, err: (e.name === 'AbortError' ? 'Timed out' : e.message || 'Failed').slice(0, 90), at: Date.now(), lastOk: prev && (prev.ok ? prev.at : prev.lastOk) };
+    }
+  });
+  if (S.guardianKey) Object.keys(GUARDIAN_SECTIONS).forEach(cat => tasks.push(async () => { const id = 'guardian-api-' + cat; try { const it = await fetchGuardian(cat); fresh.push(...it); status[id] = { ok: true, n: it.length, via: 'api', at: Date.now() }; okCount++; } catch (e) { status[id] = { ok: false, err: e.message.slice(0, 90), at: Date.now() }; } }));
+  const gAt = Store.get('gnewsAt', 0);
+  if (S.gnewsKey && Date.now() - gAt > 60 * 60000) { Store.set('gnewsAt', Date.now()); Object.keys(GNEWS_CATS).forEach(cat => tasks.push(async () => { const id = 'gnews-' + cat; try { const it = await fetchGNews(cat); fresh.push(...it); status[id] = { ok: true, n: it.length, via: 'api', at: Date.now() }; okCount++; } catch (e) { status[id] = { ok: false, err: e.message.slice(0, 90), at: Date.now() }; } })); }
+  await pool(tasks, 8);
+  finished = true;
+
+  const now = Date.now();
+  // Feeds still waiting on the free relay: top them up quietly after the rate-limit window.
+  scheduleTopUp(status, opts.onlyFailed);
+  if (!active.length) { setRefreshing(false); if (!opts.quiet) toast('Already up to date'); return; }
+  if (!fresh.length) {
+    State.failed = true; State.status = Object.assign({}, State.status, status);
+    setRefreshing(false); render(true);
+    if (!opts.quiet) toast("Couldn't reach the news sources");
+    return;
+  }
+  // Merge: fresh items win; keep cached items from sources that failed this time (they stay marked with their real times).
+  const byId = new Map();
+  const failedSrc = new Set([...Object.keys(status).filter(k => !status[k].ok), ...kept]);
+  const prevFirst = new Map(State.items.map(i => [i.id, i.seen]));
+  State.items.filter(i => failedSrc.has(i.src) || (/^gnews-/.test(i.src) && !status[i.src])).forEach(i => byId.set(i.id, i));
+  fresh.forEach(i => { i.seen = prevFirst.get(i.id) || now; byId.set(i.id, i); });
+  let items = [...byId.values()].filter(i => {
+    const maxH = MAX_AGE_H[i.cat] || MAX_AGE_H.default;
+    if (i.t) return now - i.t < maxH * 3600e3;
+    return now - (i.seen || now) < 48 * 3600e3;
+  });
+  // Exact duplicates (same headline from two feeds of one publisher)
+  const seenT = new Set();
+  items = items.sort((a, b) => (b.t || 0) - (a.t || 0)).filter(i => { const k = i.pub + '|' + i.title.toLowerCase().replace(/\W+/g, ''); if (seenT.has(k)) return false; seenT.add(k); return true; });
+  State.items = items.slice(0, 1200);
+  State.status = Object.assign({}, status);
+  State.fetchedAt = now; State.failed = false;
+  saveCache();
+  State.an = analyze(State.items);
+  setRefreshing(false);
+  render(true);
+  if (!opts.quiet) toast(`Updated · ${State.an.clusters.length} stories from ${Object.values(State.status).filter(s => s.ok).length} feeds`);
+}
+
+/* Feeds queued by the free relay are retried quietly, backing off: 1, 3, then every 10 minutes. */
+function scheduleTopUp(status, wasTopUp) {
+  clearTimeout(State.topUp);
+  if (!Object.values(status).some(s => s && !s.ok && s.err === RELAY_WAIT)) { State.topUpN = 0; return; }
+  State.topUpN = wasTopUp ? (State.topUpN || 0) + 1 : 0;
+  const wait = [70, 180, 600][Math.min(2, State.topUpN)] * 1000;
+  State.topUp = setTimeout(() => { if (!document.hidden && navigator.onLine) refresh({ quiet: true, onlyFailed: true }); }, wait);
+}
+
+/* ----- Demo content (clearly labelled, never mixed with live news) ----- */
+const DEMO = [
+  ['us', 'Demo: City council approves longer library hours for the weekend', 'This is a sample story used to preview the layout. It is not real news.'],
+  ['world', 'Demo: Example nations agree to a placeholder trade framework', 'Sample text only. Demo stories appear when no live headlines are available.'],
+  ['tech', 'Demo: A fictional company unveils a fictional gadget', 'Placeholder description to show how summaries look in Daily Brief.'],
+  ['business', 'Demo: Markets close mixed in this imaginary trading session', 'Sample text only — no real market data.'],
+  ['sports', 'Demo: Hometown team wins an example game in overtime', 'Sample text only.'],
+  ['science', 'Demo: Researchers describe a placeholder discovery', 'Sample text only.'],
+  ['local', 'Demo: Sample Seattle neighborhood opens a new park', 'Sample text only.'],
+];
+function enterDemo() {
+  State.demo = true;
+  const items = DEMO.map(([cat, title, desc], i) => ({ id: 'demo' + i, title, desc, link: '', img: '', t: null, src: 'demo', pub: 'Demo Publisher', cat, sub: [], demo: true }));
+  State.an = analyze(items);
+  render(true);
+}
+function exitDemo(silent) { State.demo = false; State.an = analyze(State.items); if (!silent) render(true); }
+
+/* ----- Router ----- */
+function currentPath() { return (location.hash || '#/home').split('?')[0]; }
+function setHash(h, replace) { if (replace) history.replaceState(null, '', h); else history.pushState(null, '', h); onRoute(); }
+function go(h) { if (reader.classList.contains('open')) { reader.classList.remove('open'); document.documentElement.style.overflow = ''; State.readerId = null; State.readerPushed = false; } location.hash = h; }
+function parseRoute() {
+  const [path, qs] = (location.hash || '#/home').slice(1).split('?');
+  const parts = path.split('/').filter(Boolean);
+  const p = new URLSearchParams(qs || '');
+  let view = parts[0] || 'home', param = parts[1] || '';
+  if (!['home', 'c', 'saved', 'search', 'settings', 'briefing'].includes(view)) view = 'home';
+  return { view, param, story: p.get('s'), key: view + '/' + param };
+}
+let lastKey = null, navCount = 0;
+function onRoute() {
+  const r = parseRoute();
+  if (r.key !== lastKey) {
+    navCount++;
+    if (lastKey) State.scrollPos[lastKey] = scrollY;
+    State.route = r; lastKey = r.key;
+    render(false);
+  }
+  if (r.story) { if (State.readerId !== r.story) openStory(r.story, true); }
+  else closeReader(true);
+}
+addEventListener('popstate', onRoute);
+addEventListener('hashchange', onRoute);
+
+const TITLES = { home: 'Daily Brief', saved: 'Saved', search: 'Search', settings: 'Settings', briefing: 'Briefing' };
+function render(keepScroll) {
+  const r = State.route;
+  const y = scrollY;
+  let html = '';
+  if (r.view === 'home') html = viewHome();
+  else if (r.view === 'c') html = viewCat(r.param);
+  else if (r.view === 'saved') html = viewSaved();
+  else if (r.view === 'search') html = viewSearch();
+  else if (r.view === 'settings') html = viewSettings();
+  else if (r.view === 'briefing') html = viewBriefing();
+  main.innerHTML = `<div class="view">${html}</div>`;
+  if (keepScroll) { main.firstElementChild.style.animation = 'none'; scrollTo(0, y); }
+  else { scrollTo(0, State.scrollPos[r.key] || 0); }
+  // chrome
+  const tab = r.view === 'c' ? (['world', 'tech', 'sports'].includes(r.param) ? r.param : '') : r.view;
+  $$('.tab').forEach(t => { const on = t.dataset.tab === tab; t.classList.toggle('on', on); on ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
+  $('#tbTitle').textContent = r.view === 'c' ? (CATS[r.param] || CATS.world).name : TITLES[r.view];
+  const tb = $('#topbar');
+  tb.classList.toggle('has-back', ['settings', 'search', 'briefing'].includes(r.view));
+  tb.classList.toggle('always', ['settings', 'search', 'briefing'].includes(r.view));
+  $('#tbSettings').style.display = r.view === 'settings' ? 'none' : '';
+  $('#tbSearch').style.display = r.view === 'search' ? 'none' : '';
+  document.title = r.view === 'home' ? 'Daily Brief' : `${$('#tbTitle').textContent} · Daily Brief`;
+  onScroll();
+  if (r.view === 'search' && !keepScroll) setTimeout(() => { const q = $('#q'); q && q.focus(); }, 80);
+}
+function updateBubble() { const n = Lib.later.filter(x => !x.done).length; const b = $('#savedBubble'); b.textContent = n > 99 ? '99+' : n; b.classList.toggle('show', n > 0); }
+
+/* ----- Events ----- */
+document.addEventListener('click', e => {
+  if (e.target.closest('#sheet,#modal,#toast')) return;
+  const a = e.target.closest('[data-act]');
+  if (a) { e.preventDefault(); handleAct(a); return; }
+  if (e.target.closest('a[href]')) return;
+  const o = e.target.closest('[data-open]');
+  if (o) { if (suppressClick) { suppressClick = false; return; } openStory(o.dataset.open); }
+});
+document.addEventListener('keydown', e => {
+  if (!(e.target instanceof Element)) return;
+  if (e.target.matches('input,textarea,select')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) { e.preventDefault(); openStory(e.target.dataset.open); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key, rdOpen = reader.classList.contains('open');
+  if (k === 'Escape') { if (modalOpen) closeModal(); else if (sheetOpen) closeSheet(); else if (rdOpen) closeReader(); return; }
+  if (k === '?') { showHelp(); return; }
+  if (modalOpen || sheetOpen) return;
+  if (k === '+' || k === '=') return changeScale(1);
+  if (k === '-' || k === '_') return changeScale(-1);
+  if (rdOpen) {
+    const it = storyById(State.readerId);
+    if (k === 's') toggleSave(it); else if (k === 'l') toggleLater(it); else if (k === 'o' && it && it.link) window.open(it.link, '_blank', 'noopener');
+    return;
+  }
+  const tabs = { '1': '#/home', '2': '#/c/world', '3': '#/c/tech', '4': '#/c/sports', '5': '#/saved' };
+  if (tabs[k]) go(tabs[k]);
+  else if (k === '/') { e.preventDefault(); go('#/search'); }
+  else if (k === 'r') refresh();
+  else if (k === 'b') go('#/briefing');
+  else if (k === ',') go('#/settings');
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form;
+  if (kind === 'search') { const q = $('#q').value.trim(); if (q) { const r = Store.get('recentq', []).filter(x => x.toLowerCase() !== q.toLowerCase()); r.unshift(q); Store.set('recentq', r.slice(0, 8)); } $('#q').blur(); }
+  else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
+  else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } S.workerUrl = v; saveSettings(); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
+  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k !== 'aiKey') refresh({ quiet: true }); }
+  else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { State.q = e.target.value; const r = $('#results'); if (r) r.innerHTML = searchResults(); const x = e.target.parentNode.querySelector('[data-act="clearq"]'); if (x) x.style.visibility = State.q ? '' : 'hidden'; }
+});
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-s]'); if (!el) return;
+  const k = el.dataset.s;
+  if (k.startsWith('src:')) {
+    const id = k.slice(4);
+    S.disabled = el.checked ? S.disabled.filter(x => x !== id) : [...new Set([...S.disabled, id])];
+    saveSettings(); State.an = analyze(State.items);
+    if (el.checked && !State.items.some(i => i.src === id)) refresh({ quiet: true });
+    return;
+  }
+  if (el.type === 'checkbox') S[k] = el.checked;
+  else S[k] = /^\d+$/.test(el.value) ? +el.value : el.value;
+  saveSettings();
+  if (k === 'weather') { if (S.weather === 'here') askLocation(); else updateWeather(true); }
+  if (k === 'useRelay') refresh({ quiet: true });
+  if (k === 'homeCount' || k === 'catCount') { State.more = {}; }
+  if (k === 'refreshMin') scheduleAuto();
+  if (k === 'aiModel' || k === 'aiWebFetch') toast('AI setting saved');
+});
+function askLocation() {
+  if (!navigator.geolocation) { toast('Location is not available'); S.weather = 'seattle'; saveSettings(); return; }
+  navigator.geolocation.getCurrentPosition(p => { S.wxLat = +p.coords.latitude.toFixed(2); S.wxLon = +p.coords.longitude.toFixed(2); saveSettings(); updateWeather(true); toast('Weather set to your location'); },
+    () => { toast('Location permission was declined — using Seattle'); S.weather = 'seattle'; saveSettings(); updateWeather(true); if (State.route.view === 'settings') render(true); }, { timeout: 10000, maximumAge: 3600e3 });
+}
+async function updateWeather(force) {
+  State.wx = await loadWeather(force);
+  const s = $('#wxSlot'); if (s) s.innerHTML = wxHtml(State.wx);
+}
+
+function handleAct(a) {
+  const act = a.dataset.act, id = a.dataset.id, v = a.dataset.v;
+  const it = id ? storyById(id) : null;
+  switch (act) {
+    case 'save': toggleSave(it); break;
+    case 'later': toggleLater(it); break;
+    case 'share': shareStory(it); break;
+    case 'more': storyOptions(it); break;
+    case 'refresh': refresh(); break;
+    case 'trend': State.q = a.dataset.q; State.searchCat = 'all'; if (State.route.view === 'search') { $('#q').value = State.q; $('#results').innerHTML = searchResults(); a.blur(); } else go('#/search'); break;
+    case 'clearq': State.q = ''; $('#q').value = ''; $('#results').innerHTML = searchResults(); a.style.visibility = 'hidden'; $('#q').focus(); break;
+    case 'scat': State.searchCat = v; $$('[data-act="scat"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#results').innerHTML = searchResults(); break;
+    case 'sub': State.sub[a.dataset.cat] = v; State.more[a.dataset.cat] = 0; render(true); break;
+    case 'sort': State.sort[a.dataset.cat] = v; render(true); break;
+    case 'showmore': State.more[a.dataset.cat] = (State.more[a.dataset.cat] || S.catCount) + 20; render(true); break;
+    case 'savedtab': State.savedTab = v; render(true); break;
+    case 'remove': { const list = a.dataset.list, x = Lib[list].find(y => y.id === id); Lib.remove(list, id); render(true); toast('Removed', 'Undo', () => { Lib[list].unshift(x); Store.set(list, Lib[list]); updateBubble(); render(true); }); break; }
+    case 'toggle-done': { const x = Lib.later.find(y => y.id === id); Lib.setLaterDone(id, !(x && x.done)); render(true); break; }
+    case 'clear-done': Lib.later = Lib.later.filter(x => !x.done); Store.set('later', Lib.later); updateBubble(); render(true); break;
+    case 'go-brief': go('#/briefing'); break;
+    case 'go-ai': go('#/settings'); setTimeout(() => { const el = [...$$('.set-h')].find(h => h.textContent.startsWith('AI')); el && el.scrollIntoView({ block: 'start' }); scrollBy(0, -70); }, 60); break;
+    case 'go-sources': go('#/settings'); setTimeout(() => { const el = $('#sources'); el && el.scrollIntoView(); scrollBy(0, -70); }, 60); break;
+    case 'demo': enterDemo(); break;
+    case 'exit-demo': exitDemo(); break;
+    case 'help': showHelp(); break;
+    case 'theme': S.theme = v; saveSettings(); applyTheme(); render(true); break;
+    case 'scale': changeScale(+v); break;
+    case 'wxunit': S.wxUnit = v; saveSettings(); updateWeather(true); render(true); break;
+    case 'mixcat': S.mixCats = S.mixCats.includes(v) ? S.mixCats.filter(x => x !== v) : [...S.mixCats, v]; saveSettings(); State.an = analyze(State.items); a.classList.toggle('on'); break;
+    case 'fav': S.favorites = S.favorites.includes(v) ? S.favorites.filter(x => x !== v) : [...S.favorites, v]; saveSettings(); State.an = analyze(State.items); $$(`[data-act="fav"][data-v="${CSS.escape(v)}"]`).forEach(b => b.classList.toggle('on', S.favorites.includes(v))); break;
+    case 'unhide-topic': S.hiddenTopics = S.hiddenTopics.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
+    case 'unhide-pub': S.hiddenPubs = S.hiddenPubs.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
+    case 'clear-key': S[a.dataset.k] = ''; saveSettings(); toast('Key removed from this device'); render(true); break;
+    case 'test-ai': toast('Testing key…'); callClaude([{ role: 'user', content: 'Reply with exactly: OK' }], { maxTokens: 400 }).then(t => toast(/ok/i.test(t) ? 'AI key works ✓' : 'AI replied: ' + t.slice(0, 40))).catch(e => toast(e.message)); break;
+    case 'test-worker': { const w = workerBase(); if (!w) { toast('Save a Worker URL first'); break; } toast('Testing Worker…'); getText(w + '/?url=' + encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml')).then(x => toast(/<item/.test(x) ? 'Worker works ✓' : 'Worker answered, but not with a feed')).catch(e => toast('Worker failed: ' + e.message)); break; }
+    case 'clear-cache': showSheet({ title: 'Clear cached headlines?', sub: 'Saved stories and your reading list are kept.', options: [{ label: 'Clear cache', icon: 'trash', danger: true, fn: async () => {
+      ['cache', 'ai', 'wx', 'gnewsAt'].forEach(k => Store.del(k)); State.items = []; State.status = {}; State.fetchedAt = null; State.an = analyze([]);
+      try { if (self.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.includes('img')).map(k => caches.delete(k))); } } catch {}
+      toast('Cache cleared'); render(true); refresh({ quiet: true }); } }] }); break;
+    case 'reset': showSheet({ title: 'Reset preferences?', sub: 'Theme, sections, publishers, hidden topics and text size go back to defaults. API keys, saved stories and your reading list are kept.', options: [{ label: 'Reset preferences', icon: 'refresh', danger: true, fn: () => {
+      const keep = { aiKey: S.aiKey, guardianKey: S.guardianKey, gnewsKey: S.gnewsKey, rss2jsonKey: S.rss2jsonKey, workerUrl: S.workerUrl };
+      S = Object.assign({}, DEFAULTS, keep); saveSettings(); applyTheme(); applyScale(); State.an = analyze(State.items); render(true); toast('Preferences reset'); } }] }); break;
+    case 'ai-sum': aiRun('sum', it); break;
+    case 'ai-why': aiRun('why', it); break;
+    case 'ai-brief': aiBriefing(); break;
+  }
+}
+$('#tbSearch').onclick = () => go('#/search');
+$('#tbHelp').onclick = () => showHelp();
+$('#tbSettings').onclick = () => go('#/settings');
+$('#tbRefresh').onclick = () => refresh();
+$('#tbBack').onclick = () => { if (navCount > 1) history.back(); else go('#/home'); };
+$$('.tab').forEach(t => t.addEventListener('click', e => {
+  if (t.classList.contains('on') && !reader.classList.contains('open')) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (reader.classList.contains('open')) { e.preventDefault(); go(t.getAttribute('href')); }
+}));
+
+/* ----- Long-press for story options ----- */
+let suppressClick = false;
+(() => {
+  let timer = null, sx = 0, sy = 0;
+  document.addEventListener('touchstart', e => {
+    const o = e.target.closest('[data-open]'); if (!o || e.target.closest('[data-act],a[href]')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    timer = setTimeout(() => { timer = null; suppressClick = true; if (navigator.vibrate) navigator.vibrate(8); storyOptions(storyById(o.dataset.open)); setTimeout(() => suppressClick = false, 700); }, 520);
+  }, { passive: true });
+  const cancel = () => { if (timer) clearTimeout(timer); timer = null; };
+  document.addEventListener('touchmove', e => { if (timer && (Math.abs(e.touches[0].clientX - sx) > 8 || Math.abs(e.touches[0].clientY - sy) > 8)) cancel(); }, { passive: true });
+  document.addEventListener('touchend', cancel); document.addEventListener('touchcancel', cancel);
+  document.addEventListener('contextmenu', e => { const o = e.target.closest('[data-open]'); if (o && !e.target.closest('a[href]')) { e.preventDefault(); storyOptions(storyById(o.dataset.open)); } });
+})();
+
+/* ----- Scroll: top bar state ----- */
+function onScroll() {
+  const y = scrollY;
+  $('#topbar').classList.toggle('scrolled', y > (State.route.view === 'home' ? 60 : 30));
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+/* ----- Pull to refresh ----- */
+(() => {
+  const ptr = $('#ptr'); let y0 = null, pull = 0;
+  addEventListener('touchstart', e => { if (scrollY <= 0 && !reader.classList.contains('open') && !sheetOpen && !modalOpen && !e.target.closest('.chips')) { y0 = e.touches[0].clientY; pull = 0; } else y0 = null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (y0 == null || State.refreshing) return;
+    const dy = e.touches[0].clientY - y0;
+    if (dy <= 0 || scrollY > 0) { pull = 0; ptr.style.opacity = 0; return; }
+    pull = Math.min(120, dy * .5);
+    ptr.style.transition = 'none';
+    ptr.style.opacity = Math.min(1, pull / 50);
+    ptr.style.transform = `translateY(${pull - 30}px) rotate(${pull * 4}deg) scale(${.6 + Math.min(.4, pull / 160)})`;
+    ptr.classList.toggle('ready', pull > 70);
+  }, { passive: true });
+  addEventListener('touchend', async () => {
+    if (y0 == null) return; y0 = null;
+    ptr.style.transition = 'transform .25s, opacity .25s';
+    if (pull > 70 && !State.refreshing) {
+      ptr.classList.add('busy'); ptr.style.transform = 'translateY(30px)';
+      if (navigator.vibrate) navigator.vibrate(10);
+      await refresh();
+      ptr.classList.remove('busy');
+    }
+    ptr.style.opacity = 0; ptr.style.transform = 'translateY(-30px) scale(.6)'; ptr.classList.remove('ready'); pull = 0;
+  });
+})();
+
+/* ----- Auto refresh & lifecycle ----- */
+let autoTimer;
+function scheduleAuto() { clearInterval(autoTimer); autoTimer = setInterval(maybeRefresh, 60000); }
+function maybeRefresh() {
+  if (document.hidden || State.refreshing || !navigator.onLine) return;
+  const age = Date.now() - (State.fetchedAt || 0);
+  const limit = S.refreshMin > 0 ? S.refreshMin * 60000 : Infinity;
+  if (age > limit) refresh({ quiet: true });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { maybeRefresh(); updateWeather(); if (State.route.view === 'home') { const d = $('.mast-date'); if (d) d.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); } } });
+addEventListener('online', () => { toast('Back online'); refresh({ quiet: true }); });
+addEventListener('offline', () => { if (['home', 'c', 'briefing'].includes(State.route.view)) render(true); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+/* ----- Service worker (offline support & installability) ----- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) toast('A new version of Daily Brief is ready', 'Reload', () => location.reload()); });
+    });
+  }).catch(() => {});
+}
+
+/* ----- Boot ----- */
+applyTheme(); applyScale(); updateBubble();
+loadCache();
+if (!location.hash) history.replaceState(null, '', '#/home');
+onRoute();
+updateWeather();
+scheduleAuto();
+if (!State.fetchedAt || Date.now() - State.fetchedAt > 5 * 60000) refresh({ quiet: !!State.fetchedAt });
+else scheduleTopUp(State.status, false);
+</script>
+</body>
+</html>

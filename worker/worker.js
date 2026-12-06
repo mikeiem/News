@@ -5,10 +5,15 @@
  * public relay the app uses otherwise (rss2json.com) is rate-limited. This tiny Worker fetches
  * the public RSS feed for the app, caches it for 10 minutes, and adds the CORS header.
  *
- * It is NOT an open proxy: it only fetches feeds from the hosts listed in ALLOWED_HOSTS.
- * If you add a new feed to index.html (SOURCES), add its host here too.
+ * It also fetches article pages for the app's ad-free reader (?page=1), so you don't depend on
+ * the free Jina Reader service and its limits. Only the page HTML is passed back; the app keeps
+ * just the story text.
+ *
+ * It is NOT an open proxy: feeds only from ALLOWED_HOSTS, article pages only from sites in
+ * ALLOWED_SITES (and their subdomains). If you add a source to index.html, add it here too.
  *
  * Usage from the app:  https://<your-worker>.workers.dev/?url=<encoded feed URL>
+ *                      https://<your-worker>.workers.dev/?page=1&url=<encoded article URL>
  * Deploy: see README.md → "Optional: deploy the Cloudflare Worker".
  */
 
@@ -22,6 +27,16 @@ const ALLOWED_HOSTS = [
   'www.nasa.gov', 'www.quantamagazine.org', 'www.sciencedaily.com', 'www.space.com',
   'www.seattletimes.com', 'www.king5.com', 'www.kiro7.com', 'mynorthwest.com', 'www.geekwire.com', 'washingtonstatestandard.com',
 ];
+
+// News sites whose article pages the reader may fetch (any subdomain, e.g. www.bbc.com).
+const ALLOWED_SITES = [
+  'bbc.com', 'bbc.co.uk', 'npr.org', 'theguardian.com', 'aljazeera.com', 'nytimes.com', 'abcnews.go.com', 'cbsnews.com',
+  'pbs.org', 'wired.com', 'theregister.com', 'arstechnica.com', 'theverge.com', 'techcrunch.com', '9to5mac.com',
+  'engadget.com', 'electrek.co', 'cnbc.com', 'marketwatch.com', 'espn.com', 'cbssports.com', 'nasa.gov',
+  'quantamagazine.org', 'sciencedaily.com', 'space.com', 'seattletimes.com', 'king5.com', 'kiro7.com',
+  'mynorthwest.com', 'geekwire.com', 'washingtonstatestandard.com', 'apnews.com', 'reuters.com',
+];
+const siteAllowed = host => ALLOWED_SITES.some(s => host === s || host.endsWith('.' + s));
 
 // Optional: lock the Worker to your site. Example: 'https://yourname.github.io'. Leave '*' to allow any origin.
 const ALLOWED_ORIGIN = '*';
@@ -39,23 +54,25 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: cors });
 
-    const target = new URL(request.url).searchParams.get('url');
+    const params = new URL(request.url).searchParams;
+    const target = params.get('url');
+    const isPage = params.get('page') === '1';
     if (!target) return new Response('Daily Brief feed relay is running. Use ?url=<feed URL>.', { headers: { ...cors, 'content-type': 'text/plain' } });
 
     let feed;
     try { feed = new URL(target); } catch { return new Response('Bad url', { status: 400, headers: cors }); }
-    if (feed.protocol !== 'https:' || !ALLOWED_HOSTS.includes(feed.hostname)) {
+    if (feed.protocol !== 'https:' || !(isPage ? siteAllowed(feed.hostname) : ALLOWED_HOSTS.includes(feed.hostname))) {
       return new Response('Host not allowed: ' + feed.hostname, { status: 403, headers: cors });
     }
 
     const cache = caches.default;
-    const cacheKey = new Request('https://daily-brief-cache.invalid/' + encodeURIComponent(feed.href));
+    const cacheKey = new Request('https://daily-brief-cache.invalid/' + (isPage ? 'p/' : '') + encodeURIComponent(feed.href));
     let res = await cache.match(cacheKey);
     if (!res) {
       const upstream = await fetch(feed.href, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (compatible; DailyBriefReader/1.0; personal RSS reader)',
-          'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
+          'Accept': isPage ? 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' : 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
         },
         redirect: 'follow',
         cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
@@ -63,7 +80,7 @@ export default {
       if (!upstream.ok) return new Response('Upstream error ' + upstream.status, { status: 502, headers: cors });
       const body = await upstream.text();
       res = new Response(body, {
-        headers: { 'content-type': upstream.headers.get('content-type') || 'application/xml; charset=utf-8', 'cache-control': `public, max-age=${CACHE_SECONDS}` },
+        headers: { 'content-type': upstream.headers.get('content-type') || (isPage ? 'text/html; charset=utf-8' : 'application/xml; charset=utf-8'), 'cache-control': `public, max-age=${isPage ? 3600 : CACHE_SECONDS}` },
       });
       ctx.waitUntil(cache.put(cacheKey, res.clone()));
     }

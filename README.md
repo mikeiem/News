@@ -3,6 +3,7 @@
 A calm, fast, ad-free personal news reader for iPhone, built as a Progressive Web App.
 Open it, see what matters, and move on.
 
+- **Read the whole article inside the app, with none of the publisher's ads.** Tap a story and the full text and photos open in a clean reading view. You never have to visit the ad-filled publisher page.
 - **No ads, no sponsored stories, no tracking, no autoplay, no pop-ups.** Betting-promo and shopping-deal posts that some feeds mix in are filtered out.
 - **Quality over quantity.** Home shows about 30 stories, not hundreds of headlines.
 - **A five-minute Morning Briefing** with the 10 stories that matter most.
@@ -20,7 +21,7 @@ Everything runs in your browser. There is no server, no account, and no paid sub
 | **Saved** | *Saved* (bookmarks) and *Reading List* (read-later, tick off when finished). Both are stored on the device and work offline |
 | **Search** | Headlines, summaries, publishers and sections — including saved stories. Recent searches and trending topics |
 | **Briefing** | The 10 most important stories across sections, with an estimated reading time and an optional AI-written briefing |
-| **Story (reading mode)** | Clean view of the headline, image and the publisher's own summary, a big *Read the full story at …* button, Save / Read Later / Share, **Multiple Perspectives** (how other publishers report the same event) and optional AI insights |
+| **Story (reading mode)** | The **full article, ad-free**: headline, byline, photos and the complete story text, followed by Save / Read Later / Share, **Multiple Perspectives** (how other publishers report the same event) and optional AI insights |
 | **Settings** | Theme (System / Light / Dark), text size, preferred sections, preferred and disabled publishers, hidden topics and publishers, stories on Home, stories per section, automatic refresh, weather location, API keys and connection status, clear cache, reset preferences |
 
 ### Smart features (no AI needed)
@@ -85,7 +86,7 @@ Then open <http://localhost:8080>. (Double-clicking `index.html` also works, but
 
 ## Where the news comes from
 
-Daily Brief reads publishers' **public RSS feeds** and a few public APIs. It shows only the headline, the short summary the publisher puts in its own feed, the image the feed points to, and a link to the original article. It never copies full articles and never scrapes web pages.
+Daily Brief reads publishers' **public RSS feeds** and a few public APIs to find the stories. When you open one, the ad-free reader (below) fetches that one article for you.
 
 | Section | Sources (default) |
 |---|---|
@@ -113,6 +114,16 @@ Daily Brief has three ways to do that, tried in this order:
 
 The relay only sees which public feed is requested — never your saved stories, settings or keys.
 
+### The ad-free reader
+
+When you tap a story, Daily Brief fetches the publisher's page through a reader service, then keeps only the story: paragraphs, subheadings, quotes, lists and story photos. Nothing from the page runs in the app. Scripts, ads, trackers, pop-ups, cookie banners, autoplay video and "recommended" boxes are all dropped, and the article is rebuilt as plain text in the app's own typography.
+
+- **Reader service:** your Cloudflare Worker if you set one up, otherwise [Jina Reader](https://jina.ai/reader/) (free, no account). Without a key, Jina allows about 20 articles a minute and sometimes pauses a busy site for a few minutes. A **free Jina key** (Settings → Article reader) removes both limits.
+- **Offline:** articles you open are kept on the device (the last 80, plus everything Saved or on your Reading List). Saving a story downloads it, and the Morning Briefing has **Download all 10 for offline**, which is handy before a flight or the ferry.
+- **Paywalls:** The New York Times and MarketWatch keep full stories for subscribers, so the reader can't show them. When another publisher covers the same story, Daily Brief puts the free report first and offers *"Read the same story ad-free from: BBC News · NPR …"*.
+- **AI** answers use the full article text once it is loaded, which gives better answers than the headline and summary alone.
+- The small *Original page ↗* link at the end of each story is still there if you ever want it.
+
 ---
 
 ## Optional: deploy the Cloudflare Worker (about 10 minutes, free)
@@ -123,7 +134,9 @@ The relay only sees which public feed is requested — never your saved stories,
 4. Copy the Worker's address, e.g. `https://daily-brief.yourname.workers.dev`. Opening it in a browser should say *"Daily Brief feed relay is running."*
 5. In Daily Brief open **Settings → News sources & connection → Cloudflare Worker URL**, paste the address, tap **Save**, then **Test Worker**.
 
-Optional hardening: in `worker.js` set `ALLOWED_ORIGIN` to your site (e.g. `'https://yourname.github.io'`). The Worker only fetches hosts in its `ALLOWED_HOSTS` list, so it can't be used as an open proxy. The free Workers plan allows 100,000 requests a day; Daily Brief uses roughly 30 per refresh, and the Worker caches each feed for 10 minutes.
+The Worker also fetches article pages for the ad-free reader, so with it you don't depend on Jina at all. Paste the new `worker.js` again if you deployed an older copy.
+
+Optional hardening: in `worker.js` set `ALLOWED_ORIGIN` to your site (e.g. `'https://yourname.github.io'`). The Worker only fetches feeds from its `ALLOWED_HOSTS` list and articles from the news sites in `ALLOWED_SITES`, so it can't be used as an open proxy. The free Workers plan allows 100,000 requests a day; Daily Brief uses roughly 30 per refresh, and the Worker caches each feed for 10 minutes.
 
 ---
 
@@ -136,6 +149,7 @@ All keys are typed into **Settings** on your phone and stored only in that brows
 | **The Guardian** | Guardian World, U.S., Technology, Business, Science and Sport via the official API | Register at <https://open-platform.theguardian.com/access/> → *Developer key* (free, emailed) | 1 request/second, 500/day — Daily Brief uses 6 per refresh |
 | **GNews** | Extra top headlines from many publishers in six sections | Sign up at <https://gnews.io> (free plan) and copy the API key | 100 requests/day — Daily Brief uses 6 at most once an hour |
 | **rss2json** | Lifts the free relay's new-feed limit | Sign up at <https://rss2json.com>, copy the API key | See rss2json's plan page |
+| **Jina Reader** | Removes the ad-free reader's free-tier limits and pauses | Sign up at <https://jina.ai> and copy the API key (free tokens, no card) | Generous; one article uses a few thousand tokens |
 | **Anthropic (AI)** | AI features below | See *AI features* | Pay-as-you-go |
 
 **Not included: NewsAPI.org** — its free plan only works from `localhost`, not from a published site.
@@ -197,4 +211,5 @@ Each install has its own storage: saved stories in Safari and in the Home Screen
 - Feed URLs occasionally change or disappear. Settings → Publishers shows each feed's status and error.
 - Grouping and trending use word statistics, not AI, so they are fast and private but occasionally group two different stories or miss a match.
 - iOS can clear a web app's storage if it hasn't been opened for several weeks.
-- Headlines, summaries and images belong to their publishers. Daily Brief shows them for personal reading, credits the publisher on every story, and always links to the original.
+- The reader works for most publishers. Paywalled stories can't be shown, and a page with an unusual layout may come out incomplete; then you'll see a note and the link to the original.
+- Articles, headlines and images belong to their publishers. Daily Brief is a personal reader: it credits the publisher on every story and always links to the original.

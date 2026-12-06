@@ -335,6 +335,23 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .rd .lede{font-family:var(--serif);font-size:calc(20px * var(--scale));line-height:1.55;color:var(--ink);margin:20px 0 0}
 .rd .note{font-size:13px;color:var(--ink-3);margin-top:10px;display:flex;gap:6px;align-items:center}
 .rd .cta{margin-top:22px}
+.art{margin-top:20px;font-family:var(--serif);font-size:calc(19px * var(--scale));line-height:1.62;color:var(--ink)}
+.art p{margin:0 0 1em}
+.art .byline{font-family:var(--sans);font-size:calc(14px * var(--scale));font-weight:600;color:var(--ink-2);margin-bottom:1.1em}
+.art h4{font-family:var(--serif);font-size:1.12em;font-weight:700;margin:1.5em 0 .5em;line-height:1.3}
+.art blockquote{margin:1.2em 0;padding:2px 0 2px 16px;border-left:3px solid var(--accent);color:var(--ink-2);font-style:italic}
+.art ul{margin:0 0 1em;padding-left:1.2em}.art li{margin:.35em 0}
+.art-fig{margin:1.2em 0;background:var(--surface-2);border-radius:var(--r-md);overflow:hidden}
+.art-fig img{width:100%;height:auto;display:block}
+.art-fig figcaption{font-family:var(--sans);font-size:13px;line-height:1.4;color:var(--ink-3);padding:8px 12px;background:var(--surface)}
+.art .art-src{font-family:var(--sans);align-items:flex-start;line-height:1.45}.art .art-src a{color:var(--accent)}
+.art-loading{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;color:var(--ink-3)}
+.sk-lines{margin-top:14px;display:grid;gap:12px}.sk-lines i{display:block;height:16px}
+.art-fail{display:flex;gap:10px;margin-top:18px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow);font-size:15px;line-height:1.45;color:var(--ink-2)}
+.art-fail>.ico{flex:none;margin-top:2px;color:var(--accent)}
+.art-fail p{margin:0 0 8px}.art-fail .alt-h{font-weight:600;color:var(--ink);margin-top:6px}
+.alt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.alt-btns .btn{min-height:38px;font-size:14px;padding:0 14px;border-radius:19px}
+.alt-btns .btn:not(.ghost){background:var(--accent-soft);color:var(--accent)}
 .rd .cta .btn{width:100%;min-height:52px;font-size:16.5px;border-radius:14px}
 .rd .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .rd .actions button{min-height:58px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2)}
@@ -539,6 +556,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
   <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.3 1.9-2.6 3.1M6.2 7.6C4.4 8.9 3.1 10.7 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.5 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -561,7 +579,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -640,14 +658,14 @@ const SUBTOPICS = {
    To add a feed: append an object here (and its host to worker/worker.js ALLOWED_HOSTS). */
 const SOURCES = [
   // World
-  { id:'nyt-world',   pub:'The New York Times', cat:'world', url:'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', cors:true },
+  { id:'nyt-world',   pub:'The New York Times', cat:'world', url:'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', cors:true, paywall:true },
   { id:'bbc-world',   pub:'BBC News',      cat:'world', url:'https://feeds.bbci.co.uk/news/world/rss.xml' },
   { id:'npr-world',   pub:'NPR',           cat:'world', url:'https://feeds.npr.org/1004/rss.xml' },
   { id:'guardian-world', pub:'The Guardian', cat:'world', url:'https://www.theguardian.com/world/rss' },
   { id:'aljazeera',   pub:'Al Jazeera',    cat:'world', url:'https://www.aljazeera.com/xml/rss/all.xml' },
   // U.S.
-  { id:'nyt-us',      pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', cors:true },
-  { id:'nyt-politics',pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml', cors:true, sub:'Washington' },
+  { id:'nyt-us',      pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', cors:true, paywall:true },
+  { id:'nyt-politics',pub:'The New York Times', cat:'us', url:'https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml', cors:true, paywall:true, sub:'Washington' },
   { id:'abc-top',     pub:'ABC News',      cat:'us', url:'https://feeds.abcnews.com/abcnews/topstories' },
   { id:'npr-national',pub:'NPR',           cat:'us', url:'https://feeds.npr.org/1003/rss.xml' },
   { id:'npr-politics',pub:'NPR',           cat:'us', url:'https://feeds.npr.org/1014/rss.xml', sub:'Washington' },
@@ -656,7 +674,7 @@ const SOURCES = [
   { id:'pbs',         pub:'PBS News',      cat:'us', url:'https://www.pbs.org/newshour/feeds/rss/headlines' },
   { id:'guardian-us', pub:'The Guardian',  cat:'us', url:'https://www.theguardian.com/us-news/rss', off:true },
   // Technology
-  { id:'nyt-tech',    pub:'The New York Times', cat:'tech', url:'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml', cors:true },
+  { id:'nyt-tech',    pub:'The New York Times', cat:'tech', url:'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml', cors:true, paywall:true },
   { id:'wired',       pub:'Wired',         cat:'tech', url:'https://www.wired.com/feed/rss', cors:true },
   { id:'register',    pub:'The Register',  cat:'tech', url:'https://www.theregister.com/headlines.atom', off:true },
   { id:'ars',         pub:'Ars Technica',  cat:'tech', url:'https://feeds.arstechnica.com/arstechnica/index' },
@@ -670,8 +688,8 @@ const SOURCES = [
   // Business & Finance
   { id:'cnbc-top',    pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114' },
   { id:'cnbc-finance',pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664', sub:'Markets', off:true },
-  { id:'marketwatch', pub:'MarketWatch',   cat:'business', url:'https://feeds.content.dowjones.io/public/rss/mw_topstories', cors:true },
-  { id:'nyt-business',pub:'The New York Times', cat:'business', url:'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', cors:true },
+  { id:'marketwatch', pub:'MarketWatch',   cat:'business', url:'https://feeds.content.dowjones.io/public/rss/mw_topstories', cors:true, paywall:true },
+  { id:'nyt-business',pub:'The New York Times', cat:'business', url:'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', cors:true, paywall:true },
   { id:'bbc-business',pub:'BBC News',      cat:'business', url:'https://feeds.bbci.co.uk/news/business/rss.xml' },
   { id:'npr-business',pub:'NPR',           cat:'business', url:'https://feeds.npr.org/1006/rss.xml' },
   { id:'guardian-business', pub:'The Guardian', cat:'business', url:'https://www.theguardian.com/business/rss', off:true },
@@ -687,8 +705,8 @@ const SOURCES = [
   { id:'cbs-sports',  pub:'CBS Sports',    cat:'sports', url:'https://www.cbssports.com/rss/headlines/', cors:true },
   { id:'bbc-sport',   pub:'BBC Sport',     cat:'sports', url:'https://feeds.bbci.co.uk/sport/rss.xml', off:true },
   // Science & Health
-  { id:'nyt-science', pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Science.xml', cors:true },
-  { id:'nyt-health',  pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml', cors:true, sub:'Health' },
+  { id:'nyt-science', pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Science.xml', cors:true, paywall:true },
+  { id:'nyt-health',  pub:'The New York Times', cat:'science', url:'https://rss.nytimes.com/services/xml/rss/nyt/Health.xml', cors:true, paywall:true, sub:'Health' },
   { id:'nasa',        pub:'NASA',          cat:'science', url:'https://www.nasa.gov/news-release/feed/', cors:true, sub:'Space' },
   { id:'quanta',      pub:'Quanta Magazine', cat:'science', url:'https://www.quantamagazine.org/feed/', cors:true },
   { id:'npr-science', pub:'NPR',           cat:'science', url:'https://feeds.npr.org/1007/rss.xml' },
@@ -721,7 +739,7 @@ const DEFAULTS = {
   disabled: SOURCES.filter(s => s.off).map(s => s.id),
   favorites: [], hiddenTopics: [], hiddenPubs: [],
   useRelay: true, workerUrl: '', guardianKey: '', gnewsKey: '', rss2jsonKey: '',
-  aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
+  readerKey: '', aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
   weather: 'seattle', wxUnit: 'F', wxLat: null, wxLon: null,
 };
 
@@ -1030,7 +1048,7 @@ function buildClusters(items) {
   }
   return clusters.map(finishCluster);
 }
-function itemQuality(it) { return (it.img ? 3 : 0) + (it.desc && it.desc.length > 60 ? 2 : 0) + (S.favorites.includes(it.pub) ? 2 : 0) + (it.src === 'hn' ? -2 : 0); }
+function itemQuality(it) { return ((SRC[it.src] || {}).paywall ? -5 : 0) + (it.img ? 3 : 0) + (it.desc && it.desc.length > 60 ? 2 : 0) + (S.favorites.includes(it.pub) ? 2 : 0) + (it.src === 'hn' ? -2 : 0); }
 const VEC = new WeakMap();
 function centrality(it, c) { const x = VEC.get(it); if (!x || !c.sum) return 0; let d = 0; x.v.forEach((w, t) => { const s = c.sum.get(t); if (s) d += w * s; }); return d / (x.n * c.norm); }
 function finishCluster(c) {
@@ -1136,7 +1154,7 @@ function analyze(allItems) {
     && !PROMO_RE.test(it.title) && !(SRC[it.src] && SRC[it.src].localOnly && !LOCAL_RE.test(it.title + ' ' + it.desc)));
   items.forEach(tagSubtopics);
   const clusters = buildClusters(items);
-  clusters.forEach(c => c.score = scoreCluster(c, now));
+  clusters.forEach(c => c.score = scoreCluster(c, now) * (c.items.every(i => (SRC[i.src] || {}).paywall) ? 0.55 : 1)); // stories only a paywalled site has sink, since the reader can't show them
   clusters.sort((a, b) => b.score - a.score);
   const byId = new Map(); clusters.forEach(c => c.items.forEach(i => byId.set(i.id, c)));
 
@@ -1182,6 +1200,8 @@ function aiReady() { return !!(S.aiKey && S.aiKey.trim()); }
 function storyMaterial(it, cluster) {
   const lines = [`PRIMARY STORY`, `Headline: ${it.title}`, `Publisher: ${it.pub}`, `Section: ${(CATS[it.cat] || {}).name || it.cat}`,
     `Published: ${it.t ? new Date(it.t).toISOString() : 'unknown'}`, `Summary: ${it.desc || '(no summary provided)'}`, `URL: ${it.link || '(none)'}`];
+  const full = articleText(it.id);
+  if (full) lines.push('', 'FULL ARTICLE TEXT', full.slice(0, 24000));
   const others = cluster ? cluster.items.filter(x => x.id !== it.id).slice(0, 8) : [];
   if (others.length) {
     lines.push('', 'RELATED COVERAGE FROM OTHER REPORTS');
@@ -1305,7 +1325,7 @@ function metaHtml(it, c, o = {}) {
 }
 function actionsHtml(it) {
   const saved = Lib.has('saved', it.id);
-  return `<div class="row-actions">${it.link ? `<a class="orig" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Read at ${esc(shortPub(it.pub))}${icon('ext', 'xs')}</a>` : ''}
+  return `<div class="row-actions">${it.link ? `<button class="orig" data-open="${it.id}">Read ad-free</button>` : ''}
     <button class="iconbtn ${saved ? 'on' : ''}" data-act="save" data-id="${it.id}" aria-label="${saved ? 'Remove from saved' : 'Save'}">${icon(saved ? 'bookmark-f' : 'bookmark', 'sm')}</button>
     <button class="iconbtn" data-act="share" data-id="${it.id}" aria-label="Share">${icon('share', 'sm')}</button>
     <button class="iconbtn" data-act="more" data-id="${it.id}" aria-label="More options">${icon('more', 'sm')}</button></div>`;
@@ -1456,7 +1476,7 @@ function savedRow(x, list) {
     <div class="txt"><div class="kicker"><span>${esc(catShort(x.cat))}</span>${done ? '<span class="sep">·</span><span style="color:var(--ok)">Finished</span>' : ''}</div>
     <h3 class="hl">${esc(x.title)}</h3>${metaHtml(x, null)}</div>
     ${x.img ? `<div class="thumb">${imgTag(x.img)}</div>` : ''}
-    <div class="row-actions">${x.link ? `<a class="orig" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Read at ${esc(shortPub(x.pub))}${icon('ext', 'xs')}</a>` : ''}
+    <div class="row-actions">${x.link ? `<button class="orig" data-open="${x.id}">Read ad-free</button>` : ''}
     ${list === 'later' ? `<button class="iconbtn ${done ? 'on' : ''}" data-act="toggle-done" data-id="${x.id}" aria-label="${done ? 'Mark as unread' : 'Mark as finished'}">${icon('check', 'sm')}</button>` : ''}
     <button class="iconbtn" data-act="share" data-id="${x.id}" aria-label="Share">${icon('share', 'sm')}</button>
     <button class="iconbtn" data-act="remove" data-list="${list}" data-id="${x.id}" aria-label="Remove">${icon('trash', 'sm')}</button></div></article>`;
@@ -1513,6 +1533,12 @@ function searchResults() {
 }
 
 /* ---------- Morning briefing ---------- */
+function briefDlLabel(n) {
+  const d = State.briefDl;
+  if (d && d.busy) return `${icon('download', 'sm')}Downloading ${d.n + 1 > d.of ? d.of : d.n + 1} of ${d.of}…`;
+  if (d && d.done) return `${icon('check', 'sm')}${d.ok} of ${d.of} ready offline`;
+  return `${icon('download', 'sm')}Download all ${n || (State.an ? State.an.brief.length : 10)} for offline`;
+}
 function viewBriefing() {
   const an = State.an;
   const part = dayPart();
@@ -1524,6 +1550,7 @@ function viewBriefing() {
   h += `<div class="ai-box" style="margin-top:16px">${aiReady()
     ? `<div class="ai-btns"><button class="btn" data-act="ai-brief">${icon('sparkle', 'sm')}Write my AI briefing</button></div><div class="ai-out" id="aiBrief">${(() => { const c = aiCacheGet('brief:' + an.brief.map(c => c.lead.id).join(',')); return c ? renderAiText(c.v) : ''; })()}</div><div class="ai-foot">Written by AI from the headlines and summaries below. It can make mistakes — check the original reporting.</div>`
     : `<div class="ai-off">${icon('sparkle', 'sm')} Want a written briefing? AI is optional and not configured. <button data-act="go-ai">Set up AI in Settings</button></div>`}</div>`;
+  h += `<div class="btns" style="margin-top:12px;justify-content:flex-start"><button class="btn" data-act="brief-offline" ${State.briefDl && State.briefDl.busy ? 'disabled' : ''}>${briefDlLabel(an.brief.length)}</button></div>`;
   h += `<div class="group" style="margin-top:14px">${an.brief.map((c, i) => { const it = c.lead; return `<article class="bitem tap ${Lib.read.has(it.id) ? 'is-read' : ''}" data-open="${it.id}" tabindex="0" role="button" style="--cat:${catColor(it.cat)}"><span class="n">${i + 1}</span><div>${kickerHtml(c, it)}<h3 class="hl">${esc(it.title)}</h3>${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${metaHtml(it, c)}</div></article>`; }).join('')}</div>`;
   h += `<div class="done"><div class="check">${icon('check')}</div><h3>You're caught up.</h3><p>That's the briefing. Enjoy your day.</p><div class="btns"><a class="btn" href="#/home">Back to Home</a></div></div>`;
   return h;
@@ -1574,6 +1601,14 @@ function viewSettings() {
     <div class="srow"><span class="lbl">Model</span>${sel('aiModel', S.aiModel, AI_MODELS)}</div>
     <div class="srow"><span class="lbl">Let AI read the original article<small>Uses web fetch (not with Haiku). Better answers, more tokens.</small></span>${sw('aiWebFetch', S.aiWebFetch)}</div></div>
     <p class="set-f">Your key is stored only in this browser's local storage and is sent only to api.anthropic.com. It is never part of the app's code or GitHub repository. Anyone with access to this unlocked device could use it.</p>`;
+  // Article reader
+  h += `<div class="set-h">Article reader</div><div class="set">
+    <div class="srow col"><span class="lbl">How it works<small>Tap a story and the full article opens right here, without the publisher's ads, pop-ups or trackers. The page is fetched by a reader service (your Worker if set, otherwise Jina Reader, free) and only the story text and photos are kept.</small></span></div>
+    <div class="srow col"><span class="lbl">Reader key (Jina AI, optional)<small>Free at jina.ai — no card needed. Without one you get about 20 articles a minute, and the service sometimes pauses busy sites.</small></span><form class="addrow" data-form="key" data-k="readerKey"><input name="k" type="password" placeholder="${S.readerKey ? '•••••••• saved' : 'jina_…'}" autocomplete="off" aria-label="Reader key"><button class="btn" type="submit">${S.readerKey ? 'Replace' : 'Save'}</button></form>${S.readerKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="readerKey" style="padding:0">Remove key</button></div>` : ''}</div>
+    <div class="srow"><span class="lbl">Articles saved for offline</span><span class="val" id="artCount">…</span></div>
+    <button class="srow btnrow" data-act="clear-articles">Delete downloaded articles</button></div>
+    <p class="set-f">Saved stories and your Reading List are downloaded automatically so you can read them offline. Paywalled stories (e.g. The New York Times) can't be shown; the app offers the same story from a free publisher instead.</p>`;
+  setTimeout(() => ArtDB.count().then(c => { const e = $('#artCount'); if (e) e.textContent = c; }), 0);
   // Weather
   h += `<div class="set-h">Weather</div><div class="set">
     <div class="srow"><span class="lbl">Location</span>${sel('weather', S.weather, [['off', 'Off'], ['seattle', 'Seattle'], ['bellevue', 'Bellevue'], ['redmond', 'Redmond'], ['here', 'My current location']])}</div>
@@ -1585,7 +1620,7 @@ function viewSettings() {
     <button class="srow btnrow danger" data-act="reset">Reset preferences…</button></div>
     <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept.</p>`;
   h += `<div class="set-h">About</div><div class="set"><button class="srow" data-act="help" style="width:100%;text-align:left"><span class="lbl">Controls &amp; shortcuts</span>${icon('help', 'sm')}</button><div class="srow"><span class="lbl">Version</span><span class="val">${APP_VERSION}</span></div></div>
-    <p class="foot">Daily Brief shows headlines and short summaries supplied by each publisher's public feed and links to the original article. No ads, no sponsored stories, no tracking.</p>`;
+    <p class="foot">Daily Brief gathers headlines from publishers' public feeds and shows each story as clean, ad-free text, with a link to the original page. No ads, no sponsored stories, no tracking.</p>`;
   return h;
 }
 </script>
@@ -1634,7 +1669,7 @@ function showHelp() {
   showModal(`<h2>Controls</h2><p style="color:var(--ink-3);margin:0;font-size:14px">Daily Brief works with touch, mouse and keyboard.</p>
   <h4>Touch</h4><div class="keys">
     <span><kbd>Pull down</kbd></span><span>Refresh the news (top of any page)</span>
-    <span><kbd>Tap</kbd></span><span>Open a story in clean reading mode</span>
+    <span><kbd>Tap</kbd></span><span>Open the full story, ad-free</span>
     <span><kbd>Long-press</kbd></span><span>Story options: save, read later, share, hide</span>
     <span><kbd>Swipe down</kbd></span><span>Close a story</span>
     <span><kbd>Tap a topic</kbd></span><span>Search everything about a trending topic</span></div>
@@ -1664,9 +1699,9 @@ function refreshSaveButtons(id) {
   $$(`[data-act="save"][data-id="${id}"]`).forEach(b => { b.classList.toggle('on', on); b.innerHTML = icon(on ? 'bookmark-f' : 'bookmark', 'sm'); b.setAttribute('aria-label', on ? 'Remove from saved' : 'Save'); });
   if (State.readerId === id) { const b = $('#rdSave'); b.classList.toggle('on', on); b.innerHTML = icon(on ? 'bookmark-f' : 'bookmark'); const a = $('#rdActSave'); if (a) { a.classList.toggle('on', on); a.innerHTML = icon(on ? 'bookmark-f' : 'bookmark') + (on ? 'Saved' : 'Save'); } }
 }
-function toggleSave(it) { if (!it) return; const on = Lib.toggle('saved', it); refreshSaveButtons(it.id); toast(on ? 'Saved' : 'Removed from Saved', on ? 'View' : 'Undo', () => on ? go('#/saved') : (Lib.toggle('saved', it), refreshSaveButtons(it.id))); if (State.route.view === 'saved') render(); }
+function toggleSave(it) { if (!it) return; const on = Lib.toggle('saved', it); if (on && it.link) getArticle(it).catch(() => {}); refreshSaveButtons(it.id); toast(on ? 'Saved' : 'Removed from Saved', on ? 'View' : 'Undo', () => on ? go('#/saved') : (Lib.toggle('saved', it), refreshSaveButtons(it.id))); if (State.route.view === 'saved') render(); }
 function toggleLater(it) {
-  if (!it) return; const on = Lib.toggle('later', it); toast(on ? 'Added to Reading List' : 'Removed from Reading List');
+  if (!it) return; const on = Lib.toggle('later', it); if (on && it.link) getArticle(it).catch(() => {}); toast(on ? 'Added to Reading List' : 'Removed from Reading List');
   const a = $('#rdActLater'); if (a && State.readerId === it.id) { a.classList.toggle('on', on); a.innerHTML = icon('glasses') + (on ? 'On List' : 'Read Later'); }
   if (State.route.view === 'saved') render();
 }
@@ -1706,11 +1741,10 @@ function readerHtml(it) {
   if (it.demo) h += `<div class="banner demo" style="margin:0 0 14px">${icon('info')}<div><b>Demo story — not real news.</b></div></div>`;
   h += `<div style="--cat:${catColor(it.cat)}">${c ? kickerHtml(c, it) : `<div class="kicker"><span>${esc(catShort(it.cat))}</span></div>`}</div>
     <h1>${esc(it.title)}</h1>
-    <div class="meta"><span class="pub">${esc(it.pub)}</span>${it.t ? `<span class="dot"></span><time>${esc(fullTime(it.t))}</time>` : '<span class="dot"></span><span>Time not provided</span>'}<span class="dot"></span><span>Summary · ${fmtRead(secs)}</span></div>`;
+    <div class="meta"><span class="pub">${esc(it.pub)}</span>${it.t ? `<span class="dot"></span><time>${esc(fullTime(it.t))}</time>` : '<span class="dot"></span><span>Time not provided</span>'}<span class="dot"></span><span id="rdReadTime">${it.link && !it.demo ? 'Full story' : 'Summary · ' + fmtRead(secs)}</span></div>`;
   if (it.img) h += `<div class="hero">${imgTag(it.img, true)}</div>`;
-  h += it.desc ? `<p class="lede">${esc(it.desc)}</p>` : `<p class="lede" style="color:var(--ink-3)">${esc(it.pub)} didn't include a summary with this headline.</p>`;
-  h += `<p class="note">${icon('info', 'xs')}Headline and summary from ${esc(it.pub)}. The full story is on the publisher's site.</p>`;
-  h += `<div class="cta">${it.link ? `<a class="btn primary" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Read the full story at ${esc(shortPub(it.pub))}${icon('ext', 'sm')}</a>` : `<button class="btn" disabled>Demo stories have no original article</button>`}</div>`;
+  if (it.link && !it.demo) h += `<div id="rdArticle" data-id="${it.id}">${artMem.has(it.id) ? articleHtml(it, artMem.get(it.id)) : articleLoadingHtml(it)}</div>`;
+  else h += (it.desc ? `<p class="lede">${esc(it.desc)}</p>` : '') + `<p class="note">${icon('info', 'xs')}Demo stories have no original article.</p>`;
   if (it.discuss) h += `<div class="btns" style="margin-top:8px"><a class="btn ghost" href="${esc(it.discuss)}" target="_blank" rel="noopener noreferrer">Discussion on Hacker News${icon('ext', 'xs')}</a></div>`;
   h += `<div class="actions">
     <button id="rdActSave" class="${saved ? 'on' : ''}" data-act="save" data-id="${it.id}">${icon(saved ? 'bookmark-f' : 'bookmark')}${saved ? 'Saved' : 'Save'}</button>
@@ -1727,13 +1761,13 @@ function readerHtml(it) {
     h += `<div class="ai-btns"><button class="btn" data-act="ai-sum" data-id="${it.id}">${icon('list', 'sm')}Summarize</button><button class="btn" data-act="ai-why" data-id="${it.id}">${icon('info', 'sm')}Why it matters</button></div>
       <div class="ai-out" id="aiOut">${cs ? `<div class="who">Summary</div>${renderAiText(cs.v)}` : ''}${cw ? `<div class="who">Why it matters</div>${renderAiText(cw.v)}` : ''}${chat.map(m => m.role === 'user' ? `<div class="q">${esc(m.content)}</div>` : renderAiText(m.content)).join('')}</div>
       <form class="ai-ask" data-form="ask" data-id="${it.id}"><input name="q" placeholder="Ask about this story…" autocomplete="off" enterkeyhint="send" aria-label="Ask about this story"><button class="iconbtn" type="submit" aria-label="Ask">${icon('send', 'sm')}</button></form>
-      <div class="ai-foot">${esc((AI_MODELS.find(m => m[0] === S.aiModel) || [, S.aiModel])[1].split(' — ')[0])} · uses the headline and summaries${S.aiWebFetch && S.aiModel !== 'claude-haiku-5-5' ? ' and may read the original article' : ''}. AI can make mistakes.</div>`;
+      <div class="ai-foot" id="aiFoot">${esc((AI_MODELS.find(m => m[0] === S.aiModel) || [, S.aiModel])[1].split(' — ')[0])} · uses ${artMem.has(it.id) ? 'the full article' : 'the headline and summaries'}${S.aiWebFetch && S.aiModel !== 'claude-haiku-5-5' ? ' and may read the original article' : ''}. AI can make mistakes.</div>`;
   }
   h += `</div>`;
   // Multiple perspectives
   if (c && c.pubs > 1) {
     const others = c.persp.filter(x => x.pub !== it.pub);
-    h += `<h3>${icon('layers')}Multiple Perspectives</h3><p class="sec-sub" style="margin:-4px 0 10px">${c.pubs} publishers are covering this story.</p><div class="group">${others.map(x => `<article class="crow tap" data-open="${x.id}" tabindex="0" role="button"><div class="kicker" style="color:var(--ink-2)">${esc(x.pub)}</div><h3 class="hl" style="margin-top:4px">${esc(x.title)}</h3>${x.desc ? `<p class="desc" style="-webkit-line-clamp:2">${esc(x.desc)}</p>` : ''}<div class="meta">${x.t ? ago(x.t) : ''}${x.link ? `<span class="dot"></span><a class="pub" style="color:var(--accent)" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Original ↗</a>` : ''}</div></article>`).join('')}</div>`;
+    h += `<h3>${icon('layers')}Multiple Perspectives</h3><p class="sec-sub" style="margin:-4px 0 10px">${c.pubs} publishers are covering this story.</p><div class="group">${others.map(x => `<article class="crow tap" data-open="${x.id}" tabindex="0" role="button"><div class="kicker" style="color:var(--ink-2)">${esc(x.pub)}</div><h3 class="hl" style="margin-top:4px">${esc(x.title)}</h3>${x.desc ? `<p class="desc" style="-webkit-line-clamp:2">${esc(x.desc)}</p>` : ''}<div class="meta">${x.t ? ago(x.t) : ''}${(SRC[x.src] || {}).paywall ? '<span class="dot"></span><span>Subscription</span>' : ''}</div></article>`).join('')}</div>`;
   }
   // More in section
   if (State.an && !it.demo) {
@@ -1748,6 +1782,7 @@ function openStory(id, fromHash) {
   State.readerId = id;
   Lib.markRead(id);
   $('#rdBody').innerHTML = readerHtml(it);
+  if (!artMem.has(id)) loadArticleInto(it);
   refreshSaveButtons(id);
   reader.scrollTop = 0;
   if (!reader.classList.contains('open')) {
@@ -1787,6 +1822,291 @@ $('#rdBigger').onclick = () => changeScale(1);
     y0 = null; dy = 0;
   });
 })();
+
+/* ----- Ad-free article reader ----------------------------------------------------------------
+   The publisher's page is fetched by a reader service (your Worker if set, else Jina Reader, free),
+   then only the story itself is kept: paragraphs, headings, quotes, lists and story photos.
+   Nothing from the page runs here (no scripts, ads, trackers, pop-ups); it is rebuilt as plain text. */
+const ART_MAX = 80;
+const ART_VER = 2; // bump when the extractor changes, so older copies are fetched again
+const artMem = new Map();
+const ArtDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('daily-brief', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('articles', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
+  }));
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('articles', mode); const req = fn(t.objectStore('articles')); t.oncomplete = () => res(req && 'result' in req ? req.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return {
+    async get(id) { try { return (await run('readonly', s => s.get(id))) || null; } catch { return null; } },
+    async put(rec) { try { await run('readwrite', s => s.put(rec)); this.trim(); } catch {} },
+    async trim() {
+      try {
+        const all = await run('readonly', s => s.getAll());
+        const keep = new Set([...Lib.saved, ...Lib.later].map(x => x.id));
+        const extra = all.filter(a => !keep.has(a.id)).sort((a, b) => b.at - a.at).slice(ART_MAX);
+        if (extra.length) await run('readwrite', s => { extra.forEach(a => s.delete(a.id)); return null; });
+      } catch {}
+    },
+    async clear() { artMem.clear(); try { await run('readwrite', s => s.clear()); } catch {} },
+    async count() { try { return await run('readonly', s => s.count()); } catch { return 0; } },
+  };
+})();
+
+const ART_JUNK = /(^|[\s_-])(ads?|adslot|advert\w*|promo\w*|sponsor\w*|newsletter\w*|subscri\w*|signup|related|recommend\w*|outbrain|taboola|share\w*|social|comments?|cookie\w*|consent|modal|popup|paywall|regwall|recirc\w*|trending|most-?read|most-?popular|breadcrumbs?|toolbar|video-?player|jwplayer|banner|nav\w*|menu|sidebar|rail|author-?bio|read-?more|more-?stories|up-?next|skip-?link|visually-?hidden|sr-only)([\s_-]|$)/i;
+const ART_KEEP = /article|story|body|content|main|post|entry|text|prose/i;
+const ART_BAD_P = /^(advertisement|ad|skip (to|advertisement).*|read more.*|related:.*|see also:?.*|sign up.*|subscribe.*|click here.*|follow us.*|share (this|on).*|copy link|listen to this article.*|image (source|caption):?.*|getty images|watch:.*|more:.*|download the .{1,30} app.*|©.*|copyright.*|all rights reserved.*|\d+ (seconds?|minutes?|hours?|days?) ago|(updated|published|posted)\b.{0,50})$/i;
+const ART_PROMO = /promo code|bonus bets?|sportsbook|bet resets?|gambling problem|1-800-gambler|odds boost|use code [A-Z0-9]{4,}|affiliate (link|commission)|we may earn (a )?commission|this (post|article) contains affiliate/i;
+const IMG_BAD = /doubleclick|googlesyndication|adservice|amazon-adsystem|pixel|beacon|tracking|analytics|\.gif(\?|$)|\blogo|icon|avatar|sprite|placeholder|blank\.|1x1|spacer/i;
+const artWords = s => ((s || '').match(/\S+/g) || []).length;
+const artClean = s => (s || '').replace(/\s+/g, ' ').trim();
+
+function extractArticle(html, url) {
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  const meta = n => { const m = d.querySelector(`meta[property="${n}"],meta[name="${n}"]`); return m ? artClean(m.getAttribute('content')) : ''; };
+  const abs = u => { try { const x = new URL(u, url); return /^https?:$/.test(x.protocol) ? x.href.replace(/^http:/, 'https:') : ''; } catch { return ''; } };
+  // Structured data (most news sites publish it): headline, author, date, sometimes the whole story text.
+  let ld = null;
+  d.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+    let j; try { j = JSON.parse(s.textContent); } catch { return; }
+    const walk = o => {
+      if (!o || typeof o !== 'object' || ld) return;
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (/Article|BlogPosting|Report/i.test([].concat(o['@type'] || []).join(' ')) && (o.articleBody || o.headline)) { ld = o; return; }
+      if (o['@graph']) walk(o['@graph']); if (o.mainEntity) walk(o.mainEntity);
+    };
+    walk(j);
+  });
+  const ldAuthor = ld ? [].concat(ld.author || []).map(a => typeof a === 'string' ? a : a && a.name).filter(a => a && !/^https?:/.test(a)).join(', ') : '';
+  const metaAuthor = [meta('author'), meta('article:author'), meta('byl')].find(a => a && !/^https?:/.test(a)) || '';
+  const art = {
+    byline: artClean(ldAuthor || metaAuthor).replace(/^by\s+/i, '').slice(0, 140),
+    image: abs(meta('og:image') || meta('twitter:image')),
+    paywalled: !!ld && /^false$/i.test(String(ld.isAccessibleForFree)),
+    blocks: [], words: 0,
+  };
+  const body = d.body;
+  if (body) {
+    body.querySelectorAll('script,style,noscript,iframe,form,button,svg,canvas,video,audio,object,embed,template,dialog,select,input,textarea,nav,header,footer,aside,[role=navigation],[role=banner],[role=complementary],[role=contentinfo],[role=dialog],[role=alert],[aria-hidden=true],[hidden]').forEach(e => e.remove());
+    body.querySelectorAll('[class],[id]').forEach(e => {
+      if (!e.isConnected) return;
+      const k = (e.getAttribute('class') || '') + ' ' + (e.id || '');
+      if (ART_JUNK.test(k) && !ART_KEEP.test(k)) e.remove();
+    });
+    // Find the element holding most of the story's paragraphs.
+    const scores = new Map();
+    body.querySelectorAll('p,pre,blockquote').forEach(p => {
+      const t = artClean(p.textContent); if (t.length < 25) return;
+      const s = 1 + (t.match(/,/g) || []).length + Math.min(t.length / 100, 3);
+      for (let e = p.parentElement, k = 0; e && k < 3; e = e.parentElement, k++) scores.set(e, (scores.get(e) || 0) + s / (k ? k * 2 : 1));
+    });
+    const linkLen = e => [...e.querySelectorAll('a')].reduce((n, a) => n + a.textContent.length, 0);
+    let best = null, bs = 0;
+    scores.forEach((s, e) => { const sc = s * (1 - Math.min(linkLen(e) / (e.textContent.length || 1), 1)); if (sc > bs) { bs = sc; best = e; } });
+    if (best) {
+      const roots = best.parentElement && best !== body ? [...best.parentElement.children].filter(ch => ch === best || (scores.get(ch) || 0) >= Math.max(8, bs * 0.25)) : [best];
+      const seen = new Set(), imgs = new Set(); let nImg = 0;
+      const heroKey = art.image.split('?')[0];
+      const add = (x, t) => { x = artClean(x); if (!x || seen.has(x)) return; if ((t === 'p' || t === 'li') && ((x.length < 200 && ART_BAD_P.test(x)) || ART_PROMO.test(x))) return; seen.add(x); art.blocks.push({ t, x }); };
+      const addImg = el => {
+        if (nImg >= 8) return;
+        const img = el.tagName === 'IMG' ? el : el.querySelector('img'); if (!img) return;
+        let src = img.getAttribute('data-src') || img.getAttribute('data-original') || '';
+        const set = img.getAttribute('srcset') || img.getAttribute('data-srcset') || (el.querySelector('source[srcset]') || { getAttribute: () => '' }).getAttribute('srcset');
+        if (!src && set) { const c = set.split(',').map(s => s.trim().split(/\s+/)).filter(p => p[0]).sort((a, b) => (parseInt(b[1]) || 0) - (parseInt(a[1]) || 0)); const mid = c.find(p => (parseInt(p[1]) || 0) <= 1200) || c[0]; src = mid && mid[0]; }
+        if (!src) src = img.getAttribute('src') || '';
+        src = abs(src);
+        const w = parseInt(img.getAttribute('width') || '0', 10);
+        if (!src || /^data:/.test(src) || IMG_BAD.test(src) || (w && w < 140) || imgs.has(src) || src.split('?')[0] === heroKey) return;
+        imgs.add(src); nImg++;
+        const cap = el.querySelector && el.querySelector('figcaption');
+        art.blocks.push({ t: 'img', src, x: cap ? artClean(cap.textContent).slice(0, 300) : '' });
+      };
+      const walk = el => {
+        for (const ch of el.children) {
+          const tag = ch.tagName;
+          if (/^H[2-6]$/.test(tag)) { const t = artClean(ch.textContent); if (t.length > 2 && t.length < 160) add(t, 'h'); }
+          else if (tag === 'H1') continue;
+          else if (tag === 'P') { const t = ch.textContent; if (t.length < 200 && linkLen(ch) / (t.length || 1) > 0.6) continue; add(t, 'p'); if (ch.querySelector('img')) addImg(ch); }
+          else if (tag === 'BLOCKQUOTE') add(ch.textContent, 'q');
+          else if (tag === 'UL' || tag === 'OL') {
+            const lis = [...ch.children].filter(li => li.tagName === 'LI');
+            const linky = lis.filter(li => linkLen(li) / (li.textContent.length || 1) > 0.6).length;
+            if (lis.length && linky <= lis.length / 2) lis.forEach(li => add(li.textContent, 'li'));
+          }
+          else if (tag === 'FIGURE' || tag === 'PICTURE' || tag === 'IMG') addImg(ch);
+          else if (tag === 'PRE') add(ch.textContent, 'p');
+          else walk(ch);
+        }
+      };
+      roots.forEach(r => (/^(P|BLOCKQUOTE|PRE)$/.test(r.tagName) ? walk({ children: [r] }) : walk(r)));
+    }
+  }
+  // Prefer the structured-data text when the page layout hid most of the story from us.
+  const domWords = art.blocks.reduce((n, b) => n + (b.t === 'img' ? 0 : artWords(b.x)), 0);
+  const ldBody = ld && typeof ld.articleBody === 'string' ? ld.articleBody.trim() : '';
+  if (ldBody && artWords(ldBody) > 80 && artWords(ldBody) > domWords * 1.3) {
+    let paras = ldBody.split(/\n\s*\n|\r?\n/).map(artClean).filter(Boolean);
+    if (paras.length < 3 && ldBody.length > 1200) { const sent = ldBody.match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [ldBody]; paras = []; for (let i = 0; i < sent.length; i += 3) paras.push(artClean(sent.slice(i, i + 3).join(''))); }
+    art.blocks = paras.filter(p => !(p.length < 200 && ART_BAD_P.test(p)) && !ART_PROMO.test(p)).map(x => ({ t: 'p', x }));
+  }
+  // Drop trailing boilerplate (author blurbs, sign-offs) and a leading repeat of the headline.
+  while (art.blocks.length && art.blocks[art.blocks.length - 1].t !== 'img' && artWords(art.blocks[art.blocks.length - 1].x) < 6) art.blocks.pop();
+  art.words = art.blocks.reduce((n, b) => n + (b.t === 'img' ? 0 : artWords(b.x)), 0);
+  return art;
+}
+
+// Fallback for sites that show the reader a bot check in HTML mode: take Jina's text version of the
+// page and keep the longest run of real paragraphs (menus, link lists and footers are dropped).
+function extractFromMarkdown(md) {
+  const LINK = /\[([^\]]*)\]\([^)]*\)/g;
+  const unlink = p => p.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(LINK, '$1').replace(/[*_#>`]+/g, ' ');
+  const info = md.replace(/\r/g, '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+    const txt = artClean(unlink(p));
+    const linkTxt = (p.match(LINK) || []).join('').length;
+    const img = p.match(/^!\[([^\]]*)\]\((https:[^)\s]+)/);
+    const head = /^#{1,4}\s/.test(p) && txt.length < 160;
+    const list = /^\s*([*+-]|\d+\.)\s/.test(p);
+    const good = !list && !head && (p.match(/\|/g) || []).length < 4 && artWords(txt) >= 12 && linkTxt / (p.length || 1) < 0.35 && !(txt.length < 200 && ART_BAD_P.test(txt)) && !ART_PROMO.test(txt);
+    return { txt, good, img, head };
+  });
+  let best = [0, -1, 0];
+  for (let i = 0; i < info.length;) {
+    if (!info[i].good) { i++; continue; }
+    let gap = 0, score = 0, last = i;
+    for (let j = i; j < info.length; j++) { if (info[j].good) { gap = 0; score += artWords(info[j].txt); last = j; } else if (++gap > 2) break; }
+    if (score > best[2]) best = [i, last, score];
+    i = last + 1;
+  }
+  const blocks = [];
+  for (let k = best[0]; k <= best[1]; k++) {
+    const b = info[k];
+    if (b.good) blocks.push({ t: 'p', x: b.txt });
+    else if (b.head) blocks.push({ t: 'h', x: b.txt });
+    else if (b.img && !IMG_BAD.test(b.img[2])) blocks.push({ t: 'img', src: b.img[2], x: '' });
+  }
+  return { byline: '', image: '', paywalled: false, blocks, words: best[2] };
+}
+async function readerMarkdown(url) {
+  const headers = { Accept: 'application/json' };
+  if (S.readerKey && S.readerKey.trim()) headers.Authorization = 'Bearer ' + S.readerKey.trim();
+  const r = await readerFetchT('https://r.jina.ai/' + url, 35000, { headers });
+  if (!r.ok) return null;
+  const j = await r.json().catch(() => null);
+  return j && j.data && j.data.content ? extractFromMarkdown(j.data.content) : null;
+}
+function readerFetchT(url, ms, opts = {}) { const t = withTimeout(ms); return fetch(url, { ...opts, signal: t.signal }).finally(t.done); }
+async function readerFetch(url) {
+  const w = workerBase();
+  if (w) {
+    try { const r = await readerFetchT(`${w}/?page=1&url=${encodeURIComponent(url)}`, 25000); if (r.ok) { const html = await r.text(); if (html.length > 500) return { html, via: 'your Worker' }; } } catch {}
+  }
+  const headers = { 'X-Return-Format': 'html', 'X-Timeout': '20' };
+  if (S.readerKey && S.readerKey.trim()) headers.Authorization = 'Bearer ' + S.readerKey.trim();
+  let r;
+  try { r = await readerFetchT('https://r.jina.ai/' + url, 35000, { headers }); }
+  catch (e) { throw Object.assign(new Error(e.name === 'AbortError' ? 'The reader took too long' : 'Could not reach the reader service'), { kind: 'fail' }); }
+  if (r.ok) return { html: await r.text(), via: 'Jina Reader' };
+  let msg = ''; try { const j = await r.json(); msg = j.message || j.readableMessage || ''; } catch {}
+  const e = new Error(msg || 'Reader error ' + r.status);
+  if (r.status === 403 && /blocked until/i.test(msg)) { e.kind = 'busy'; const m = msg.match(/until (.+?\d{4} [\d:]+ GMT[+-]\d{4})/); e.until = m ? Date.parse(m[1]) : null; }
+  else if (r.status === 429) e.kind = 'rate';
+  else if (r.status === 401) e.kind = 'key';
+  else e.kind = 'fail';
+  throw e;
+}
+const artInflight = new Map();
+function getArticle(it) {
+  if (artMem.has(it.id)) return Promise.resolve(artMem.get(it.id));
+  if (artInflight.has(it.id)) return artInflight.get(it.id);
+  const p = (async () => {
+    const hit = await ArtDB.get(it.id);
+    if (hit && hit.art && (hit.v === ART_VER || !navigator.onLine)) { artMem.set(it.id, hit.art); return hit.art; }
+    if (!navigator.onLine) throw Object.assign(new Error('offline'), { kind: 'offline' });
+    let { html, via } = await readerFetch(it.link);
+    let art = extractArticle(html, it.link);
+    if (art.words < 60 && !art.paywalled && !(SRC[it.src] || {}).paywall) { const md = await readerMarkdown(it.link).catch(() => null); if (md && md.words > art.words) art = md, via = 'Jina Reader'; }
+    art.via = via; art.at = Date.now();
+    if (art.words < 60) throw Object.assign(new Error('no text'), { kind: art.paywalled || (SRC[it.src] || {}).paywall ? 'paywall' : 'empty' });
+    artMem.set(it.id, art);
+    await ArtDB.put({ id: it.id, v: ART_VER, at: Date.now(), art });
+    return art;
+  })();
+  artInflight.set(it.id, p);
+  p.then(() => artInflight.delete(it.id), () => artInflight.delete(it.id));
+  return p;
+}
+function articleText(id) { const a = artMem.get(id); return a ? a.blocks.filter(b => b.t !== 'img').map(b => b.x).join('\n\n') : ''; }
+
+function articleHtml(it, art) {
+  let h = '', list = false;
+  if (art.byline) h += `<p class="byline">By ${esc(art.byline)}</p>`;
+  if (!it.img && art.image) h += `<figure class="art-fig">${imgTag(art.image, true)}</figure>`;
+  art.blocks.forEach(b => {
+    if (b.t !== 'li' && list) { h += '</ul>'; list = false; }
+    if (b.t === 'p') h += `<p>${esc(b.x)}</p>`;
+    else if (b.t === 'h') h += `<h4>${esc(b.x)}</h4>`;
+    else if (b.t === 'q') h += `<blockquote>${esc(b.x)}</blockquote>`;
+    else if (b.t === 'li') { if (!list) { h += '<ul>'; list = true; } h += `<li>${esc(b.x)}</li>`; }
+    else if (b.t === 'img') h += `<figure class="art-fig">${imgTag(b.src)}${b.x ? `<figcaption>${esc(b.x)}</figcaption>` : ''}</figure>`;
+  });
+  if (list) h += '</ul>';
+  const partial = art.words < 150;
+  h += `<p class="note art-src">${icon('info', 'xs')}<span>${partial ? `This may be only part of the story. ` : ''}Ad-free text from ${esc(it.pub)}, fetched by ${esc(art.via || 'the reader')}. <a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Original page ↗</a></span></p>`;
+  return `<div class="art">${h}</div>`;
+}
+function freeAlternatives(it) {
+  const c = State.an && State.an.byId.get(it.id);
+  if (!c) return [];
+  const seen = new Set([it.pub]);
+  return c.items.filter(x => x.id !== it.id && x.link && !(SRC[x.src] || {}).paywall && !seen.has(x.pub) && seen.add(x.pub)).slice(0, 4);
+}
+function articleFailHtml(it, e) {
+  const pub = esc(shortPub(it.pub));
+  const until = e.until ? ` until about ${esc(clockTime(e.until))}` : ' for a little while';
+  const why = {
+    paywall: `${esc(it.pub)} keeps this story behind a subscription, so the full text can't be shown here.`,
+    busy: `The free reader service has paused requests to ${pub}${until}.${S.readerKey ? '' : ' A free reader key (Settings → Article reader) avoids these pauses.'}`,
+    rate: `The free reader is busy. Wait a minute and try again${S.readerKey ? '' : ', or add a free reader key in Settings → Article reader'}.`,
+    key: `The reader key in Settings was refused. Check it, or remove it to use the free tier.`,
+    offline: `You're offline, and this story wasn't saved for offline reading.`,
+    empty: `Couldn't find the story text on ${pub}'s page.`,
+    fail: `Couldn't load the full story (${esc(e.message)}).`,
+  }[e.kind] || `Couldn't load the full story.`;
+  const alts = freeAlternatives(it);
+  let h = it.desc ? `<p class="lede">${esc(it.desc)}</p>` : '';
+  h += `<div class="art-fail">${icon('info', 'sm')}<div><p>${why}</p>`;
+  if (alts.length) h += `<p class="alt-h">Read the same story ad-free from:</p><div class="alt-btns">${alts.map(x => `<button class="btn" data-open="${x.id}">${esc(x.pub)}</button>`).join('')}</div>`;
+  h += `<div class="alt-btns">${e.kind !== 'paywall' && e.kind !== 'offline' ? `<button class="btn ghost" data-act="art-retry" data-id="${it.id}">${icon('refresh', 'sm')}Try again</button>` : ''}<a class="btn ghost" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Original page ↗</a></div></div></div>`;
+  return h;
+}
+async function loadArticleInto(it) {
+  if (!it || !it.link || it.demo) return;
+  const box = () => { const b = $('#rdArticle'); return b && b.dataset.id === it.id ? b : null; };
+  try {
+    const art = await getArticle(it);
+    const b = box(); if (!b) return;
+    b.innerHTML = articleHtml(it, art);
+    const rt = $('#rdReadTime'); if (rt) rt.textContent = fmtRead(Math.round(art.words / 230 * 60));
+    const af = $('#aiFoot'); if (af) af.textContent = af.textContent.replace('uses the headline and summaries', 'uses the full article');
+  } catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, e); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } }
+}
+function articleLoadingHtml(it) {
+  return `${it.desc ? `<p class="lede">${esc(it.desc)}</p>` : ''}<div class="art-loading"><span class="dots"><i></i><i></i><i></i></span>Loading the full story, ad-free…</div><div class="sk-lines"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk" style="width:70%"></i></div>`;
+}
+// Download stories ahead of time (Morning Briefing → "Save for offline"). Paced to respect the free reader's limit.
+async function prefetchArticles(items, onStep) {
+  const gap = S.readerKey ? 700 : 3300; let ok = 0, n = 0;
+  for (const it of items) {
+    if (!it.link || it.demo) continue;
+    const had = artMem.has(it.id) || !!(await ArtDB.get(it.id));
+    try { await getArticle(it); ok++; } catch {}
+    onStep && onStep(++n, ok);
+    if (!had) await new Promise(r => setTimeout(r, gap));
+  }
+  return ok;
+}
 
 /* ----- AI actions ----- */
 function aiOutEl() { return $('#aiOut'); }
@@ -2039,7 +2359,7 @@ document.addEventListener('submit', e => {
   if (kind === 'search') { const q = $('#q').value.trim(); if (q) { const r = Store.get('recentq', []).filter(x => x.toLowerCase() !== q.toLowerCase()); r.unshift(q); Store.set('recentq', r.slice(0, 8)); } $('#q').blur(); }
   else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
   else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } S.workerUrl = v; saveSettings(); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
-  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k !== 'aiKey') refresh({ quiet: true }); }
+  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
   else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
 });
 document.addEventListener('input', e => {
@@ -2114,8 +2434,16 @@ function handleAct(a) {
       try { if (self.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.includes('img')).map(k => caches.delete(k))); } } catch {}
       toast('Cache cleared'); render(true); refresh({ quiet: true }); } }] }); break;
     case 'reset': showSheet({ title: 'Reset preferences?', sub: 'Theme, sections, publishers, hidden topics and text size go back to defaults. API keys, saved stories and your reading list are kept.', options: [{ label: 'Reset preferences', icon: 'refresh', danger: true, fn: () => {
-      const keep = { aiKey: S.aiKey, guardianKey: S.guardianKey, gnewsKey: S.gnewsKey, rss2jsonKey: S.rss2jsonKey, workerUrl: S.workerUrl };
+      const keep = { readerKey: S.readerKey, aiKey: S.aiKey, guardianKey: S.guardianKey, gnewsKey: S.gnewsKey, rss2jsonKey: S.rss2jsonKey, workerUrl: S.workerUrl };
       S = Object.assign({}, DEFAULTS, keep); saveSettings(); applyTheme(); applyScale(); State.an = analyze(State.items); render(true); toast('Preferences reset'); } }] }); break;
+    case 'clear-articles': showSheet({ title: 'Delete downloaded articles?', sub: 'Stories will be fetched again the next time you open them.', options: [{ label: 'Delete', icon: 'trash', danger: true, fn: async () => { await ArtDB.clear(); toast('Downloaded articles deleted'); render(true); } }] }); break;
+    case 'art-retry': { const b = $('#rdArticle'); if (it && b) { b.innerHTML = articleLoadingHtml(it); loadArticleInto(it); } break; }
+    case 'brief-offline': {
+      const list = (State.an ? State.an.brief : []).map(c => c.lead); if (!list.length || (State.briefDl && State.briefDl.busy)) break;
+      const upd = () => { const el = $('[data-act="brief-offline"]'); if (el) { el.innerHTML = briefDlLabel(); el.disabled = State.briefDl.busy; } };
+      State.briefDl = { busy: true, n: 0, of: list.length, ok: 0 }; upd();
+      prefetchArticles(list, (k, ok) => { State.briefDl.n = k; State.briefDl.ok = ok; upd(); }).then(ok => { State.briefDl = { busy: false, ok, of: list.length, done: true }; upd(); toast(`${ok} of ${list.length} stories ready to read offline`); });
+      break; }
     case 'ai-sum': aiRun('sum', it); break;
     case 'ai-why': aiRun('why', it); break;
     case 'ai-brief': aiBriefing(); break;

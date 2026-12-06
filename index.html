@@ -579,7 +579,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -907,6 +907,7 @@ function parseRss2Json(j, src) {
 }
 function upgradeImg(u) {
   if (!u) return '';
+  if (/rss-pixel|[\/_-]pixel\.|spacer\.|1x1\.|blank\.gif/i.test(u)) return '';
   u = u.replace(/&amp;/g, '&');
   u = u.replace(/(ichef\.bbci\.co\.uk\/(?:ace\/)?(?:standard|news))\/\d+\//, '$1/800/');
   u = u.replace(/(i\.guim\.co\.uk\/img\/.+?\?)(.*)$/, (m, a) => m); // guardian urls are signed; keep as-is
@@ -2039,11 +2040,24 @@ function getArticle(it) {
 }
 function articleText(id) { const a = artMem.get(id); return a ? a.blocks.filter(b => b.t !== 'img').map(b => b.x).join('\n\n') : ''; }
 
+function imgKey(u) {
+  try {
+    const x = new URL(u);
+    for (const p of ['url', 'img', 'src', 'image']) { const v = x.searchParams.get(p); if (v && /\.(jpe?g|png|webp|gif|avif)/i.test(v)) return imgKey(new URL(v, x).href); }
+    const parts = decodeURIComponent(x.pathname).split('/').filter(Boolean);
+    let name = parts.pop() || '';
+    if (/^\d{2,4}(x\d{2,4})?$/.test(name) && parts.length) name = parts.pop();
+    return name.toLowerCase().replace(/(\.(jpe?g|png|webp|gif|avif))+$/, '').replace(/([_-](\d{2,4}x\d{2,4}|\d{2,4}w|scaled|large|medium|small|thumb\w*|e\d{6,}))+$/, '');
+  } catch { return u; }
+}
 function articleHtml(it, art) {
   let h = '', list = false;
   if (art.byline) h += `<p class="byline">By ${esc(art.byline)}</p>`;
-  if (!it.img && art.image) h += `<figure class="art-fig">${imgTag(art.image, true)}</figure>`;
+  const heroImg = upgradeImg(it.img);
+  if (!heroImg && art.image) h += `<figure class="art-fig">${imgTag(art.image, true)}</figure>`;
+  const shown = new Set([heroImg, art.image].filter(Boolean).map(imgKey));
   art.blocks.forEach(b => {
+    if (b.t === 'img') { const k = imgKey(b.src); if (shown.has(k)) return; shown.add(k); }
     if (b.t !== 'li' && list) { h += '</ul>'; list = false; }
     if (b.t === 'p') h += `<p>${esc(b.x)}</p>`;
     else if (b.t === 'h') h += `<h4>${esc(b.x)}</h4>`;

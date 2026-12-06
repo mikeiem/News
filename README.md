@@ -17,6 +17,7 @@ Everything runs in your browser. There is no server, no account, and no paid sub
 | Screen | What it does |
 |---|---|
 | **Home** | Masthead with date, greeting and weather · Morning Briefing button · Today's Top Stories (one large feature + 7 more) · Trending Now · News Radar · Your Daily Mix · Developing Stories · More Headlines |
+| **Money** (section chip after Tech) | A markets dashboard above the money news: S&P 500, Dow, Nasdaq and Russell 2000 with intraday charts · market open/closed with countdown · stock futures when the market is closed · VIX, 10-year yield, oil, gold, bitcoin, dollar · **your watchlist** of stocks, ETFs and mutual funds (add by ticker or name) · top gainers, losers and most active · **What's coming**: this week's U.S. economic reports (jobs, inflation, Fed) and big-company earnings · tap any symbol for a 1D–5Y chart, key numbers and related headlines · optional AI "Explain today's market". Money news comes from CNBC (Markets, Investing, Earnings, Personal Finance), Bloomberg, MarketWatch, Nasdaq and the Federal Reserve, with topics Markets, Earnings, Fed & Rates, Economy, ETFs & Funds, Crypto and Personal Finance |
 | **World / Tech / Sports** (bottom tabs) and **U.S., Business, Science, Local** (section chips) | One consistent feed per section, with sub-topic filters (e.g. Tech → AI, Apple, Microsoft, Google, Cybersecurity, Chips, Quantum, Space, EVs; Sports → NFL, NBA, MLB, NHL, College Football, College Basketball, Golf) and Top / Latest sorting |
 | **Saved** | *Saved* (bookmarks) and *Reading List* (read-later, tick off when finished). Both are stored on the device and work offline |
 | **Search** | Headlines, summaries, publishers and sections — including saved stories. Recent searches and trending topics |
@@ -93,6 +94,7 @@ Daily Brief reads publishers' **public RSS feeds** and a few public APIs to find
 | World | The New York Times, BBC News, NPR, The Guardian, Al Jazeera |
 | U.S. | The New York Times (U.S. + Politics), ABC News, NPR (National + Politics), BBC News, CBS News, PBS News |
 | Technology | The New York Times, Wired, Ars Technica, The Verge, TechCrunch, BBC News, 9to5Mac, Engadget, Electrek, Hacker News |
+| Money | CNBC (Markets, Investing, Earnings, Personal Finance), Bloomberg Markets, MarketWatch Market Pulse, Nasdaq, Federal Reserve (policy announcements only) |
 | Business | CNBC, MarketWatch, The New York Times, BBC News, NPR |
 | Sports | ESPN (top + NFL, NBA, MLB, NHL, college football, college basketball, golf), CBS Sports |
 | Science & Health | The New York Times (Science + Health), NASA, Quanta Magazine, NPR (Science + Health), BBC News, ScienceDaily, Space.com |
@@ -102,6 +104,10 @@ Off by default (switch on in Settings → Publishers): The Register, The Guardia
 
 Weather comes from [Open-Meteo](https://open-meteo.com) (free, no key). The default location is Seattle; Settings can switch it to Bellevue, Redmond, your current location, or off.
 
+### Market data (Money)
+
+Quotes, charts, movers and symbol search come from Yahoo Finance; the earnings and economic calendars come from Nasdaq. Neither lets a web page read them directly, so they go through your Worker if you have one, otherwise Jina Reader. Quotes refresh every minute while the market is open and you're on the Money page, and may be delayed up to 15 minutes. Mutual funds are priced once a day after the close. Market-holiday dates (NYSE) are built in for 2026–2027 and need adding for later years. Everything on the Money page is for information only, not investment advice.
+
 ### Why some feeds need a relay
 
 Browsers block a web page from reading another site's data unless that site allows it (CORS). About half the feeds above allow it (NYT, ESPN, CBS Sports, MarketWatch, NASA, Wired, Quanta, Hacker News) and load directly. The rest — BBC, NPR, The Verge, Ars Technica, The Seattle Times and others — have to be fetched by a relay. **Reuters and AP no longer publish public RSS feeds**, so they aren't included.
@@ -109,7 +115,7 @@ Browsers block a web page from reading another site's data unless that site allo
 Daily Brief has three ways to do that, tried in this order:
 
 1. **Your own Cloudflare Worker** (optional, free, recommended) — fast, private, no limits worth worrying about. See below.
-2. **rss2json.com** (on by default) — a free public relay. It limits how many *new* feeds it converts per period, so on the first run some feeds show **"Queued"** in Settings and arrive over the next few minutes (the app retries quietly). A **free rss2json account key** (Settings → News sources) lifts that limit.
+2. **rss2json.com** (on by default), with **Jina Reader** as a second free relay when rss2json says a feed is queued — a free public relay. It limits how many *new* feeds it converts per period, so on the first run some feeds show **"Queued"** in Settings and arrive over the next few minutes (the app retries quietly). A **free rss2json account key** (Settings → News sources) lifts that limit.
 3. Feeds that allow direct access never need a relay.
 
 The relay only sees which public feed is requested — never your saved stories, settings or keys.

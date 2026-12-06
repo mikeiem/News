@@ -26,7 +26,11 @@ const ALLOWED_HOSTS = [
   'www.espn.com', 'www.cbssports.com',
   'www.nasa.gov', 'www.quantamagazine.org', 'www.sciencedaily.com', 'www.space.com',
   'www.seattletimes.com', 'www.king5.com', 'www.kiro7.com', 'mynorthwest.com', 'www.geekwire.com', 'washingtonstatestandard.com',
+  // Money: news feeds, plus market data (quotes, movers, search) and the earnings / economic calendars
+  'feeds.bloomberg.com', 'www.nasdaq.com', 'www.federalreserve.gov',
+  'query1.finance.yahoo.com', 'api.nasdaq.com',
 ];
+const SHORT_CACHE = { 'query1.finance.yahoo.com': 60, 'api.nasdaq.com': 3600 }; // seconds
 
 // News sites whose article pages the reader may fetch (any subdomain, e.g. www.bbc.com).
 const ALLOWED_SITES = [
@@ -57,6 +61,7 @@ export default {
     const params = new URL(request.url).searchParams;
     const target = params.get('url');
     const isPage = params.get('page') === '1';
+    const ttl = (host => SHORT_CACHE[host] || (isPage ? 3600 : CACHE_SECONDS));
     if (!target) return new Response('Daily Brief feed relay is running. Use ?url=<feed URL>.', { headers: { ...cors, 'content-type': 'text/plain' } });
 
     let feed;
@@ -72,15 +77,15 @@ export default {
       const upstream = await fetch(feed.href, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (compatible; DailyBriefReader/1.0; personal RSS reader)',
-          'Accept': isPage ? 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' : 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
+          'Accept': feed.hostname === 'api.nasdaq.com' || feed.hostname.endsWith('finance.yahoo.com') ? 'application/json, text/plain, */*' : isPage ? 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' : 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
         },
         redirect: 'follow',
-        cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
+        cf: { cacheTtl: ttl(feed.hostname), cacheEverything: true },
       });
       if (!upstream.ok) return new Response('Upstream error ' + upstream.status, { status: 502, headers: cors });
       const body = await upstream.text();
       res = new Response(body, {
-        headers: { 'content-type': upstream.headers.get('content-type') || (isPage ? 'text/html; charset=utf-8' : 'application/xml; charset=utf-8'), 'cache-control': `public, max-age=${isPage ? 3600 : CACHE_SECONDS}` },
+        headers: { 'content-type': upstream.headers.get('content-type') || (isPage ? 'text/html; charset=utf-8' : 'application/xml; charset=utf-8'), 'cache-control': `public, max-age=${ttl(feed.hostname)}` },
       });
       ctx.waitUntil(cache.put(cacheKey, res.clone()));
     }

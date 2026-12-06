@@ -48,7 +48,7 @@
   --ink:#141414; --ink-2:#4B4945; --ink-3:#8A867E; --line:rgba(20,18,14,.09); --line-2:rgba(20,18,14,.14);
   --accent:#D2352B; --accent-2:#B42A21; --accent-soft:rgba(210,53,43,.10); --on-accent:#fff;
   --warn-bg:#FFF4D6; --warn-ink:#6B4E00; --ok:#2E8B57;
-  --c-world:#2F6FDB; --c-us:#B8322A; --c-tech:#7A4DD8; --c-business:#1E8A5A; --c-sports:#D9661A; --c-science:#0E8F95; --c-local:#4B7F2E; --c-demo:#8A867E;
+  --c-world:#2F6FDB; --c-us:#B8322A; --c-tech:#7A4DD8; --c-business:#1E8A5A; --c-sports:#D9661A; --c-science:#0E8F95; --c-local:#4B7F2E; --c-money:#B7791F; --up:#13804F; --down:#C8372D; --c-demo:#8A867E;
   --shadow:0 1px 1px rgba(0,0,0,.03),0 4px 18px rgba(30,24,10,.06);
   --shadow-lg:0 10px 40px rgba(20,16,8,.18);
   --glass:rgba(247,245,240,.78);
@@ -69,7 +69,7 @@
     --ink:#F3F1EC; --ink-2:#BDBAB3; --ink-3:#8A877F; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
     --accent:#FF5B4A; --accent-2:#FF7A6B; --accent-soft:rgba(255,91,74,.14); --on-accent:#fff;
     --warn-bg:#3A2F12; --warn-ink:#F5D78A; --ok:#4CC38A;
-    --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B;
+    --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B; --c-money:#F2C14E; --up:#3DD68C; --down:#FF6B5E;
     --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 18px rgba(0,0,0,.35);
     --shadow-lg:0 10px 40px rgba(0,0,0,.6);
     --glass:rgba(14,14,16,.74);
@@ -81,7 +81,7 @@
   --ink:#F3F1EC; --ink-2:#BDBAB3; --ink-3:#8A877F; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
   --accent:#FF5B4A; --accent-2:#FF7A6B; --accent-soft:rgba(255,91,74,.14); --on-accent:#fff;
   --warn-bg:#3A2F12; --warn-ink:#F5D78A; --ok:#4CC38A;
-  --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B;
+  --c-world:#6FA0FF; --c-us:#FF7A6E; --c-tech:#B394FF; --c-business:#4FCB8E; --c-sports:#FF9A52; --c-science:#3FD0D6; --c-local:#93C76B; --c-money:#F2C14E; --up:#3DD68C; --down:#FF6B5E;
   --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 18px rgba(0,0,0,.35);
   --shadow-lg:0 10px 40px rgba(0,0,0,.6);
   --glass:rgba(14,14,16,.74);
@@ -334,6 +334,49 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 @media (min-width:720px){.rd .hero{margin:20px 0 0;border-radius:var(--r-md);overflow:hidden}}
 .rd .lede{font-family:var(--serif);font-size:calc(20px * var(--scale));line-height:1.55;color:var(--ink);margin:20px 0 0}
 .rd .note{font-size:13px;color:var(--ink-3);margin-top:10px;display:flex;gap:6px;align-items:center}
+/* Money */
+.mkt-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.mkt-status .asof{margin-left:auto;font-weight:400;color:var(--ink-3);font-size:13px;display:flex;align-items:center;gap:6px}
+.dotlive{width:9px;height:9px;border-radius:50%;background:var(--ink-3)}.dotlive.open{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 22%,transparent)}.dotlive.pre,.dotlive.post{background:var(--c-money)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (min-width:700px){.qgrid{grid-template-columns:repeat(4,1fr)}}
+.qtile{display:block;text-align:left;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 12px 8px;min-width:0}
+.qtile .qn{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qtile .qp{font-size:20px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.qc{font-size:13px;font-variant-numeric:tabular-nums}.qc b{font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink-3)}
+.spark{display:block;width:100%;height:36px;margin-top:6px;overflow:visible}
+.spark path{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark.up path{stroke:var(--up)}.spark.down path{stroke:var(--down)}
+.spark .base{stroke:var(--line-2);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.spark.big{height:150px}
+.mkt-h{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:20px;font-weight:700;margin:24px 0 10px;letter-spacing:-.01em}
+.mkt-h small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--ink-3)}
+.qlist .qrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-bottom:.5px solid var(--line);min-height:52px}
+.qlist .qrow:last-child{border-bottom:0}
+.qrn{flex:1;min-width:0;display:flex;flex-direction:column}.qrn b{font-size:15px;font-weight:600}.qrn small{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .spark{width:64px;height:24px;margin:0;flex:none}
+.qrp{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;min-width:64px;text-align:right}
+.pill{min-width:72px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px;padding:5px 6px;color:#fff;background:var(--ink-3)}
+.pill.up{background:var(--up);color:var(--bg)}.pill.down{background:var(--down);color:var(--bg)}.pill.flat{background:var(--surface-2);color:var(--ink-2)}
+.tbadge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:0 4px;margin-left:6px;vertical-align:2px}
+.qrn .tbadge{margin:3px 0 0;align-self:flex-start}
+.mkt-note{font-size:12.5px;color:var(--ink-3);line-height:1.45;margin:8px 2px 0}
+.cal{margin-top:10px;display:grid;gap:10px}
+.cday{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden}
+.cdh{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c-money);padding:10px 14px 4px}
+.crow{display:flex;gap:12px;width:100%;text-align:left;padding:9px 14px;border-top:.5px solid var(--line);font-size:14.5px;line-height:1.35}
+.cday .crow:first-of-type{border-top:0}
+.crow .ct{flex:none;width:78px;color:var(--ink-3);font-size:13px;font-variant-numeric:tabular-nums;padding-top:1px}
+.crow .cn{flex:1;min-width:0}.crow .cn small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.crow.muted{color:var(--ink-3);font-size:14px}
+.qd-h{display:flex;align-items:flex-start;gap:10px}.qd-h>div{flex:1;min-width:0}.qd-h p{margin:2px 0 0;color:var(--ink-3);font-size:14px}
+.qd-p{margin-top:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.qd-p b{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.qd-p .qc{font-size:15px;font-weight:600}.qd-p small{width:100%;color:var(--ink-3);font-size:12.5px}
+.qd-chart{margin-top:12px;min-height:160px}.qd-range{font-size:13px;font-weight:700;margin-bottom:4px}
+.qd-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.qd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;margin-top:14px}.qd-stats small{display:block;font-size:11.5px;color:var(--ink-3)}.qd-stats b{font-size:14.5px;font-variant-numeric:tabular-nums}
+.qd h4{margin:18px 0 8px;font-family:var(--serif);font-size:18px}
+.qd .group .crow{border-top:.5px solid var(--line)}.qd .group .crow:first-child{border-top:0}
 .rd .cta{margin-top:22px}
 .art{margin-top:20px;font-family:var(--serif);font-size:calc(19px * var(--scale));line-height:1.62;color:var(--ink)}
 .art p{margin:0 0 1em}
@@ -579,18 +622,19 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.2.0';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
   us:       { name: 'U.S.',              short: 'U.S.',     color: 'var(--c-us)' },
   tech:     { name: 'Technology',        short: 'Tech',     color: 'var(--c-tech)' },
+  money:    { name: 'Money & Markets',   short: 'Money',    color: 'var(--c-money)' },
   business: { name: 'Business & Finance',short: 'Business', color: 'var(--c-business)' },
   sports:   { name: 'Sports',            short: 'Sports',   color: 'var(--c-sports)' },
   science:  { name: 'Science & Health',  short: 'Science',  color: 'var(--c-science)' },
   local:    { name: 'Local · Seattle',   short: 'Local',    color: 'var(--c-local)' },
 };
-const CAT_ORDER = ['world', 'us', 'tech', 'business', 'sports', 'science', 'local'];
+const CAT_ORDER = ['world', 'us', 'tech', 'money', 'business', 'sports', 'science', 'local'];
 
 /* Sub-topics: matched against headline + description (case-insensitive unless noted). */
 const SUBTOPICS = {
@@ -627,6 +671,15 @@ const SUBTOPICS = {
     ['Big Tech', /\b(Apple|Microsoft|Google|Alphabet|Amazon|Meta|Nvidia|Tesla|OpenAI|Netflix)\b/],
     ['Energy', /\b(oil|gas|OPEC|energy|crude|solar|wind power|nuclear|utilit\w*|gasoline|LNG|pipeline)\b/i],
     ['Deals', /\b(merger|acquisition|acquire\w*|buyout|IPO|deal|takeover|earnings|profit|revenue|layoff\w*)\b/i],
+  ],
+  money: [
+    ['Markets', /\b(stocks?|Dow|S&P|Nasdaq|Wall Street|rally|sell-?off|futures|indexes|indices|bull market|bear market|correction|record high)\b/i],
+    ['Earnings', /\b(earnings|quarterly results|revenue|guidance|EPS|profit|beats? (estimates|expectations)|quarter)\b/i],
+    ['Fed & Rates', /\b(Federal Reserve|the Fed|Fed's|FOMC|Powell|interest rates?|rate cuts?|rate hikes?|Treasury yields?|bond yields?|Treasur(y|ies)|mortgage rates?|central bank)\b/i],
+    ['Economy', /\b(inflation|CPI|PCE|jobs report|payrolls|unemployment|GDP|recession|consumer (confidence|spending|prices)|retail sales|tariffs?|economy)\b/i],
+    ['ETFs & Funds', /\b(ETFs?|index funds?|mutual funds?|Vanguard|BlackRock|iShares|Fidelity|Schwab|SPDR|Invesco)\b/i],
+    ['Crypto', /\b(bitcoin|crypto\w*|ether(eum)?|stablecoins?|Coinbase|blockchain)\b/i],
+    ['Personal Finance', /\b(retire\w*|savings|credit cards?|mortgages?|student loans?|Social Security|taxes|budget\w*|401\(k\)|IRAs?|personal finance|debt|paycheck)\b/i],
   ],
   sports: [
     ['NFL', /\b(NFL|Seahawks|quarterback|touchdown|Super Bowl|Chiefs|Eagles|Cowboys|49ers|Packers|Bills|Ravens)\b/],
@@ -686,6 +739,16 @@ const SOURCES = [
   { id:'electrek',    pub:'Electrek',      cat:'tech', url:'https://electrek.co/feed/', sub:'EVs' },
   { id:'hn',          pub:'Hacker News',   cat:'tech', type:'hn', cors:true },
   // Business & Finance
+  // Money
+  { id:'cnbc-markets', pub:'CNBC',         cat:'money', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', sub:'Markets' },
+  { id:'cnbc-investing', pub:'CNBC',       cat:'money', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069' },
+  { id:'cnbc-earnings', pub:'CNBC',        cat:'money', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135', sub:'Earnings' },
+  { id:'cnbc-pf',     pub:'CNBC',          cat:'money', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=21324812', sub:'Personal Finance' },
+  { id:'bloomberg-markets', pub:'Bloomberg', cat:'money', url:'https://feeds.bloomberg.com/markets/news.rss', paywall:true },
+  { id:'mw-pulse',    pub:'MarketWatch',   cat:'money', url:'https://feeds.content.dowjones.io/public/rss/mw_marketpulse', cors:true, paywall:true },
+  { id:'nasdaq-markets', pub:'Nasdaq',     cat:'money', url:'https://www.nasdaq.com/feed/rssoutbound?category=Markets' },
+  { id:'fed-press',   pub:'Federal Reserve', cat:'money', url:'https://www.federalreserve.gov/feeds/press_all.xml', sub:'Fed & Rates', only:/\b(FOMC|monetary policy|federal funds|interest rate|discount rate|minutes|economic projections|Beige Book|stress test|Powell|statement)\b/i },
+  // Business
   { id:'cnbc-top',    pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114' },
   { id:'cnbc-finance',pub:'CNBC',          cat:'business', url:'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664', sub:'Markets', off:true },
   { id:'marketwatch', pub:'MarketWatch',   cat:'business', url:'https://feeds.content.dowjones.io/public/rss/mw_topstories', cors:true, paywall:true },
@@ -735,7 +798,7 @@ const MAX_AGE_H = { default: 60, science: 120, local: 96 };
 
 const DEFAULTS = {
   theme: 'system', scale: 1, homeCount: 30, catCount: 40, refreshMin: 30,
-  mixCats: ['world', 'us', 'tech', 'business', 'science', 'sports', 'local'],
+  mixCats: ['world', 'us', 'tech', 'money', 'business', 'science', 'sports', 'local'],
   disabled: SOURCES.filter(s => s.off).map(s => s.id),
   favorites: [], hiddenTopics: [], hiddenPubs: [],
   useRelay: true, workerUrl: '', guardianKey: '', gnewsKey: '', rss2jsonKey: '',
@@ -967,6 +1030,7 @@ async function fetchSource(src) {
   if (src.cors) routes.push('direct');
   if (workerBase()) routes.push('worker');
   if (S.useRelay) routes.push('rss2json');
+  if (!src.cors && S.useRelay) routes.push('jina');
   if (!routes.length) throw new Error('Needs the Worker or relay (this publisher blocks direct browser requests)');
   let lastErr;
   for (const r of routes) {
@@ -974,6 +1038,7 @@ async function fetchSource(src) {
       let items;
       if (r === 'direct') items = parseXmlFeed(await getText(src.url), src);
       else if (r === 'worker') items = parseXmlFeed(await getText(workerBase() + '/?url=' + encodeURIComponent(src.url)), src);
+      else if (r === 'jina') { if (!JinaGate.room(10)) throw lastErr || new Error(RELAY_WAIT); items = parseXmlFeed(await jinaRaw(src.url), src); }
       else items = parseRss2Json(await relayJson(src.url), src);
       if (!items.length) throw new Error('Feed was empty');
       return { items, via: r };
@@ -1066,7 +1131,7 @@ function finishCluster(c) {
   return { id: 'c' + lead.id, lead, items, persp: [...byPub.values()], pubs: byPub.size, cat, cats: Object.keys(catCount), img,
     t: times.length ? Math.max(...times) : null, t0: times.length ? Math.min(...times) : null, subs: [...new Set(items.flatMap(i => i.sub))] };
 }
-const CAT_WEIGHT = { world: 1.1, us: 1.08, business: 1, tech: 1, science: .95, sports: .78, local: .9, demo: 1 };
+const CAT_WEIGHT = { world: 1.1, us: 1.08, money: .97, business: 1, tech: 1, science: .95, sports: .78, local: .9, demo: 1 };
 function scoreCluster(c, now) {
   const ageH = c.t ? Math.max(0, (now - c.t) / 3600e3) : 30;
   const coverage = 1 + 1.7 * Math.log(c.pubs);
@@ -1152,7 +1217,7 @@ function analyze(allItems) {
   const now = Date.now();
   const enabled = new Set(SOURCES.filter(s => !S.disabled.includes(s.id)).map(s => s.id));
   const items = allItems.filter(it => (it.demo || enabled.has(it.src) || /^(guardian-api|gnews)-/.test(it.src)) && it.title && !hiddenMatch(it)
-    && !PROMO_RE.test(it.title) && !(SRC[it.src] && SRC[it.src].localOnly && !LOCAL_RE.test(it.title + ' ' + it.desc)));
+    && !PROMO_RE.test(it.title) && !(SRC[it.src] && SRC[it.src].only && !SRC[it.src].only.test(it.title + ' ' + it.desc)) && !(SRC[it.src] && SRC[it.src].localOnly && !LOCAL_RE.test(it.title + ' ' + it.desc)));
   items.forEach(tagSubtopics);
   const clusters = buildClusters(items);
   clusters.forEach(c => c.score = scoreCluster(c, now) * (c.items.every(i => (SRC[i.src] || {}).paywall) ? 0.55 : 1)); // stories only a paywalled site has sink, since the reader can't show them
@@ -1176,7 +1241,7 @@ function analyze(allItems) {
     .sort((a, b) => (b.pubs / Math.max(.5, (now - b.t0) / 3600e3)) - (a.pubs / Math.max(.5, (now - a.t0) / 3600e3))).slice(0, 4);
   const trending = computeTrending(items, now);
   // Morning briefing: 10 stories, diversity across sections
-  const bcaps = { sports: 1, local: 1, science: 2, tech: 2, business: 2 }, bused = {}, brief = [];
+  const bcaps = { sports: 1, local: 1, science: 2, tech: 2, business: 2, money: 1 }, bused = {}, brief = [];
   for (const c of clusters) { if (brief.length >= 10) break; const k = c.cat; if ((bused[k] || 0) >= (bcaps[k] || 3)) continue; bused[k] = (bused[k] || 0) + 1; brief.push(c); }
   return { items, clusters, byId, feature, topRest, top, developing, radar, trending, brief, shown, now };
 }
@@ -1449,6 +1514,7 @@ function viewCat(cat) {
   let h = `<div class="page-h" style="--cat:${CATS[cat].color}"><h1>${CATS[cat].name}</h1><p>${State.fetchedAt ? 'Updated ' + esc(ago(State.fetchedAt).toLowerCase().replace('just now', 'just now')) : ''}</p></div>`;
   h += catChips(cat, true);
   h += statusBanner();
+  if (cat === 'money') { h += `<div id="mktDash">${moneyDashHtml()}</div>`; setTimeout(() => mktEnsure(false), 0); }
   if (!an || !an.clusters.length) return h + `<div style="margin-top:16px">${emptyState()}</div>`;
   let list = an.clusters.filter(c => c.cats.includes(cat));
   const counts = {}; list.forEach(c => c.items.filter(i => i.cat === cat).flatMap(i => i.sub).forEach(s => counts[s] = (counts[s] || 0) + 1));
@@ -1666,6 +1732,11 @@ function showModal(html) { $('#modalBox').innerHTML = html; $('#modal').classLis
 function closeModal() { $('#modal').classList.remove('open'); if (!sheetOpen) $('#scrim').classList.remove('open'); modalOpen = false; }
 $('#scrim').onclick = () => { closeSheet(); closeModal(); };
 $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+$('#modal').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (a && $('#modal').contains(a)) { e.preventDefault(); handleAct(a); return; }
+  const o = e.target.closest('[data-open]'); if (o) { closeModal(); openStory(o.dataset.open); }
+});
+
 function showHelp() {
   showModal(`<h2>Controls</h2><p style="color:var(--ink-3);margin:0;font-size:14px">Daily Brief works with touch, mouse and keyboard.</p>
   <h4>Touch</h4><div class="keys">
@@ -1992,6 +2063,7 @@ function extractFromMarkdown(md) {
 async function readerMarkdown(url) {
   const headers = { Accept: 'application/json' };
   if (S.readerKey && S.readerKey.trim()) headers.Authorization = 'Bearer ' + S.readerKey.trim();
+  JinaGate.note();
   const r = await readerFetchT('https://r.jina.ai/' + url, 35000, { headers });
   if (!r.ok) return null;
   const j = await r.json().catch(() => null);
@@ -2006,6 +2078,7 @@ async function readerFetch(url) {
   const headers = { 'X-Return-Format': 'html', 'X-Timeout': '20' };
   if (S.readerKey && S.readerKey.trim()) headers.Authorization = 'Bearer ' + S.readerKey.trim();
   let r;
+  JinaGate.note();
   try { r = await readerFetchT('https://r.jina.ai/' + url, 35000, { headers }); }
   catch (e) { throw Object.assign(new Error(e.name === 'AbortError' ? 'The reader took too long' : 'Could not reach the reader service'), { kind: 'fail' }); }
   if (r.ok) return { html: await r.text(), via: 'Jina Reader' };
@@ -2122,6 +2195,293 @@ async function prefetchArticles(items, onStep) {
   return ok;
 }
 
+/* ----- Money: markets dashboard ---------------------------------------------------------------
+   Quotes, movers and search come from Yahoo Finance; calendars from Nasdaq. Neither allows direct
+   browser requests, so they go through your Worker (if set) or Jina Reader. Everything is cached
+   on the device; quotes refresh every minute while the market is open and the Money page is showing. */
+const MKT_MAIN = [
+  ['^GSPC', 'S&P 500'], ['^DJI', 'Dow'], ['^IXIC', 'Nasdaq'], ['^RUT', 'Russell 2000'],
+];
+const MKT_MORE = [
+  ['^VIX', 'VIX'], ['^TNX', '10-yr yield'], ['CL=F', 'Oil'], ['GC=F', 'Gold'], ['BTC-USD', 'Bitcoin'], ['DX-Y.NYB', 'Dollar index'],
+];
+const MKT_FUT = [['ES=F', 'S&P 500'], ['NQ=F', 'Nasdaq'], ['YM=F', 'Dow']];
+const MKT_NAMES = Object.fromEntries([...MKT_MAIN, ...MKT_MORE, ...MKT_FUT.map(([s, n]) => [s, n + ' futures'])]);
+const DEFAULT_WATCH = ['SPY', 'QQQ', 'VTI', 'SCHD', 'VFIAX', 'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL'];
+// NYSE holidays and 1 p.m. early closes (published by NYSE).
+const NYSE_HOLIDAYS = new Set(['2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25',
+  '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
+const NYSE_EARLY = new Set(['2026-11-27', '2026-12-24', '2027-11-26']);
+
+/* Shared limit for the free Jina Reader (about 20 requests a minute without a key). Articles always go
+   first; feeds and market data only use it when there is room. */
+const JinaGate = {
+  hits: [],
+  count() { const now = Date.now(); this.hits = this.hits.filter(t => now - t < 60000); return this.hits.length; },
+  room(limit) { return this.count() < (S.readerKey ? limit * 8 : limit); },
+  note() { this.hits.push(Date.now()); },
+};
+async function jinaRaw(url, { fresh = false, timeout = 25000 } = {}) {
+  const headers = { 'X-Return-Format': 'text' };
+  if (fresh) headers['X-No-Cache'] = 'true';
+  if (S.readerKey && S.readerKey.trim()) headers.Authorization = 'Bearer ' + S.readerKey.trim();
+  JinaGate.note();
+  const r = await readerFetchT('https://r.jina.ai/' + url, timeout, { headers });
+  if (!r.ok) throw new Error(r.status === 429 ? 'Busy — try again in a minute' : 'HTTP ' + r.status);
+  return r.text();
+}
+async function dataGet(url, { fresh = true, wait = 20000 } = {}) {
+  const w = workerBase();
+  if (w) { try { return JSON.parse(await getText(w + '/?url=' + encodeURIComponent(url), { timeout: 20000 })); } catch {} }
+  const t0 = Date.now();
+  while (!JinaGate.room(15)) { if (Date.now() - t0 > wait) throw new Error('Busy — try again in a minute'); await sleep(1200); }
+  return JSON.parse(await jinaRaw(url, { fresh }));
+}
+
+/* ---- time helpers (U.S. Eastern) ---- */
+const ET_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' });
+function etParts(d = new Date()) {
+  const p = Object.fromEntries(ET_FMT.formatToParts(d).map(x => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, hh: +p.hour, mm: +p.minute, wd: p.weekday, ymd: `${p.year}-${p.month}-${p.day}` };
+}
+function etToDate(ymd, hh, mm) { // Eastern wall time → Date
+  const [y, m, d] = ymd.split('-').map(Number);
+  let t = Date.UTC(y, m - 1, d, hh, mm);
+  for (let i = 0; i < 2; i++) { const p = etParts(new Date(t)); t += (Date.UTC(y, m - 1, d, hh, mm) - Date.UTC(p.y, p.m - 1, p.d, p.hh, p.mm)); }
+  return new Date(t);
+}
+function addDays(ymd, n) { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
+function isTradingDay(ymd) { const wd = new Date(ymd + 'T12:00:00Z').getUTCDay(); return wd > 0 && wd < 6 && !NYSE_HOLIDAYS.has(ymd); }
+function nextTradingDays(n, includeToday) {
+  const out = []; let d = etParts().ymd;
+  if (!includeToday) d = addDays(d, 1);
+  for (let i = 0; out.length < n && i < 20; i++, d = addDays(d, 1)) if (isTradingDay(d)) out.push(d);
+  return out;
+}
+function marketClock(now = new Date()) {
+  const p = etParts(now), min = p.hh * 60 + p.mm, today = p.ymd;
+  const closeMin = NYSE_EARLY.has(today) ? 13 * 60 : 16 * 60;
+  if (isTradingDay(today)) {
+    if (min >= 570 && min < closeMin) return { state: 'open', label: 'Market open', until: etToDate(today, Math.floor(closeMin / 60), closeMin % 60), untilLabel: 'closes' };
+    if (min >= 240 && min < 570) return { state: 'pre', label: 'Pre-market', until: etToDate(today, 9, 30), untilLabel: 'opens' };
+    if (min >= closeMin && min < 1200) return { state: 'post', label: 'After hours', next: etToDate(nextTradingDays(1, false)[0], 9, 30) };
+  }
+  const nd = nextTradingDays(1, isTradingDay(today) && min < 570)[0];
+  return { state: 'closed', label: NYSE_HOLIDAYS.has(today) ? 'Market closed (holiday)' : 'Market closed', next: etToDate(nd, 9, 30) };
+}
+function untilText(t) { const m = Math.max(0, Math.round((t - Date.now()) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m % 60}m`; }
+function dayLabel(ymd) { const d = new Date(ymd + 'T12:00:00'); const t = etParts().ymd; return ymd === t ? 'Today' : ymd === addDays(t, 1) ? 'Tomorrow' : d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }); }
+
+/* ---- state & cache ---- */
+const Mkt = Object.assign({ quotes: {}, quotesAt: 0, watchAt: 0, movers: {}, cal: { econ: {}, earn: {} }, err: '', busy: new Set() }, Store.get('mkt', {}));
+Mkt.busy = new Set();
+function saveMkt() { const { busy, err, ...keep } = Mkt; Store.set('mkt', keep); }
+function watchList() { return Array.isArray(S.watch) ? S.watch : DEFAULT_WATCH.slice(); }
+
+function fromSpark(r) {
+  const res = r && r.response && r.response[0]; if (!res || !res.meta) return null;
+  const m = res.meta, closes = ((res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close) || []).filter(v => v != null);
+  const prev = m.chartPreviousClose != null ? m.chartPreviousClose : m.previousClose;
+  const price = m.regularMarketPrice;
+  const chg = m.fulldayChange != null ? m.fulldayChange : (price != null && prev != null ? price - prev : null);
+  const pct = m.regularMarketChangePercent != null ? m.regularMarketChangePercent : (chg != null && prev ? chg / prev * 100 : null);
+  const step = Math.max(1, Math.ceil(closes.length / 60));
+  return { sym: r.symbol, name: m.shortName || m.longName || r.symbol, long: m.longName || m.shortName || '', type: m.instrumentType || '', price, chg, pct, prev,
+    t: m.regularMarketTime ? m.regularMarketTime * 1000 : null, hi52: m.fiftyTwoWeekHigh, lo52: m.fiftyTwoWeekLow, dayHi: m.regularMarketDayHigh, dayLo: m.regularMarketDayLow,
+    vol: m.regularMarketVolume, cur: m.currency || 'USD', spark: closes.filter((_, i) => i % step === 0 || i === closes.length - 1) };
+}
+async function loadSpark(syms) {
+  const j = await dataGet('https://query1.finance.yahoo.com/v7/finance/spark?symbols=' + encodeURIComponent(syms.join(',')) + '&range=1d&interval=5m');
+  if (!j.spark || !j.spark.result) throw new Error((j.spark && j.spark.error && j.spark.error.description) || 'No quotes');
+  const out = {}; j.spark.result.forEach(r => { const q = fromSpark(r); if (q && q.price != null) out[r.symbol] = q; });
+  return out;
+}
+const fresh = (at, openMs, closedMs) => Date.now() - (at || 0) < (marketClock().state === 'open' ? openMs : closedMs);
+async function mktTask(key, fn) {
+  if (Mkt.busy.has(key)) return; Mkt.busy.add(key);
+  try { await fn(); Mkt.err = ''; } catch (e) { Mkt.err = e.message; } finally { Mkt.busy.delete(key); saveMkt(); paintMkt(); }
+}
+function mktEnsure(force) {
+  if (!force && !navigator.onLine) return;
+  const tasks = [];
+  if (force || !fresh(Mkt.quotesAt, 60e3, 15 * 60e3)) tasks.push(() => mktTask('quotes', async () => { Object.assign(Mkt.quotes, await loadSpark([...MKT_MAIN, ...MKT_MORE, ...MKT_FUT].map(x => x[0]))); Mkt.quotesAt = Date.now(); }));
+  const wl = watchList();
+  if (wl.length && (force || !fresh(Mkt.watchAt, 60e3, 15 * 60e3) || wl.some(s => !Mkt.quotes[s]))) tasks.push(() => mktTask('watch', async () => { Object.assign(Mkt.quotes, await loadSpark(wl.slice(0, 20))); Mkt.watchAt = Date.now(); }));
+  const mv = State.moversTab || 'day_gainers';
+  if (force || !Mkt.movers[mv] || !fresh(Mkt.movers[mv].at, 5 * 60e3, 60 * 60e3)) tasks.push(() => loadMovers(mv));
+  tasks.push(() => loadCalendar(State.calTab || 'econ', force));
+  (async () => { for (const t of tasks) await t(); })();
+}
+function loadMovers(id) {
+  return mktTask('mv:' + id, async () => {
+    const j = await dataGet(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=10`);
+    const qs = (j.finance && j.finance.result && j.finance.result[0] && j.finance.result[0].quotes) || [];
+    Mkt.movers[id] = { at: Date.now(), list: qs.map(q => ({ sym: q.symbol, name: q.shortName || q.longName || q.symbol, price: q.regularMarketPrice, chg: q.regularMarketChange, pct: q.regularMarketChangePercent, cap: q.marketCap, vol: q.regularMarketVolume, type: q.quoteType })) };
+  });
+}
+const decodeEnt = s => { const t = document.createElement('textarea'); t.innerHTML = s || ''; return t.value.replace(/ /g, ' ').trim(); };
+function loadCalendar(kind, force) {
+  const days = nextTradingDays(4, true);
+  const box = Mkt.cal[kind] || (Mkt.cal[kind] = {});
+  Object.keys(box).forEach(d => { if (d < etParts().ymd) delete box[d]; });
+  return (async () => {
+    for (const d of days) {
+      if (!force && box[d] && Date.now() - box[d].at < 3 * 3600e3) continue;
+      await mktTask('cal:' + kind + d, async () => {
+        // Nasdaq's economic calendar files each day's U.S. events under the next day's date (checked Dec 2026); earnings dates are exact.
+        const j = await dataGet(`https://api.nasdaq.com/api/calendar/${kind === 'econ' ? 'economicevents' : 'earnings'}?date=${kind === 'econ' ? addDays(d, 1) : d}`, { fresh: false });
+        const rows = (j.data && j.data.rows) || [];
+        box[d] = { at: Date.now(), rows: kind === 'econ'
+          ? rows.filter(r => /United States/i.test(r.country)).map(r => ({ time: r.gmt, name: decodeEnt(r.eventName), actual: decodeEnt(r.actual), cons: decodeEnt(r.consensus), prev: decodeEnt(r.previous) }))
+          : rows.map(r => ({ sym: r.symbol, name: decodeEnt(r.name), when: r.time, cap: parseFloat(String(r.marketCap || '').replace(/[$,]/g, '')) || 0, eps: decodeEnt(r.epsForecast), last: decodeEnt(r.lastYearEPS) })).sort((a, b) => b.cap - a.cap).slice(0, 12) };
+      });
+    }
+  })();
+}
+
+/* ---- formatting ---- */
+function fmtPrice(q) {
+  if (q.price == null) return '—';
+  if (q.sym === '^TNX') return q.price.toFixed(2) + '%';
+  const big = Math.abs(q.price) >= 1000;
+  return q.price.toLocaleString(undefined, { minimumFractionDigits: big ? 0 : 2, maximumFractionDigits: big ? 0 : (Math.abs(q.price) < 1 ? 4 : 2) }) + (q.sym && /\^|=F$|=X$/.test(q.sym) || q.sym === 'DX-Y.NYB' ? '' : '');
+}
+function fmtPct(p) { return p == null || isNaN(p) ? '—' : (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(2) + '%'; }
+function fmtChg(q) { if (q.chg == null) return ''; const v = Math.abs(q.chg); const s = v >= 100 ? v.toFixed(0) : v.toFixed(2); return (q.chg > 0 ? '+' : q.chg < 0 ? '−' : '') + s; }
+function fmtCap(n) { if (!n) return ''; const a = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']].find(([v]) => n >= v); return a ? '$' + (n / a[0]).toFixed(n / a[0] >= 100 ? 0 : 1) + a[1] : '$' + n; }
+const dirCls = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+function sparkSvg(pts, prev, w = 120, h = 36) {
+  if (!pts || pts.length < 2) return `<svg class="spark" viewBox="0 0 ${w} ${h}"></svg>`;
+  const lo = Math.min(...pts, prev != null ? prev : Infinity), hi = Math.max(...pts, prev != null ? prev : -Infinity), span = hi - lo || 1;
+  const X = i => (i / (pts.length - 1)) * w, Y = v => h - 2 - ((v - lo) / span) * (h - 4);
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const up = pts[pts.length - 1] >= (prev != null ? prev : pts[0]);
+  return `<svg class="spark ${up ? 'up' : 'down'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${prev != null ? `<line x1="0" x2="${w}" y1="${Y(prev).toFixed(1)}" y2="${Y(prev).toFixed(1)}" class="base"/>` : ''}<path d="${d}"/></svg>`;
+}
+function typeBadge(t) { const m = { ETF: 'ETF', MUTUALFUND: 'Fund', EQUITY: 'Stock', INDEX: 'Index', CRYPTOCURRENCY: 'Crypto', FUTURE: 'Futures', CURRENCY: 'FX' }; return m[t] ? `<span class="tbadge">${m[t]}</span>` : ''; }
+
+/* ---- view ---- */
+function quoteTile(sym) {
+  const q = Mkt.quotes[sym], name = MKT_NAMES[sym] || sym;
+  if (!q) return `<div class="qtile"><div class="qn">${esc(name)}</div><div class="sk" style="height:22px;width:70%;margin-top:6px"></div><div class="sk" style="height:30px;margin-top:8px"></div></div>`;
+  return `<button class="qtile tap" data-act="quote" data-v="${esc(sym)}"><div class="qn">${esc(name)}</div><div class="qp">${fmtPrice(q)}</div><div class="qc ${dirCls(q.pct)}">${fmtChg(q)} <b>${fmtPct(q.pct)}</b></div>${sparkSvg(q.spark, q.prev)}</button>`;
+}
+function quoteRow(sym, label, extra = '') {
+  const q = Mkt.quotes[sym];
+  return `<button class="qrow tap" data-act="quote" data-v="${esc(sym)}"><span class="qrn"><b>${esc(label || (q ? q.sym : sym))}</b>${q && !label ? `<small>${esc(q.name)}</small>` : ''}${extra}</span>${q ? sparkSvg(q.spark, q.prev, 64, 24) : ''}<span class="qrp">${q ? fmtPrice(q) : '…'}</span><span class="pill ${q ? dirCls(q.pct) : 'flat'}">${q ? fmtPct(q.pct) : '—'}</span></button>`;
+}
+function moneyDashHtml() {
+  const mc = marketClock();
+  const status = mc.state === 'open' || mc.state === 'pre' ? `${mc.label} · ${mc.untilLabel} in ${untilText(mc.until)}` : `${mc.label} · opens ${mc.next.toLocaleDateString(undefined, { weekday: 'short' })} ${clockTime(mc.next)}`;
+  const asOf = Mkt.quotesAt ? `Updated ${clockTime(Mkt.quotesAt)}` : '';
+  let h = `<div class="mkt-status"><span class="dotlive ${mc.state}"></span><span>${esc(status)}</span><span class="asof">${asOf}${Mkt.busy.size ? ' · <span class="dots"><i></i><i></i><i></i></span>' : ''}</span></div>`;
+  if (Mkt.err && !Mkt.quotesAt) h += `<div class="banner" style="margin-top:10px">${icon('warn')}<div>Couldn't load market data (${esc(Mkt.err)}). <button class="btn ghost" data-act="mkt-refresh" style="padding:0">Try again</button></div></div>`;
+  h += `<div class="qgrid">${MKT_MAIN.map(([s]) => quoteTile(s)).join('')}</div>`;
+  if (mc.state !== 'open') h += `<div class="mkt-h">Futures <small>where stocks may open</small></div><div class="group qlist">${MKT_FUT.map(([s, n]) => quoteRow(s, n)).join('')}</div>`;
+  h += `<div class="mkt-h">Rates, oil, gold &amp; crypto</div><div class="group qlist">${MKT_MORE.map(([s, n]) => quoteRow(s, n)).join('')}</div>`;
+  // AI explainer
+  if (aiReady()) { const c = aiCacheGet('mkt:' + etParts().ymd + ':' + Math.floor((Mkt.quotesAt || 0) / 1800e3)); h += `<div class="ai-box" style="margin-top:14px"><div class="ai-btns"><button class="btn" data-act="ai-mkt">${icon('sparkle', 'sm')}Explain today's market</button></div><div class="ai-out" id="aiMkt">${c ? renderAiText(c.v) : ''}</div><div class="ai-foot">Plain-English summary from the numbers and headlines on this page. Not investment advice.</div></div>`; }
+  // Watchlist
+  const wl = watchList();
+  h += `<div class="mkt-h">Your watchlist <button class="btn ghost" data-act="watch-add" style="padding:0;margin-left:auto;font-size:14px">${icon('plus', 'sm')}Add</button></div>`;
+  h += wl.length ? `<div class="group qlist">${wl.map(s => quoteRow(s, '', Mkt.quotes[s] ? typeBadge(Mkt.quotes[s].type) : '')).join('')}</div>` : `<p class="sec-sub">Add stocks, ETFs or mutual funds to follow them here.</p>`;
+  if (wl.some(s => Mkt.quotes[s] && Mkt.quotes[s].type === 'MUTUALFUND')) h += `<p class="mkt-note">Mutual funds are priced once a day, after the market closes.</p>`;
+  // Movers
+  const mv = State.moversTab || 'day_gainers', M = Mkt.movers[mv];
+  h += `<div class="mkt-h">Top movers</div><div class="seg" style="margin-top:4px">${[['day_gainers', 'Gainers'], ['day_losers', 'Losers'], ['most_actives', 'Most active']].map(([k, l]) => `<button class="${mv === k ? 'on' : ''}" data-act="movers" data-v="${k}">${l}</button>`).join('')}</div>`;
+  h += M ? `<div class="group qlist" style="margin-top:10px">${M.list.slice(0, 8).map(x => `<button class="qrow tap" data-act="quote" data-v="${esc(x.sym)}"><span class="qrn"><b>${esc(x.sym)}</b><small>${esc(x.name)}${x.cap ? ' · ' + fmtCap(x.cap) : ''}</small></span><span class="qrp">${x.price != null ? x.price.toFixed(2) : ''}</span><span class="pill ${dirCls(x.pct)}">${fmtPct(x.pct)}</span></button>`).join('')}</div>`
+    : `<div class="group qlist" style="margin-top:10px">${Array.from({ length: 4 }, () => `<div class="qrow"><div class="sk" style="height:16px;width:60%"></div></div>`).join('')}</div>`;
+  // Calendar
+  const ct = State.calTab || 'econ', box = Mkt.cal[ct] || {};
+  h += `<div class="mkt-h">What's coming</div><div class="seg" style="margin-top:4px">${[['econ', 'Economy'], ['earn', 'Earnings']].map(([k, l]) => `<button class="${ct === k ? 'on' : ''}" data-act="caltab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const days = nextTradingDays(4, true);
+  h += `<div class="cal">${days.map(d => {
+    const b = box[d];
+    let rows = '';
+    if (!b) rows = `<div class="crow"><div class="sk" style="height:14px;width:70%"></div></div>`;
+    else if (!b.rows.length) rows = `<div class="crow muted">${ct === 'econ' ? 'No U.S. economic reports scheduled.' : 'No major earnings reports.'}</div>`;
+    else if (ct === 'econ') rows = b.rows.map(r => { const tm = /^\d{1,2}:\d{2}$/.test(r.time) ? clockTime(etToDate(d, +r.time.split(':')[0], +r.time.split(':')[1])) : esc(r.time || ''); const done = r.actual && r.actual !== '-'; return `<div class="crow"><span class="ct">${tm}</span><span class="cn">${esc(r.name)}<small>${done ? `Actual <b>${esc(r.actual)}</b> · ` : ''}${r.cons ? `Forecast ${esc(r.cons)} · ` : ''}${r.prev ? `Previous ${esc(r.prev)}` : ''}</small></span></div>`; }).join('');
+    else rows = b.rows.map(r => `<button class="crow tap" data-act="quote" data-v="${esc(r.sym)}"><span class="ct">${r.when === 'time-pre-market' ? 'Before open' : r.when === 'time-after-hours' ? 'After close' : '—'}</span><span class="cn"><b>${esc(r.sym)}</b> ${esc(r.name)}<small>${fmtCap(r.cap)}${r.eps ? ` · EPS forecast ${esc(r.eps)}` : ''}${r.last && r.last !== 'N/A' ? ` · a year ago ${esc(r.last)}` : ''}</small></span></button>`).join('');
+    return `<div class="cday"><div class="cdh">${esc(dayLabel(d))}</div>${rows}</div>`;
+  }).join('')}</div>`;
+  if (ct === 'econ') h += `<p class="mkt-note">Times are shown in your time zone. Big market movers: jobs reports, inflation (CPI, PCE) and Federal Reserve decisions.</p>`;
+  h += `<p class="mkt-note">Market data from Yahoo Finance and Nasdaq via ${workerBase() ? 'your Worker' : 'Jina Reader'}; quotes may be delayed up to 15 minutes. For information only — not investment advice.</p>`;
+  h += `<div class="mkt-h" style="margin-top:22px">Money news</div>`;
+  return h;
+}
+function paintMkt() { const el = $('#mktDash'); if (el && State.route.view === 'c' && State.route.param === 'money') el.innerHTML = moneyDashHtml(); }
+setInterval(() => { if (document.visibilityState === 'visible' && State.route.view === 'c' && State.route.param === 'money') { mktEnsure(false); paintMkt(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && State.route.view === 'c' && State.route.param === 'money') mktEnsure(false); });
+
+/* ---- quote detail ---- */
+async function openQuote(sym) {
+  const q = Mkt.quotes[sym] || { sym, name: sym };
+  const inWatch = watchList().includes(sym);
+  const words = (q.long || q.name || '').replace(/\b(Inc|Corp(oration)?|Co|Ltd|plc|Holdings?|Group|Class [A-C]|Common Stock|ETF|Index|Fund|Trust|Admiral|Shares?)\b\.?,?/gi, '').trim().split(/\s+/).filter(w => w.length > 2);
+  const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tick = sym.replace(/[^A-Z0-9.]/gi, '');
+  const symRe = tick.length > 1 && !/^\^/.test(sym) ? new RegExp(`\\b${escRe(tick)}\\b`) : null; // ticker: exact case
+  const nm = words[0] && words[0].length > 2 && !/^(the|vanguard|ishares|spdr|invesco|fidelity|schwab|american|first|general|united|global)$/i.test(words[0]) ? new RegExp(`\\b${escRe(words[0])}\\b`, 'i') : null; // company name: any case
+  const news = (symRe || nm) ? State.items.filter(i => (symRe && symRe.test(i.title)) || (nm && nm.test(i.title))).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 5) : [];
+  const range = State.qRange || '1d';
+  showModal(`<div class="qd"><div class="qd-h"><div><h2>${esc(sym)} ${typeBadge(q.type)}</h2><p>${esc(q.long || q.name || '')}</p></div><button class="iconbtn" data-act="close-modal" aria-label="Close">${icon('x')}</button></div>
+    <div class="qd-p"><b>${q.price != null ? fmtPrice(q) : '…'}</b> <span class="qc ${dirCls(q.pct)}">${fmtChg(q)} (${fmtPct(q.pct)})</span><small>${q.t ? 'as of ' + esc(fullTime(q.t)) : ''}${q.cur && q.cur !== 'USD' ? ' · ' + esc(q.cur) : ''}</small></div>
+    <div class="seg" style="margin-top:10px">${[['1d', '1D'], ['5d', '5D'], ['1mo', '1M'], ['6mo', '6M'], ['1y', '1Y'], ['5y', '5Y']].map(([k, l]) => `<button class="${range === k ? 'on' : ''}" data-act="qrange" data-sym="${esc(sym)}" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="qd-chart" id="qdChart"><div class="sk" style="height:160px"></div></div>
+    <div class="qd-stats">${[['Previous close', q.prev], ['Day low', q.dayLo], ['Day high', q.dayHi], ['52-week low', q.lo52], ['52-week high', q.hi52]].filter(x => x[1]).map(([l, v]) => `<div><small>${l}</small><b>${fmtPrice({ sym, price: v })}</b></div>`).join('')}${q.vol ? `<div><small>Volume</small><b>${(q.vol / 1e6).toFixed(1)}M</b></div>` : ''}</div>
+    ${news.length ? `<h4>In the news</h4><div class="group">${news.map(i => `<article class="crow tap" data-open="${i.id}" tabindex="0" role="button" style="display:block"><b style="font-weight:600">${esc(i.title)}</b><small style="display:block;color:var(--ink-3);margin-top:2px">${esc(i.pub)}${i.t ? ' · ' + ago(i.t) : ''}</small></article>`).join('')}</div>` : ''}
+    <div class="btns" style="margin-top:14px">${inWatch ? `<button class="btn" data-act="watch-remove" data-v="${esc(sym)}">${icon('trash', 'sm')}Remove from watchlist</button>` : `<button class="btn primary" data-act="watch-addsym" data-v="${esc(sym)}">${icon('plus', 'sm')}Add to watchlist</button>`}<button class="btn ghost" data-act="quote-search" data-v="${esc(words[0] || sym)}">${icon('search', 'sm')}Search news</button></div>
+    <p class="mkt-note">Quotes may be delayed. For information only — not investment advice.</p></div>`);
+  loadChart(sym, range);
+}
+async function loadChart(sym, range) {
+  const iv = { '1d': '5m', '5d': '30m', '1mo': '1d', '6mo': '1d', '1y': '1d', '5y': '1wk' }[range] || '1d';
+  try {
+    const j = await dataGet(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${iv}`);
+    const r = j.chart && j.chart.result && j.chart.result[0]; if (!r) throw new Error('No chart data');
+    const ts = r.timestamp || [], cl = (r.indicators.quote[0].close || []);
+    const pts = ts.map((t, i) => [t * 1000, cl[i]]).filter(p => p[1] != null);
+    const m = r.meta;
+    if (!Mkt.quotes[sym] && m) { Mkt.quotes[sym] = { sym, name: m.shortName || m.longName || sym, long: m.longName || '', type: m.instrumentType, price: m.regularMarketPrice, prev: m.chartPreviousClose, chg: m.regularMarketPrice - m.chartPreviousClose, pct: (m.regularMarketPrice - m.chartPreviousClose) / m.chartPreviousClose * 100, t: m.regularMarketTime * 1000, hi52: m.fiftyTwoWeekHigh, lo52: m.fiftyTwoWeekLow, dayHi: m.regularMarketDayHigh, dayLo: m.regularMarketDayLow, vol: m.regularMarketVolume, spark: [] }; }
+    const el = $('#qdChart'); if (!el || !pts.length) { if (el) el.innerHTML = '<p class="mkt-note">No chart data for this range.</p>'; return; }
+    const first = range === '1d' ? (m.chartPreviousClose || pts[0][1]) : pts[0][1], last = pts[pts.length - 1][1];
+    const ch = (last - first) / first * 100;
+    const fmtT = t => range === '1d' ? clockTime(t) : new Date(t).toLocaleDateString(undefined, range === '5y' || range === '1y' ? { month: 'short', year: '2-digit' } : { month: 'short', day: 'numeric' });
+    el.innerHTML = `<div class="qd-range ${dirCls(ch)}">${fmtPct(ch)} over ${{ '1d': 'the day', '5d': '5 days', '1mo': '1 month', '6mo': '6 months', '1y': '1 year', '5y': '5 years' }[range]}</div>${sparkSvg(pts.map(p => p[1]), range === '1d' ? first : null, 320, 150).replace('class="spark', 'class="spark big')}<div class="qd-axis"><span>${fmtT(pts[0][0])}</span><span>${fmtT(pts[pts.length - 1][0])}</span></div>`;
+    if (Mkt.quotes[sym] && !$('.qd-p b').textContent.match(/\d/)) openQuote(sym);
+  } catch (e) { const el = $('#qdChart'); if (el) el.innerHTML = `<p class="mkt-note">Couldn't load the chart (${esc(e.message)}).</p>`; }
+}
+async function watchAddPrompt() {
+  showModal(`<h2>Add to watchlist</h2><p style="color:var(--ink-3);margin:0;font-size:14px">Type a ticker (AAPL, VOO, VFIAX) or a name (Vanguard 500, Tesla).</p>
+    <form class="addrow" data-form="watch" style="margin-top:12px"><input name="q" placeholder="Ticker or name" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-label="Ticker or name"><button class="btn" type="submit">Find</button></form><div id="watchRes" style="margin-top:10px"></div>`);
+  setTimeout(() => { const i = $('#modalBox input[name=q]'); i && i.focus(); }, 60);
+}
+async function watchSearch(q) {
+  const box = $('#watchRes'); if (!box) return;
+  box.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  try {
+    const j = await dataGet(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(q)}&quotesCount=8&newsCount=0`, { fresh: false });
+    const qs = (j.quotes || []).filter(x => x.symbol && /EQUITY|ETF|MUTUALFUND|INDEX|CRYPTOCURRENCY|FUTURE/.test(x.quoteType || ''));
+    box.innerHTML = qs.length ? `<div class="group qlist">${qs.map(x => `<button class="qrow tap" data-act="watch-addsym" data-v="${esc(x.symbol)}"><span class="qrn"><b>${esc(x.symbol)}</b><small>${esc(x.shortname || x.longname || '')} · ${esc(x.exchDisp || '')}</small></span>${typeBadge(x.quoteType)}<span class="pill flat">${icon('plus', 'xs')}</span></button>`).join('')}</div>` : `<p class="mkt-note">Nothing found for "${esc(q)}".</p>`;
+  } catch (e) { box.innerHTML = `<p class="mkt-note">Search failed (${esc(e.message)}).</p>`; }
+}
+async function aiMarket() {
+  const out = $('#aiMkt'); if (!out) return;
+  out.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  const line = s => { const q = Mkt.quotes[s]; return q ? `${MKT_NAMES[s] || q.name} (${s}): ${fmtPrice(q)} ${fmtPct(q.pct)}` : null; };
+  const mc = marketClock();
+  const movers = ['day_gainers', 'day_losers', 'most_actives'].filter(k => Mkt.movers[k]).map(k => `${k.replace('day_', '').replace('_', ' ')}: ` + Mkt.movers[k].list.slice(0, 5).map(x => `${x.sym} ${fmtPct(x.pct)}`).join(', '));
+  const econ = Object.entries(Mkt.cal.econ || {}).sort().map(([d, b]) => `${dayLabel(d)}: ` + b.rows.slice(0, 8).map(r => `${r.name}${r.actual && r.actual !== '-' ? ` (actual ${r.actual}, forecast ${r.cons || 'n/a'})` : r.cons ? ` (forecast ${r.cons})` : ''}`).join('; '));
+  const earn = Object.entries(Mkt.cal.earn || {}).sort().map(([d, b]) => `${dayLabel(d)}: ` + b.rows.slice(0, 6).map(r => r.sym).join(', '));
+  const heads = (State.an ? State.an.clusters.filter(c => c.cats.includes('money')).slice(0, 10) : []).map(c => `- ${c.lead.title} (${c.lead.pub})`);
+  const material = [`Market status: ${mc.label}. Data time: ${Mkt.quotesAt ? new Date(Mkt.quotesAt).toISOString() : 'unknown'}.`, 'INDEXES AND ASSETS', ...[...MKT_MAIN, ...MKT_FUT, ...MKT_MORE].map(x => line(x[0])).filter(Boolean), 'MOVERS', ...movers, 'ECONOMIC CALENDAR', ...econ, 'EARNINGS CALENDAR', ...earn, 'MONEY HEADLINES', ...heads].join('\n');
+  const key = 'mkt:' + etParts().ymd + ':' + Math.floor((Mkt.quotesAt || 0) / 1800e3);
+  try {
+    const txt = await callClaude([{ role: 'user', content: `${material}\n\nUsing only the information above, explain to a regular person in plain English: (1) what the stock market did and the likely reasons the headlines give, (2) anything notable in rates, oil, gold or crypto, and (3) what's coming in the next few days that could move markets. Use short bullets with a **bold lead-in**, under 220 words. Do not give buy, sell or hold recommendations or personal investment advice, and don't predict prices.` }], { maxTokens: 3000 });
+    aiCacheSet(key, txt); out.innerHTML = renderAiText(txt);
+  } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
 /* ----- AI actions ----- */
 function aiOutEl() { return $('#aiOut'); }
 async function aiRun(kind, it) {
@@ -2180,6 +2540,7 @@ function setRefreshing(on) {
   $('#tbRefresh').setAttribute('aria-label', on ? 'Refreshing' : 'Refresh');
 }
 async function refresh(opts = {}) {
+  if (State.route.view === 'c' && State.route.param === 'money') { mktEnsure(true); paintMkt(); }
   if (State.refreshing) return;
   if (State.demo) exitDemo(true);
   if (!navigator.onLine) { State.failed = true; render(true); if (!opts.quiet) toast("You're offline — showing saved headlines"); return; }
@@ -2265,6 +2626,7 @@ const DEMO = [
   ['us', 'Demo: City council approves longer library hours for the weekend', 'This is a sample story used to preview the layout. It is not real news.'],
   ['world', 'Demo: Example nations agree to a placeholder trade framework', 'Sample text only. Demo stories appear when no live headlines are available.'],
   ['tech', 'Demo: A fictional company unveils a fictional gadget', 'Placeholder description to show how summaries look in Daily Brief.'],
+  ['money', 'Demo: An imaginary index fund explainer', 'Sample text only — no real market data.'],
   ['business', 'Demo: Markets close mixed in this imaginary trading session', 'Sample text only — no real market data.'],
   ['sports', 'Demo: Hometown team wins an example game in overtime', 'Sample text only.'],
   ['science', 'Demo: Researchers describe a placeholder discovery', 'Sample text only.'],
@@ -2374,6 +2736,7 @@ document.addEventListener('submit', e => {
   else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
   else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } S.workerUrl = v; saveSettings(); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
   else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
+  else if (kind === 'watch') { const q = f.q.value.trim(); if (q) watchSearch(q); }
   else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
 });
 document.addEventListener('input', e => {
@@ -2412,6 +2775,17 @@ function handleAct(a) {
   const act = a.dataset.act, id = a.dataset.id, v = a.dataset.v;
   const it = id ? storyById(id) : null;
   switch (act) {
+    case 'quote': openQuote(v); break;
+    case 'movers': State.moversTab = v; paintMkt(); if (!Mkt.movers[v] || Date.now() - Mkt.movers[v].at > 5 * 60e3) loadMovers(v); break;
+    case 'caltab': State.calTab = v; paintMkt(); loadCalendar(v); break;
+    case 'mkt-refresh': mktEnsure(true); paintMkt(); break;
+    case 'watch-add': watchAddPrompt(); break;
+    case 'watch-addsym': { const w = watchList(); if (!w.includes(v)) { S.watch = [...w, v].slice(0, 20); saveSettings(); toast(v + ' added to your watchlist'); } closeModal(); Mkt.watchAt = 0; mktEnsure(false); paintMkt(); break; }
+    case 'watch-remove': S.watch = watchList().filter(s => s !== v); saveSettings(); closeModal(); paintMkt(); toast(v + ' removed'); break;
+    case 'qrange': State.qRange = v; $$('#modalBox .seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#qdChart').innerHTML = '<div class="sk" style="height:160px"></div>'; loadChart(a.dataset.sym, v); break;
+    case 'quote-search': closeModal(); State.q = v; go('#/search'); setTimeout(() => { const q = $('#q'); if (q) { q.value = v; q.dispatchEvent(new Event('input', { bubbles: true })); } }, 80); break;
+    case 'close-modal': closeModal(); break;
+    case 'ai-mkt': aiMarket(); break;
     case 'save': toggleSave(it); break;
     case 'later': toggleLater(it); break;
     case 'share': shareStory(it); break;

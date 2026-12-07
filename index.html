@@ -393,6 +393,9 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .art-fail p{margin:0 0 8px}.art-fail .alt-h{font-weight:600;color:var(--ink);margin-top:6px}
 .alt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.alt-btns .btn{min-height:38px;font-size:14px;padding:0 14px;border-radius:19px}
 .alt-btns .btn:not(.ghost){background:var(--accent-soft);color:var(--accent)}
+.keybox .lbl .stat{margin-left:6px;vertical-align:1px}
+.ksteps{margin:8px 0 4px;padding-left:22px;font-size:14px;line-height:1.5;color:var(--ink-2)}.ksteps li{margin:2px 0}
+.kbtn{align-self:flex-start;margin:4px 0 8px;min-height:38px;padding:0 14px;border-radius:19px;font-size:14px}
 .pw-swap{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .pw-swap p{margin:0}.pw-swap b{color:var(--ink)}.pw-swap .alt-btns{margin-top:8px}.pw-swap .alt-btns .btn:not(.ghost){background:var(--surface)}
 .pw-alt-h{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:700;margin:18px 0 4px;letter-spacing:-.01em}
@@ -623,7 +626,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.1';
+const APP_VERSION = '1.2.2';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -1680,7 +1683,6 @@ function viewSettings() {
     <div class="srow"><span class="lbl">Free relay for blocked feeds<small>Uses rss2json.com for publishers that block browsers</small></span>${sw('useRelay', S.useRelay)}</div>
     <div class="srow col"><span class="lbl">rss2json API key<small>Optional, free account at rss2json.com — lifts the relay's new-feed limit</small></span><form class="addrow" data-form="key" data-k="rss2jsonKey"><input name="k" type="password" placeholder="${S.rss2jsonKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="rss2json API key"><button class="btn" type="submit">${S.rss2jsonKey ? 'Replace' : 'Save'}</button></form>${S.rss2jsonKey ? `<button class="btn ghost" data-act="clear-key" data-k="rss2jsonKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div>
     <div class="srow col"><span class="lbl">Cloudflare Worker URL<small>Optional — faster, more reliable, private. See README.</small></span><form class="addrow" data-form="worker"><input name="u" type="url" inputmode="url" placeholder="https://daily-brief.yourname.workers.dev" value="${esc(S.workerUrl)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Worker URL"><button class="btn" type="submit">Save</button></form><div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" data-act="test-worker" style="padding:0">Test Worker</button></div></div>
-    <div class="srow col"><span class="lbl">The Guardian API key<small>Optional, free from open-platform.theguardian.com</small></span><form class="addrow" data-form="key" data-k="guardianKey"><input name="k" type="password" placeholder="${S.guardianKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="Guardian API key"><button class="btn" type="submit">${S.guardianKey ? 'Replace' : 'Save'}</button></form>${S.guardianKey ? `<button class="btn ghost" data-act="clear-key" data-k="guardianKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div>
     <div class="srow col"><span class="lbl">GNews API key<small>Optional, free tier at gnews.io (100 requests/day; used at most hourly)</small></span><form class="addrow" data-form="key" data-k="gnewsKey"><input name="k" type="password" placeholder="${S.gnewsKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="GNews API key"><button class="btn" type="submit">${S.gnewsKey ? 'Replace' : 'Save'}</button></form>${S.gnewsKey ? `<button class="btn ghost" data-act="clear-key" data-k="gnewsKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div></div>
     <p class="set-f">Most publishers' feeds load straight into your browser. A few block that, so Daily Brief asks a relay to fetch the public RSS feed for it. The relay only sees which public feed is requested — never your saved stories or settings.</p>`;
   // AI
@@ -1693,11 +1695,19 @@ function viewSettings() {
   // Article reader
   h += `<div class="set-h">Article reader</div><div class="set">
     <div class="srow col"><span class="lbl">How it works<small>Tap a story and the full article opens right here, without the publisher's ads, pop-ups or trackers. The page is fetched by a reader service (your Worker if set, otherwise Jina Reader, free) and only the story text and photos are kept.</small></span></div>
-    <div class="srow col"><span class="lbl">Reader key (Jina AI, optional)<small>Free at jina.ai — no card needed. Without one you get about 20 articles a minute, and the service sometimes pauses busy sites.</small></span><form class="addrow" data-form="key" data-k="readerKey"><input name="k" type="password" placeholder="${S.readerKey ? '•••••••• saved' : 'jina_…'}" autocomplete="off" aria-label="Reader key"><button class="btn" type="submit">${S.readerKey ? 'Replace' : 'Save'}</button></form>${S.readerKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="readerKey" style="padding:0">Remove key</button></div>` : ''}</div>
+    <div class="srow col"><span class="lbl">Free keys that unlock more stories<small>Both are free, take about two minutes, and need no credit card. Each key is stored only on this device.</small></span></div>
+    <div class="srow col keybox"><span class="lbl">1. The Guardian ${S.guardianKey ? '<span class="stat ok">Added</span>' : ''}<small>Full Guardian articles straight from The Guardian, with no reader service in between. When a story is subscriber-only (New York Times, Bloomberg, MarketWatch), the app also searches The Guardian for the same news and opens it in full.</small></span>
+      <ol class="ksteps"><li>Tap <b>Get a Guardian key</b> and choose <b>Register developer key</b>.</li><li>Fill in your name and email. For the product name and description, write something like “Personal news reader”.</li><li>The key arrives by email within a minute. Copy it and paste it below.</li></ol>
+      <a class="btn ghost kbtn" href="https://open-platform.theguardian.com/access/" target="_blank" rel="noopener noreferrer">Get a Guardian key ↗</a>
+      <form class="addrow" data-form="key" data-k="guardianKey"><input name="k" type="password" placeholder="${S.guardianKey ? '•••••••• saved' : 'Paste Guardian key'}" autocomplete="off" aria-label="Guardian API key"><button class="btn" type="submit">${S.guardianKey ? 'Replace' : 'Save'}</button></form>${S.guardianKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="guardianKey" style="padding:0">Remove key</button></div>` : ''}</div>
+    <div class="srow col keybox"><span class="lbl">2. Jina Reader ${S.readerKey ? '<span class="stat ok">Added</span>' : ''}<small>Opens every other publisher's articles faster. Without it you get about 20 articles a minute, and the free service sometimes pauses busy sites.</small></span>
+      <ol class="ksteps"><li>Tap <b>Get a Jina key</b>.</li><li>Find the <b>API key</b> box on that page (sign in with Google or email if it asks) and copy the key. It starts with <b>jina_</b>.</li><li>Paste it below.</li></ol>
+      <a class="btn ghost kbtn" href="https://jina.ai/reader/" target="_blank" rel="noopener noreferrer">Get a Jina key ↗</a>
+      <form class="addrow" data-form="key" data-k="readerKey"><input name="k" type="password" placeholder="${S.readerKey ? '•••••••• saved' : 'jina_…'}" autocomplete="off" aria-label="Reader key"><button class="btn" type="submit">${S.readerKey ? 'Replace' : 'Save'}</button></form>${S.readerKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="readerKey" style="padding:0">Remove key</button></div>` : ''}</div>
     <div class="srow"><span class="lbl">Hide subscriber-only stories<small>Hides New York Times, Bloomberg and MarketWatch stories unless a free publisher covers the same news</small></span>${sw('hidePaywalled', S.hidePaywalled)}</div>
     <div class="srow"><span class="lbl">Articles saved for offline</span><span class="val" id="artCount">…</span></div>
     <button class="srow btnrow" data-act="clear-articles">Delete downloaded articles</button></div>
-    <p class="set-f">Saved stories and your Reading List are downloaded automatically so you can read them offline. Subscriber-only stories (e.g. The New York Times) can't be shown, so the reader opens the same story from a free publisher instead.</p>`;
+    <p class="set-f">Saved stories and your Reading List are downloaded automatically so you can read them offline. Subscriber-only stories (e.g. The New York Times) can't be shown, so the reader opens the same story from a free publisher instead. With a Guardian key it also searches The Guardian for it.</p>`;
   setTimeout(() => ArtDB.count().then(c => { const e = $('#artCount'); if (e) e.textContent = c; }), 0);
   // Weather
   h += `<div class="set-h">Weather</div><div class="set">
@@ -2114,6 +2124,55 @@ async function readerFetch(url) {
   throw e;
 }
 const artInflight = new Map();
+/* The Guardian's free developer key returns whole articles, and lets us search for a free version of a subscriber-only story. */
+const GUARD_HOST = /^https:\/\/www\.theguardian\.com\//;
+async function guardianApi(path, params) {
+  const u = 'https://content.guardianapis.com/' + path + '?' + new URLSearchParams(Object.assign({}, params, { 'api-key': S.guardianKey }));
+  const j = JSON.parse(await getText(u, { timeout: 15000 }));
+  if (!j.response || j.response.status !== 'ok') throw new Error('Guardian API: ' + ((j.response && j.response.message) || j.message || 'error'));
+  return j.response;
+}
+async function guardianArticle(link) {
+  if (!S.guardianKey || !GUARD_HOST.test(link)) return null;
+  try {
+    const f = ((await guardianApi(new URL(link).pathname.slice(1), { 'show-fields': 'body,byline,thumbnail' })).content || {}).fields || {};
+    if (!f.body) return null;
+    const art = extractArticle('<html><body><article>' + f.body + '</article></body></html>', link);
+    art.byline = artClean(htmlToText(f.byline || '')).slice(0, 140) || art.byline;
+    art.image = f.thumbnail || art.image; art.paywalled = false;
+    return art.words >= 60 ? art : null;
+  } catch { return null; }
+}
+async function guardianFind(it) {
+  if (!S.guardianKey || !it.title) return null;
+  // Names and places matter most: words written with a capital letter in the middle of a summary sentence get a boost.
+  const names = new Set(((it.desc || '').match(/(?<![.!?:]\s|^)\b[A-Z][a-zA-Z'’-]+/g) || []).map(w => w.replace(/['’]s$/i, '').toLowerCase()));
+  const x = VEC.get(it), wt = w => ((x && x.v.get(stem(w.toLowerCase()))) || 0) + (names.has(w.toLowerCase()) ? 100 : 0);
+  const words = [...new Set((it.title.match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).map(w => w.replace(/['’]s$/i, '').replace(/[.'’-]+$/, '')))]
+    .filter(w => w.length > 2 && !STOP.has(w.toLowerCase()) && !GENERIC.has(stem(w.toLowerCase())))
+    .sort((a, b) => (wt(b) - wt(a)) || (b.length - a.length));
+  if (words.length < 2) return null;
+  const want = new Set(tokens(it.title).filter(t => !GENERIC.has(t)));
+  const t = it.t || Date.now(), iso = v => new Date(v).toISOString().slice(0, 10);
+  // One search for any of the key words, ranked by relevance; each result is then checked against the headline below.
+  for (const q of [words.slice(0, 6).join(' OR ')]) {
+    let r; try { r = await guardianApi('search', { q, 'from-date': iso(t - 3 * 864e5), 'to-date': iso(t + 2 * 864e5), 'order-by': 'relevance', 'page-size': '10', 'show-fields': 'trailText,thumbnail' }); } catch { return null; }
+    let best = null;
+    for (const g of r.results || []) {
+      if (!GUARD_HOST.test(g.webUrl || '') || g.type !== 'article') continue;
+      const f = g.fields || {}, shared = new Set(tokens(g.webTitle + ' ' + htmlToText(f.trailText || '')).filter(w => want.has(w))).size;
+      if (shared >= 2 && (!best || shared > best.shared)) best = { g, shared };
+    }
+    if (best) {
+      const { g } = best, f = g.fields || {};
+      const item = makeItem({ id: 'guardian-api-' + (it.cat || 'world'), pub: 'The Guardian', cat: it.cat || 'world' }, { title: g.webTitle, link: g.webUrl, desc: htmlToText(f.trailText || ''), img: f.thumbnail, t: parseDate(g.webPublicationDate) });
+      if (!State.items.some(i => i.id === item.id)) State.items.push(item);
+      const strong = best.shared >= 3; // three shared headline words before calling it the same story
+      return { it: State.items.find(i => i.id === item.id), s: strong ? 0.45 : 0.3 };
+    }
+  }
+  return null;
+}
 function getArticle(it) {
   if (artMem.has(it.id)) return Promise.resolve(artMem.get(it.id));
   if (artInflight.has(it.id)) return artInflight.get(it.id);
@@ -2121,8 +2180,9 @@ function getArticle(it) {
     const hit = await ArtDB.get(it.id);
     if (hit && hit.art && (hit.v === ART_VER || !navigator.onLine)) { artMem.set(it.id, hit.art); return hit.art; }
     if (!navigator.onLine) throw Object.assign(new Error('offline'), { kind: 'offline' });
-    let { html, via } = await readerFetch(it.link);
-    let art = extractArticle(html, it.link);
+    let html, via, art = await guardianArticle(it.link);
+    if (art) via = 'The Guardian (your free key)';
+    else { ({ html, via } = await readerFetch(it.link)); art = extractArticle(html, it.link); }
     if (art.words < 60 && !art.paywalled && !(SRC[it.src] || {}).paywall) { const md = await readerMarkdown(it.link).catch(() => null); if (md && md.words > art.words) art = md, via = 'Jina Reader'; }
     art.via = via; art.at = Date.now();
     if (art.words < 60) throw Object.assign(new Error('no text'), { kind: art.paywalled || (SRC[it.src] || {}).paywall ? 'paywall' : 'empty' });
@@ -2173,7 +2233,7 @@ function freeAlternatives(it) {
   if (out.length < 3) ((c && c.related) || relatedFree(it, an.items)).forEach(o => { if (!seen.has(o.it.pub)) { seen.add(o.it.pub); out.push(o); } });
   return out.slice(0, 4);
 }
-function articleFailHtml(it, e) {
+function articleFailHtml(it, e, alts0) {
   const pub = esc(shortPub(it.pub));
   const until = e.until ? ` until about ${esc(clockTime(e.until))}` : ' for a little while';
   const why = {
@@ -2185,7 +2245,7 @@ function articleFailHtml(it, e) {
     empty: `Couldn't find the story text on ${pub}'s page.`,
     fail: `Couldn't load the full story (${esc(e.message)}).`,
   }[e.kind] || `Couldn't load the full story.`;
-  const alts = freeAlternatives(it);
+  const alts = alts0 || freeAlternatives(it);
   let h = it.desc ? `<p class="lede">${esc(it.desc)}</p>` : '';
   h += `<div class="art-fail">${icon('info', 'sm')}<div><p>${why}</p>`;
   if (alts.length) h += `<p class="alt-h">${alts[0].s >= 0.4 ? 'Read the same story ad-free from:' : 'Related coverage from free publishers:'}</p><div class="alt-btns">${alts.map(x => `<button class="btn" data-open="${x.it.id}">${esc(x.it.pub)}</button>`).join('')}</div>`;
@@ -2206,11 +2266,17 @@ async function loadFreeVersion(it, alts, box) {
 async function loadArticleInto(it) {
   if (!it || !it.link || it.demo) return;
   const box = () => { const b = $('#rdArticle'); return b && b.dataset.id === it.id ? b : null; };
+  let paidAlts = null;
   if (isPaid(it)) {
-    const alts = freeAlternatives(it);
+    let alts = freeAlternatives(it);
+    if (!(alts.length && alts[0].s >= 0.4) && S.guardianKey) {
+      const g = await guardianFind(it);
+      if (g) alts = [g, ...alts.filter(a => a.it.pub !== 'The Guardian')].sort((a, b) => b.s - a.s).slice(0, 4);
+    }
+    paidAlts = alts;
     if (alts.length && alts[0].s >= 0.4) { // only a strong match is shown as "the same story"
       try { await loadFreeVersion(it, alts, box); return; }
-      catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, { kind: 'paywall' }); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } return; }
+      catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, { kind: 'paywall' }, alts); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } return; }
     }
   }
   try {
@@ -2219,7 +2285,7 @@ async function loadArticleInto(it) {
     b.innerHTML = articleHtml(it, art);
     const rt = $('#rdReadTime'); if (rt) rt.textContent = fmtRead(Math.round(art.words / 230 * 60));
     const af = $('#aiFoot'); if (af) af.textContent = af.textContent.replace('uses the headline and summaries', 'uses the full article');
-  } catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, e); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } }
+  } catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, e, paidAlts); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } }
 }
 function articleLoadingHtml(it) {
   return `${it.desc ? `<p class="lede">${esc(it.desc)}</p>` : ''}<div class="art-loading"><span class="dots"><i></i><i></i><i></i></span>Loading the full story, ad-free…</div><div class="sk-lines"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk" style="width:70%"></i></div>`;
@@ -2777,7 +2843,7 @@ document.addEventListener('submit', e => {
   if (kind === 'search') { const q = $('#q').value.trim(); if (q) { const r = Store.get('recentq', []).filter(x => x.toLowerCase() !== q.toLowerCase()); r.unshift(q); Store.set('recentq', r.slice(0, 8)); } $('#q').blur(); }
   else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
   else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } S.workerUrl = v; saveSettings(); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
-  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
+  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k === 'guardianKey') guardianApi('search', { q: 'news', 'page-size': '1' }).then(() => toast('Guardian key works ✓'), () => toast('That Guardian key didn’t work. Check that you copied all of it from the email and paste it again.')); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
   else if (kind === 'watch') { const q = f.q.value.trim(); if (q) watchSearch(q); }
   else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
 });

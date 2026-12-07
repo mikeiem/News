@@ -229,11 +229,9 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .thumb{width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--surface-2);flex:none;margin-top:2px}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .noimgerr{display:none!important}
-.row-actions{display:flex;align-items:center;gap:2px;margin:-4px 0 -10px -10px;grid-column:1/-1}
-.row-actions .orig{margin-right:auto;white-space:nowrap}
+.row-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin:-4px -10px -10px 0;grid-column:1/-1}
 .row-actions .iconbtn{width:40px;height:40px;color:var(--ink-3)}
 .row-actions .iconbtn.on{color:var(--accent)}
-.row-actions .orig{font-size:13.5px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px}
 
 .crow{display:block;padding:13px 16px;position:relative;width:100%;text-align:left}
 .crow .hl{font-size:calc(16.5px * var(--scale));margin:0;font-weight:600}
@@ -395,6 +393,9 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .art-fail p{margin:0 0 8px}.art-fail .alt-h{font-weight:600;color:var(--ink);margin-top:6px}
 .alt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.alt-btns .btn{min-height:38px;font-size:14px;padding:0 14px;border-radius:19px}
 .alt-btns .btn:not(.ghost){background:var(--accent-soft);color:var(--accent)}
+.pw-swap{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.pw-swap p{margin:0}.pw-swap b{color:var(--ink)}.pw-swap .alt-btns{margin-top:8px}.pw-swap .alt-btns .btn:not(.ghost){background:var(--surface)}
+.pw-alt-h{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:700;margin:18px 0 4px;letter-spacing:-.01em}
 .rd .cta .btn{width:100%;min-height:52px;font-size:16.5px;border-radius:14px}
 .rd .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .rd .actions button{min-height:58px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2)}
@@ -622,7 +623,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.2.1';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -802,7 +803,7 @@ const DEFAULTS = {
   disabled: SOURCES.filter(s => s.off).map(s => s.id),
   favorites: [], hiddenTopics: [], hiddenPubs: [],
   useRelay: true, workerUrl: '', guardianKey: '', gnewsKey: '', rss2jsonKey: '',
-  readerKey: '', aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
+  readerKey: '', hidePaywalled: true, aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
   weather: 'seattle', wxUnit: 'F', wxLat: null, wxLon: null,
 };
 
@@ -1116,6 +1117,24 @@ function buildClusters(items) {
 }
 function itemQuality(it) { return ((SRC[it.src] || {}).paywall ? -5 : 0) + (it.img ? 3 : 0) + (it.desc && it.desc.length > 60 ? 2 : 0) + (S.favorites.includes(it.pub) ? 2 : 0) + (it.src === 'hn' ? -2 : 0); }
 const VEC = new WeakMap();
+/* A subscriber-only story can't be shown, but free publishers usually cover the same news.
+   Same cluster = same story; otherwise look for close matches among everything loaded in the last 3 days. */
+const isPaid = it => !!(SRC[it.src] || {}).paywall;
+const GENERIC = new Set(['thing', 'know', 'here', 'what', 'why', 'how', 'key', 'new', 'say', 'said', 'day', 'today', 'week', 'year', 'time', 'people', 'make', 'big', 'biggest', 'top', 'look', 'way', 'get', 'need', 'want', 'just', 'first', 'last', 'after', 'over', 'could', 'would', 'more', 'most']);
+function relatedFree(it, pool) {
+  const x = VEC.get(it); if (!x) return [];
+  const tt = new Set(tokens(it.title)), out = [];
+  for (const f of pool) {
+    if (f === it || f.pub === it.pub || !f.link || f.demo || isPaid(f)) continue;
+    if (it.t && f.t && Math.abs(f.t - it.t) > 72 * 3600e3) continue;
+    const y = VEC.get(f); if (!y) continue;
+    let d = 0; x.v.forEach((w, t) => { const z = y.v.get(t); if (z) d += w * z; });
+    const s = d / (x.n * y.n);
+    if (s >= 0.17 && new Set(tokens(f.title).filter(t => tt.has(t) && !GENERIC.has(t))).size >= 2) out.push({ it: f, s }); // two shared, specific headline words
+  }
+  out.sort((a, b) => b.s - a.s);
+  const seen = new Set(); return out.filter(o => !seen.has(o.it.pub) && seen.add(o.it.pub)).slice(0, 4);
+}
 function centrality(it, c) { const x = VEC.get(it); if (!x || !c.sum) return 0; let d = 0; x.v.forEach((w, t) => { const s = c.sum.get(t); if (s) d += w * s; }); return d / (x.n * c.norm); }
 function finishCluster(c) {
   const items = c.items.slice().sort((a, b) => (b.t || 0) - (a.t || 0));
@@ -1219,8 +1238,11 @@ function analyze(allItems) {
   const items = allItems.filter(it => (it.demo || enabled.has(it.src) || /^(guardian-api|gnews)-/.test(it.src)) && it.title && !hiddenMatch(it)
     && !PROMO_RE.test(it.title) && !(SRC[it.src] && SRC[it.src].only && !SRC[it.src].only.test(it.title + ' ' + it.desc)) && !(SRC[it.src] && SRC[it.src].localOnly && !LOCAL_RE.test(it.title + ' ' + it.desc)));
   items.forEach(tagSubtopics);
-  const clusters = buildClusters(items);
-  clusters.forEach(c => c.score = scoreCluster(c, now) * (c.items.every(i => (SRC[i.src] || {}).paywall) ? 0.55 : 1)); // stories only a paywalled site has sink, since the reader can't show them
+  let clusters = buildClusters(items);
+  const freePool = items.filter(i => !isPaid(i));
+  clusters.forEach(c => { c.paidOnly = c.items.every(isPaid); if (c.paidOnly) c.related = relatedFree(c.lead || c.items[0], freePool); });
+  if (S.hidePaywalled) clusters = clusters.filter(c => !c.paidOnly || c.related.length);
+  clusters.forEach(c => c.score = scoreCluster(c, now) * (c.paidOnly ? 0.55 : 1)); // subscriber-only stories sink: the reader shows a free publisher's version instead
   clusters.sort((a, b) => b.score - a.score);
   const byId = new Map(); clusters.forEach(c => c.items.forEach(i => byId.set(i.id, c)));
 
@@ -1391,7 +1413,7 @@ function metaHtml(it, c, o = {}) {
 }
 function actionsHtml(it) {
   const saved = Lib.has('saved', it.id);
-  return `<div class="row-actions">${it.link ? `<button class="orig" data-open="${it.id}">Read ad-free</button>` : ''}
+  return `<div class="row-actions">
     <button class="iconbtn ${saved ? 'on' : ''}" data-act="save" data-id="${it.id}" aria-label="${saved ? 'Remove from saved' : 'Save'}">${icon(saved ? 'bookmark-f' : 'bookmark', 'sm')}</button>
     <button class="iconbtn" data-act="share" data-id="${it.id}" aria-label="Share">${icon('share', 'sm')}</button>
     <button class="iconbtn" data-act="more" data-id="${it.id}" aria-label="More options">${icon('more', 'sm')}</button></div>`;
@@ -1543,7 +1565,7 @@ function savedRow(x, list) {
     <div class="txt"><div class="kicker"><span>${esc(catShort(x.cat))}</span>${done ? '<span class="sep">·</span><span style="color:var(--ok)">Finished</span>' : ''}</div>
     <h3 class="hl">${esc(x.title)}</h3>${metaHtml(x, null)}</div>
     ${x.img ? `<div class="thumb">${imgTag(x.img)}</div>` : ''}
-    <div class="row-actions">${x.link ? `<button class="orig" data-open="${x.id}">Read ad-free</button>` : ''}
+    <div class="row-actions">
     ${list === 'later' ? `<button class="iconbtn ${done ? 'on' : ''}" data-act="toggle-done" data-id="${x.id}" aria-label="${done ? 'Mark as unread' : 'Mark as finished'}">${icon('check', 'sm')}</button>` : ''}
     <button class="iconbtn" data-act="share" data-id="${x.id}" aria-label="Share">${icon('share', 'sm')}</button>
     <button class="iconbtn" data-act="remove" data-list="${list}" data-id="${x.id}" aria-label="Remove">${icon('trash', 'sm')}</button></div></article>`;
@@ -1672,9 +1694,10 @@ function viewSettings() {
   h += `<div class="set-h">Article reader</div><div class="set">
     <div class="srow col"><span class="lbl">How it works<small>Tap a story and the full article opens right here, without the publisher's ads, pop-ups or trackers. The page is fetched by a reader service (your Worker if set, otherwise Jina Reader, free) and only the story text and photos are kept.</small></span></div>
     <div class="srow col"><span class="lbl">Reader key (Jina AI, optional)<small>Free at jina.ai — no card needed. Without one you get about 20 articles a minute, and the service sometimes pauses busy sites.</small></span><form class="addrow" data-form="key" data-k="readerKey"><input name="k" type="password" placeholder="${S.readerKey ? '•••••••• saved' : 'jina_…'}" autocomplete="off" aria-label="Reader key"><button class="btn" type="submit">${S.readerKey ? 'Replace' : 'Save'}</button></form>${S.readerKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="readerKey" style="padding:0">Remove key</button></div>` : ''}</div>
+    <div class="srow"><span class="lbl">Hide subscriber-only stories<small>Hides New York Times, Bloomberg and MarketWatch stories unless a free publisher covers the same news</small></span>${sw('hidePaywalled', S.hidePaywalled)}</div>
     <div class="srow"><span class="lbl">Articles saved for offline</span><span class="val" id="artCount">…</span></div>
     <button class="srow btnrow" data-act="clear-articles">Delete downloaded articles</button></div>
-    <p class="set-f">Saved stories and your Reading List are downloaded automatically so you can read them offline. Paywalled stories (e.g. The New York Times) can't be shown; the app offers the same story from a free publisher instead.</p>`;
+    <p class="set-f">Saved stories and your Reading List are downloaded automatically so you can read them offline. Subscriber-only stories (e.g. The New York Times) can't be shown, so the reader opens the same story from a free publisher instead.</p>`;
   setTimeout(() => ArtDB.count().then(c => { const e = $('#artCount'); if (e) e.textContent = c; }), 0);
   // Weather
   h += `<div class="set-h">Weather</div><div class="set">
@@ -2144,10 +2167,11 @@ function articleHtml(it, art) {
   return `<div class="art">${h}</div>`;
 }
 function freeAlternatives(it) {
-  const c = State.an && State.an.byId.get(it.id);
-  if (!c) return [];
-  const seen = new Set([it.pub]);
-  return c.items.filter(x => x.id !== it.id && x.link && !(SRC[x.src] || {}).paywall && !seen.has(x.pub) && seen.add(x.pub)).slice(0, 4);
+  const an = State.an; if (!an) return [];
+  const c = an.byId.get(it.id), seen = new Set([it.pub]), out = [];
+  if (c) c.items.forEach(x => { if (x.id !== it.id && x.link && !isPaid(x) && !seen.has(x.pub)) { seen.add(x.pub); out.push({ it: x, s: 1 }); } });
+  if (out.length < 3) ((c && c.related) || relatedFree(it, an.items)).forEach(o => { if (!seen.has(o.it.pub)) { seen.add(o.it.pub); out.push(o); } });
+  return out.slice(0, 4);
 }
 function articleFailHtml(it, e) {
   const pub = esc(shortPub(it.pub));
@@ -2164,13 +2188,31 @@ function articleFailHtml(it, e) {
   const alts = freeAlternatives(it);
   let h = it.desc ? `<p class="lede">${esc(it.desc)}</p>` : '';
   h += `<div class="art-fail">${icon('info', 'sm')}<div><p>${why}</p>`;
-  if (alts.length) h += `<p class="alt-h">Read the same story ad-free from:</p><div class="alt-btns">${alts.map(x => `<button class="btn" data-open="${x.id}">${esc(x.pub)}</button>`).join('')}</div>`;
+  if (alts.length) h += `<p class="alt-h">${alts[0].s >= 0.4 ? 'Read the same story ad-free from:' : 'Related coverage from free publishers:'}</p><div class="alt-btns">${alts.map(x => `<button class="btn" data-open="${x.it.id}">${esc(x.it.pub)}</button>`).join('')}</div>`;
   h += `<div class="alt-btns">${e.kind !== 'paywall' && e.kind !== 'offline' ? `<button class="btn ghost" data-act="art-retry" data-id="${it.id}">${icon('refresh', 'sm')}Try again</button>` : ''}<a class="btn ghost" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Original page ↗</a></div></div></div>`;
   return h;
+}
+/* Subscriber-only story with a close free match: skip the paywalled page and show the free publisher's report. */
+async function loadFreeVersion(it, alts, box) {
+  const alt = alts[0].it;
+  const art = await getArticle(alt);
+  const b = box(); if (!b) return true;
+  const more = alts.slice(1);
+  b.innerHTML = `<div class="pw-swap"><p><b>${esc(it.pub)} is subscriber-only.</b> Here's the same story from <b>${esc(alt.pub)}</b>, ad-free.</p><div class="alt-btns">${more.map(x => `<button class="btn" data-open="${x.it.id}">${esc(x.it.pub)}</button>`).join('')}<a class="btn ghost" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(shortPub(it.pub))} page ↗</a></div></div>
+    <h2 class="pw-alt-h">${esc(alt.title)}</h2>${metaHtml(alt, null)}${articleHtml(Object.assign({}, alt, { img: it.img }), art)}`;
+  const rt = $('#rdReadTime'); if (rt) rt.textContent = fmtRead(Math.round(art.words / 230 * 60)) + ' · via ' + shortPub(alt.pub);
+  return true;
 }
 async function loadArticleInto(it) {
   if (!it || !it.link || it.demo) return;
   const box = () => { const b = $('#rdArticle'); return b && b.dataset.id === it.id ? b : null; };
+  if (isPaid(it)) {
+    const alts = freeAlternatives(it);
+    if (alts.length && alts[0].s >= 0.4) { // only a strong match is shown as "the same story"
+      try { await loadFreeVersion(it, alts, box); return; }
+      catch (e) { const b = box(); if (b) { b.innerHTML = articleFailHtml(it, { kind: 'paywall' }); const rt = $('#rdReadTime'); if (rt) rt.textContent = 'Summary only'; } return; }
+    }
+  }
   try {
     const art = await getArticle(it);
     const b = box(); if (!b) return;
@@ -2757,6 +2799,7 @@ document.addEventListener('change', e => {
   saveSettings();
   if (k === 'weather') { if (S.weather === 'here') askLocation(); else updateWeather(true); }
   if (k === 'useRelay') refresh({ quiet: true });
+  if (k === 'hidePaywalled') State.an = analyze(State.items);
   if (k === 'homeCount' || k === 'catCount') { State.more = {}; }
   if (k === 'refreshMin') scheduleAuto();
   if (k === 'aiModel' || k === 'aiWebFetch') toast('AI setting saved');

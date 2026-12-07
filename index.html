@@ -395,6 +395,7 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .alt-btns .btn:not(.ghost){background:var(--accent-soft);color:var(--accent)}
 .keybox .lbl .stat{margin-left:6px;vertical-align:1px}
 .ksteps{margin:8px 0 4px;padding-left:22px;font-size:14px;line-height:1.5;color:var(--ink-2)}.ksteps li{margin:2px 0}
+.kfields{margin:4px 0 6px;padding-left:16px;list-style:disc;font-size:13.5px}.kfields li{margin:3px 0}
 .kbtn{align-self:flex-start;margin:4px 0 8px;min-height:38px;padding:0 14px;border-radius:19px;font-size:14px}
 .pw-swap{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .pw-swap p{margin:0}.pw-swap b{color:var(--ink)}.pw-swap .alt-btns{margin-top:8px}.pw-swap .alt-btns .btn:not(.ghost){background:var(--surface)}
@@ -626,7 +627,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.2';
+const APP_VERSION = '1.2.3';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -1697,7 +1698,9 @@ function viewSettings() {
     <div class="srow col"><span class="lbl">How it works<small>Tap a story and the full article opens right here, without the publisher's ads, pop-ups or trackers. The page is fetched by a reader service (your Worker if set, otherwise Jina Reader, free) and only the story text and photos are kept.</small></span></div>
     <div class="srow col"><span class="lbl">Free keys that unlock more stories<small>Both are free, take about two minutes, and need no credit card. Each key is stored only on this device.</small></span></div>
     <div class="srow col keybox"><span class="lbl">1. The Guardian ${S.guardianKey ? '<span class="stat ok">Added</span>' : ''}<small>Full Guardian articles straight from The Guardian, with no reader service in between. When a story is subscriber-only (New York Times, Bloomberg, MarketWatch), the app also searches The Guardian for the same news and opens it in full.</small></span>
-      <ol class="ksteps"><li>Tap <b>Get a Guardian key</b> and choose <b>Register developer key</b>.</li><li>Fill in your name and email. For the product name and description, write something like “Personal news reader”.</li><li>The key arrives by email within a minute. Copy it and paste it below.</li></ol>
+      <ol class="ksteps"><li>Tap <b>Get a Guardian key</b>. It opens the sign-up form.</li><li>Every box must be filled in, or the form won't send:
+        <ul class="kfields"><li><b>Name</b> and <b>Email</b>: yours</li><li><b>Confirm email</b>: type it again by hand. The form blocks pasting there, so a pasted address stays empty.</li><li><b>Educational institution or company name</b>: Personal</li><li><b>Reason for key</b>: Non-commercial app development (including news apps)</li><li><b>Explain how you intend to use this key</b>: Personal news reader for my own use</li><li><b>Will Guardian content be displayed?</b> Yes</li><li><b>How will it be displayed?</b> Full article</li><li><b>Product name</b>: Daily Brief</li><li><b>Product URL</b>: https://mikeiem.github.io/News/</li><li><b>Company URL</b>: leave empty</li></ul></li>
+        <li>Tick the terms box, complete <b>I'm not a robot</b>, then tap <b>Register</b>. If it says to correct the content in red but nothing is red, reload the page and fill it in again, or try on a computer. The app works fine without this key.</li><li>The key arrives by email within a few minutes (check junk mail). Copy it and paste it below.</li></ol>
       <a class="btn ghost kbtn" href="https://open-platform.theguardian.com/access/" target="_blank" rel="noopener noreferrer">Get a Guardian key ↗</a>
       <form class="addrow" data-form="key" data-k="guardianKey"><input name="k" type="password" placeholder="${S.guardianKey ? '•••••••• saved' : 'Paste Guardian key'}" autocomplete="off" aria-label="Guardian API key"><button class="btn" type="submit">${S.guardianKey ? 'Replace' : 'Save'}</button></form>${S.guardianKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="guardianKey" style="padding:0">Remove key</button></div>` : ''}</div>
     <div class="srow col keybox"><span class="lbl">2. Jina Reader ${S.readerKey ? '<span class="stat ok">Added</span>' : ''}<small>Opens every other publisher's articles faster. Without it you get about 20 articles a minute, and the free service sometimes pauses busy sites.</small></span>

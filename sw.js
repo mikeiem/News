@@ -1,6 +1,6 @@
 /* Daily Brief service worker — offline app shell + a small image cache.
    News data itself is cached by the app (localStorage), so feeds are never served stale by this worker. */
-const VERSION = 'v1.2.2';
+const VERSION = 'v1.2.3';
 const SHELL = 'db-shell-' + VERSION;
 const IMG = 'db-img';
 const IMG_MAX = 80;

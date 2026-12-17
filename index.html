@@ -393,10 +393,22 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .art-fail p{margin:0 0 8px}.art-fail .alt-h{font-weight:600;color:var(--ink);margin-top:6px}
 .alt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.alt-btns .btn{min-height:38px;font-size:14px;padding:0 14px;border-radius:19px}
 .alt-btns .btn:not(.ghost){background:var(--accent-soft);color:var(--accent)}
-.keybox .lbl .stat{margin-left:6px;vertical-align:1px}
+.kc,.kmore .kc{border-top:.5px solid var(--line-2)}
+.kc>summary,.khow>summary{list-style:none;cursor:pointer}.kc>summary::-webkit-details-marker,.khow>summary::-webkit-details-marker{display:none}
+.kc>summary{min-height:64px}.kc:not([open])>summary .chev{transform:none}.kc[open]>summary .chev{transform:rotate(90deg)}
+.kdot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;line-height:1;color:#fff}
+.kdot.ok{background:#1E8449;border-color:#1E8449}.kdot.bad{background:#B45309;border-color:#B45309}
+.kstat{flex:none;font-size:13px;font-weight:600;color:var(--ink-3)}.kstat.ok{color:var(--ok)}.kstat.bad{color:#E0A100}
+.kcost{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border-radius:6px;padding:2px 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}.kcost.free{color:var(--ok)}
+.kbody{padding:0 16px 16px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}.kbody p{margin:0 0 8px}.kbody p b{color:var(--ink)}.kbody a:not(.btn){color:var(--accent)}
+.kval{margin:12px 0 8px;padding:11px 12px;border-radius:10px;background:var(--bg);border:.5px solid var(--line-2)}.kval code{font-size:14px;overflow-wrap:anywhere;color:var(--ink);user-select:all;-webkit-user-select:all}
+.kacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.kacts .btn{min-height:44px;padding:0 14px;font-size:14.5px}
+.kbody .kbad{color:var(--warn-ink);background:var(--warn-bg);border-radius:10px;padding:9px 12px}
+.khow>summary{color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+.btn.kget{display:flex;margin:10px 0 12px;background:var(--accent-soft);color:var(--accent)}.kbody .knote{margin:12px 0 0;font-size:13.5px}
+.kbody .addrow input{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--ink-3);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}.kbody .addrow input::placeholder{color:var(--ink-3)}
 .ksteps{margin:8px 0 4px;padding-left:22px;font-size:14px;line-height:1.5;color:var(--ink-2)}.ksteps li{margin:2px 0}
 .kfields{margin:4px 0 6px;padding-left:16px;list-style:disc;font-size:13.5px}.kfields li{margin:3px 0}
-.kbtn{align-self:flex-start;margin:4px 0 8px;min-height:38px;padding:0 14px;border-radius:19px;font-size:14px}
 .pw-swap{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .pw-swap p{margin:0}.pw-swap b{color:var(--ink)}.pw-swap .alt-btns{margin-top:8px}.pw-swap .alt-btns .btn:not(.ghost){background:var(--surface)}
 .pw-alt-h{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:700;margin:18px 0 4px;letter-spacing:-.01em}
@@ -629,7 +641,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.5';
+const APP_VERSION = '1.3.0';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -943,9 +955,9 @@ KeyVault.adopt(); KeyVault.apply();
 function saveSettings() { KeyVault.apply(); Store.set('settings', S); }
 function keySafetyHtml() {
   const n = KeyVault.saved();
-  if (!n.length) return '<span class="lbl">Saved keys<small>None on this device yet</small></span>';
+  if (!n.length) return '<span class="lbl">Backup copy<small>No keys on this device yet</small></span>';
   const b = KeyVault.backup;
-  return '<span class="lbl">Saved keys<small>' + n.map(esc).join(', ') + '</small></span><span class="stat ' + (b ? 'ok' : b === false ? 'warn' : '') + '">' + (b ? 'Backed up' : b === false ? 'No backup copy' : 'Checking…') + '</span>';
+  return '<span class="lbl">Backup copy<small>' + n.map(esc).join(', ') + '</small></span><span class="stat ' + (b ? 'ok' : b === false ? 'warn' : '') + '">' + (b ? 'Backed up' : b === false ? 'No backup copy' : 'Checking…') + '</span>';
 }
 function paintKeySafety() { const e = $('#keySafety'); if (e) e.innerHTML = keySafetyHtml(); }
 // The default model moved from Opus to Sonnet. Settings saved before that hold the old default, so switch them once; later choices are kept.
@@ -1358,7 +1370,7 @@ function storyMaterial(it, cluster) {
   return lines.join('\n');
 }
 async function callClaude(messages, { maxTokens = 4000, webFetch = false } = {}) {
-  if (!aiReady()) throw new Error('AI is not configured. Add an Anthropic API key in Settings → AI.');
+  if (!aiReady()) throw new Error('AI is not configured. Add a Claude key in Settings → Your keys.');
   const model = S.aiModel || DEFAULTS.aiModel;
   const headers = {
     'content-type': 'application/json',
@@ -1383,7 +1395,7 @@ async function callClaude(messages, { maxTokens = 4000, webFetch = false } = {})
     if (!r.ok) {
       const msg = (j && j.error && j.error.message) || ('HTTP ' + r.status);
       if (r.status === 400 && body.fallbacks && /fallback|beta/i.test(msg)) { delete body.fallbacks; delete headers['anthropic-beta']; turn--; continue; } // older accounts: retry without refusal fallbacks
-      if (r.status === 401) throw new Error('The API key was rejected (401). Check it in Settings → AI.');
+      if (r.status === 401) throw new Error('The API key was rejected (401). Check it in Settings → Your keys.');
       if (r.status === 429) throw new Error('Rate limit reached. Try again in a minute.');
       if (r.status === 529 || r.status === 503) throw new Error('The AI service is busy right now. Try again shortly.');
       throw new Error(msg);
@@ -1708,11 +1720,96 @@ function viewBriefing() {
 /* ---------- Settings ---------- */
 function sw(key, on, extra = '') { return `<input type="checkbox" class="sw" data-s="${key}" ${on ? 'checked' : ''} ${extra}>`; }
 function sel(key, val, opts) { return `<select data-s="${key}" aria-label="${key}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`; }
+/* ---------------- Keys: one card per key, saying what it does, whether it's worth getting, and where to get it ---------------- */
+const RSS_FREE_FEEDS = 20; // rss2json's free plan: 20 feeds, each updated once every 24 hours
+const KEY_INFO = [
+  { k: 'guardianKey', cost: 'Free', good: 'Full Guardian articles, plus free versions of subscriber-only stories',
+    does: 'Opens whole Guardian articles with no ads. When a story is for subscribers only (New York Times, Bloomberg, MarketWatch), the app also looks for the same news on The Guardian. It adds six Guardian sections to your feed too.',
+    without: 'The app still looks for free versions on BBC, CNBC, NPR and your other sources.',
+    url: 'https://bonobo.capi.gutools.co.uk/register/developer', btn: 'Open the Guardian sign-up form', ph: 'Paste your Guardian key',
+    steps: ['Tap the button below to open the form.', 'Fill in the boxes like this: FIELDS_HERE', 'Tick the terms box, tap <b>Register</b>, then tick <b>I’m not a robot</b>. If it asks you to correct the content in red but nothing is red, reload the page and fill it in again.', 'Open the email they send and tap its link <b>once</b>. Your key arrives in an email (check junk mail).', 'Copy the key, paste it below and tap <b>Save</b>.'] },
+  { k: 'readerKey', cost: 'Free', good: 'Articles open without “busy, try again” pauses',
+    does: 'Jina Reader is the service that fetches an article and strips out the ads. A free key raises your limit from 20 to 500 articles a minute and comes with 10 million free tokens (an article uses a few thousand).',
+    without: 'Articles still open ad-free, but you may sometimes have to wait a minute.',
+    url: 'https://jina.ai/reader/', btn: 'Open Jina’s website', ph: 'Paste your Jina key (jina_…)',
+    steps: ['Tap the button below.', 'On their page tap <b>API Key &amp; Billing</b> (the key icon). A free key is made for you.', 'Tap the copy icon next to the key. It starts with <b>jina_</b>.', 'Paste it below and tap <b>Save</b>.', 'If it says it couldn’t check that you’re human, refresh the page and try again.'] },
+  { k: 'aiKey', cost: 'Pay as you go', good: 'AI summaries, “Why it matters” and a written briefing',
+    does: 'Lets Claude summarize a story, explain why it matters, answer your questions about it, and write your daily briefing. With Sonnet 5.5 a tap costs about 1 to 2 cents.',
+    without: 'All the news and articles work the same. Only the AI buttons are missing.',
+    url: 'https://platform.claude.com/settings/keys', btn: 'Open the Claude key page', ph: 'Paste your Claude key (sk-ant-…)',
+    steps: ['Add a few dollars of credit at <a href="https://platform.claude.com/create/credits" target="_blank" rel="noopener noreferrer">platform.claude.com ↗</a>. Leave auto-reload off. Credits expire after a year.', 'Tap the button below and create a key. If it asks where your code runs, pick <b>Somewhere else</b>.', 'Copy the key right away, because the site shows it only once.', 'Paste it below and tap <b>Save</b>.'],
+    note: 'This is the one key that can spend money, so don’t share it.' },
+  { k: 'gnewsKey', more: true, cost: 'Free or paid', good: 'Extra headlines, but 12 hours late on the free plan',
+    does: 'GNews adds top headlines from other publishers. Its free plan holds headlines back for 12 hours, so they’re old news by the time you see them.',
+    without: 'Nothing is missing. Your regular sources are already up to date.',
+    url: 'https://gnews.io/register', btn: 'Open the GNews sign-up page', ph: 'Paste your GNews key',
+    steps: ['Tap the button below and create an account.', 'Copy the API key from your dashboard.', 'Paste it below and tap <b>Save</b>.'] },
+  { k: 'rss2jsonKey', more: true, cost: 'Paid to be useful', good: 'Only helps with one of their paid plans',
+    does: 'Some publishers don’t let web apps read their headlines directly, so a free service called rss2json passes them along. The app already uses it without a key. A free account covers only ' + RSS_FREE_FEEDS + ' feeds, updated once a day, so a free key could make your news slower.',
+    without: 'Nothing is missing. If News sources says “All good”, you don’t need this.',
+    url: 'https://rss2json.com/plans', btn: 'See rss2json plans', ph: 'Paste your rss2json key',
+    steps: ['Tap the button below, pick a paid plan and create an account.', 'Copy the key from <b>My Account → API Key</b>.', 'Paste it below and tap <b>Save</b>.'] },
+  { k: 'workerUrl', more: true, cost: 'Free', good: 'Your own private helper, for people comfortable with setup',
+    does: 'A small program you run on your own free Cloudflare account. It fetches headlines and articles for you, in place of rss2json and Jina.',
+    without: 'Nothing is missing. The app uses rss2json and Jina instead.',
+    url: 'https://github.com/mikeiem/News#optional-deploy-the-cloudflare-worker-about-10-minutes-free', btn: 'Read the setup steps', ph: 'https://daily-brief.yourname.workers.dev',
+    steps: ['Tap the button below and follow the steps. It takes about 10 minutes.', 'Paste your Worker’s web address below and tap <b>Save</b>.'] },
+];
+KEY_INFO[0].steps[1] = KEY_INFO[0].steps[1].replace('FIELDS_HERE', () => "<ul class=\"kfields\"><li><b>Name</b> and <b>Email</b>: yours</li><li><b>Confirm email</b>: type it again by hand. The form blocks pasting there, so a pasted address stays empty.</li><li><b>Educational institution or company name</b>: Personal</li><li><b>Reason for key</b>: Non-commercial app development (including news apps)</li><li><b>Explain how you intend to use this key</b>: Personal news reader for my own use</li><li><b>Will Guardian content be displayed?</b> Yes</li><li><b>How will it be displayed?</b> Full article</li><li><b>Product name</b>: Daily Brief</li><li><b>Product URL</b>: https://mikeiem.github.io/News/</li><li><b>Company URL</b>: leave empty</li></ul>");
+const KeyUI = { open: new Set(), shown: new Set(), result: {}, more: false };
+function keyCard(i) {
+  const k = i.k, v = (S[k] || '').trim(), nm = KEY_NAMES[k], r = v && KeyUI.result[k], bad = r && r.ok === false, see = KeyUI.shown.has(k) || k === 'workerUrl', what = k === 'workerUrl' ? 'address' : 'key';
+  const stat = !v ? (i.more ? 'Not needed' : 'Not added') : bad ? 'Didn’t work' : r && r.ok ? 'Works' : 'Added';
+  return '<details class="kc" data-kc="' + k + '"' + (KeyUI.open.has(k) ? ' open' : '') + '><summary class="srow"><span class="kdot ' + (v ? bad ? 'bad' : 'ok' : '') + '">' + (v ? bad ? '!' : '✓' : '') + '</span><span class="lbl">' + esc(nm) + ' <em class="kcost' + (i.cost === 'Free' ? ' free' : '') + '">' + esc(i.cost) + '</em><small>' + esc(i.good) + '</small></span><span class="kstat ' + (v ? bad ? 'bad' : 'ok' : '') + '">' + stat + '</span><svg class="ico sm chev"><use href="#i-right"/></svg></summary><div class="kbody">'
+    + '<p><b>What it does.</b> ' + esc(i.does) + '</p><p><b>Without it.</b> ' + esc(i.without) + '</p>'
+    + (v ? '<div class="kval"><code>' + (see ? esc(v) : '•••••••••••• ' + esc(v.slice(-4))) + '</code></div>' + (r && r.msg ? '<p class="kbad">' + esc(r.msg) + '</p>' : '')
+      + '<div class="kacts">' + (k === 'workerUrl' ? '' : '<button class="btn" data-act="key-show" data-k="' + k + '">' + (see ? 'Hide' : 'Show') + ' key</button>') + '<button class="btn" data-act="key-copy" data-k="' + k + '">Copy</button><button class="btn" data-act="key-test" data-k="' + k + '">Test</button><button class="btn" data-act="clear-key" data-k="' + k + '">Remove</button></div>' : '')
+    + '<details class="khow"' + (v ? '' : ' open') + '><summary>' + (v ? 'Replace this ' + what + ', or see how to get one' : 'How to get it') + '</summary><ol class="ksteps">' + i.steps.map(x => '<li>' + x + '</li>').join('') + '</ol><a class="btn kget" href="' + i.url + '" target="_blank" rel="noopener noreferrer">' + esc(i.btn) + ' ↗</a>'
+    + '<form class="addrow" data-form="key" data-k="' + k + '"><input name="k" type="text" placeholder="' + esc(i.ph) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="' + esc(nm) + '"><button class="btn" type="submit">' + (v ? 'Replace' : 'Save') + '</button></form></details>'
+    + (i.note ? '<p class="knote">' + esc(i.note) + '</p>' : '') + '</div></details>';
+}
+function keysHtml() {
+  const main = KEY_INFO.filter(i => !i.more), more = KEY_INFO.filter(i => i.more), n = main.filter(i => S[i.k]).length;
+  return '<div class="set-h" id="keys">Your keys</div><p class="set-f" style="margin-top:-2px;margin-bottom:8px">A key is like a membership number: you get it from a website and paste it here once. The app works without any of them, but each one adds something. Tap one to see what it does and how to get it.</p>'
+    + '<div class="set"><div class="srow"><span class="lbl">' + (n === main.length ? 'All ' + n + ' keys added' : n + ' of ' + main.length + ' keys added') + '<small>A green check means the key is saved on this device</small></span></div>' + main.map(keyCard).join('') + '</div>'
+    + '<details class="set kmore" style="margin-top:8px"' + (KeyUI.more ? ' open' : '') + '><summary class="srow"><span class="lbl">Other keys you can skip<small>Most people don’t need these</small></span><svg class="ico sm chev"><use href="#i-right"/></svg></summary>' + more.map(keyCard).join('') + '</details>'
+    + '<div class="set" style="margin-top:8px"><div class="srow" id="keySafety">' + keySafetyHtml() + '</div></div><p class="set-f">Keys stay on this device, so add them on your phone, tablet and computer separately. App updates and <b>Reset preferences</b> never remove them. Deleting the app or clearing this site’s data does.</p>';
+}
+function paintKeys() { // redraw without losing a key that is being typed
+  if (State.route.view !== 'settings') return;
+  const typed = [...document.querySelectorAll('form[data-form="key"]')].map(f => [f.dataset.k, f.k.value, document.activeElement === f.k]).filter(x => x[1] || x[2]);
+  render(true);
+  typed.forEach(([k, v, foc]) => { const f = document.querySelector('form[data-form="key"][data-k="' + k + '"]'); if (!f) return; f.closest('.khow').open = true; f.k.value = v; if (foc) f.k.focus({ preventScroll: true }); });
+}
+async function testKey(k) {
+  const v = (S[k] || '').trim(); if (!v) return;
+  toast('Testing your ' + KEY_NAMES[k] + (k === 'workerUrl' ? '…' : ' key…'));
+  let ok = false, msg = '';
+  const no = 'This key didn’t work. Check that you copied all of it, then replace it.', net = 'Couldn’t reach the website to test this. Try again in a minute.';
+  try {
+    if (k === 'guardianKey') { try { await guardianApi('search', { q: 'news', 'page-size': '1' }); ok = true; } catch (e) { msg = /429/.test(e.message) ? 'This key has reached its limit for now. Try again later.' : navigator.onLine ? no : net; } }
+    else if (k === 'aiKey') { try { ok = !!(await callClaude([{ role: 'user', content: 'Reply with exactly: OK' }], { maxTokens: 400 })); } catch (e) { msg = /401|rejected/i.test(e.message) ? no : /credit/i.test(e.message) ? 'The key is fine, but your account is out of credit. Add some at platform.claude.com.' : e.message; } }
+    else {
+      const to = withTimeout(25000), url = { readerKey: 'https://r.jina.ai/https://example.com', gnewsKey: 'https://gnews.io/api/v4/top-headlines?category=world&lang=en&max=1&apikey=' + encodeURIComponent(v), rss2jsonKey: RELAY_RSS2JSON + encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml') + '&api_key=' + encodeURIComponent(v), workerUrl: workerBase() + '/?url=' + encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml') }[k];
+      let r; try { r = await fetch(url, { signal: to.signal, cache: 'no-store', headers: k === 'readerKey' ? { Authorization: 'Bearer ' + v } : undefined }); } finally { to.done(); }
+      const t = await r.text();
+      ok = r.ok && (k === 'workerUrl' ? /<item/.test(t) : k !== 'rss2jsonKey' || /"status":\s*"ok"/.test(t));
+      if (!ok) msg = k === 'workerUrl' ? 'The Worker answered, but didn’t send any headlines. Check the address.' : r.status === 429 ? 'This key has reached its limit for now. Try again later.' : r.status === 402 ? 'The key is fine, but its free allowance is used up.' : r.status >= 500 ? net : no;
+    }
+  } catch { msg = k === 'workerUrl' ? 'Couldn’t reach that address. Check it and try again.' : net; }
+  if ((S[k] || '').trim() !== v) return; // changed while testing
+  KeyUI.result[k] = { ok: ok || (msg === no || k === 'workerUrl' ? false : null), msg }; toast(ok ? KEY_NAMES[k] + (k === 'workerUrl' ? ' works ✓' : ' key works ✓') : msg); paintKeys();
+}
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.isConnected) return;
+  if (d.matches('.kc')) KeyUI.open[d.open ? 'add' : 'delete'](d.dataset.kc); else if (d.matches('.kmore')) KeyUI.more = d.open;
+}, true);
 function viewSettings() {
   const st = State.status;
   const okN = Object.values(st).filter(s => s.ok).length, totN = Object.keys(st).length;
   const kb = Math.round(Store.size() / 1024);
   let h = `<div class="page-h"><h1>Settings</h1><p>Everything is stored only on this device.</p></div>`;
+  h += keysHtml();
   h += `<div class="set-h">Appearance</div><div class="set">
     <div class="srow"><span class="lbl">Theme</span><div class="seg" style="min-width:220px">${['system', 'light', 'dark'].map(t => `<button class="${S.theme === t ? 'on' : ''}" data-act="theme" data-v="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
     <div class="srow"><span class="lbl">Text size<small>Headlines and story text</small></span><div class="stepper"><button data-act="scale" data-v="-1" aria-label="Smaller text">−</button><span id="scaleVal">${Math.round(S.scale * 100)}%</span><button data-act="scale" data-v="1" aria-label="Larger text">+</button></div></div></div>`;
@@ -1735,34 +1832,20 @@ function viewSettings() {
       ${srcs.map(s => { const ss = st[s.id]; return `<div class="srow srcrow"><button class="star ${S.favorites.includes(s.pub) ? 'on' : ''}" data-act="fav" data-v="${esc(s.pub)}" aria-label="Prefer ${esc(s.pub)}">${icon('star', 'sm')}</button><span class="lbl">${esc(s.pub)}${s.sub ? ' · ' + esc(s.sub) : ''}<small>${ss ? (ss.ok ? `<span class="stat ok">${ss.n} stories · ${ss.via === 'rss2json' ? 'via relay' : ss.via === 'worker' ? 'via Worker' : 'direct'}</span>` : `<span class="stat ${ss.err === RELAY_WAIT ? 'warn' : 'bad'}">${esc(ss.err)}</span>`) : (S.disabled.includes(s.id) ? 'Off' : '<span class="stat">Not loaded yet</span>')}</small></span>${sw('src:' + s.id, !S.disabled.includes(s.id), `aria-label="${esc(s.pub)} feed"`)}</div>`; }).join('')}</details>`;
   }
   // Connection
+  const badFeeds = SOURCES.filter(x => st[x.id] && !st[x.id].ok);
   h += `<div class="set-h" id="sources">News sources &amp; connection</div><div class="set">
-    <div class="srow"><span class="lbl">Status<small>${totN ? `${okN} of ${totN} feeds responded${State.fetchedAt ? ' · ' + esc(fullTime(State.fetchedAt)) : ''}` : 'Not refreshed yet'}</small></span><span class="stat ${totN && okN === totN ? 'ok' : okN ? 'warn' : 'bad'}">${totN && okN === totN ? 'All good' : okN ? 'Partial' : 'Offline'}</span></div>
-    <div class="srow"><span class="lbl">Free relay for blocked feeds<small>Uses rss2json.com for publishers that block browsers</small></span>${sw('useRelay', S.useRelay)}</div>
-    <div class="srow col"><span class="lbl">rss2json API key<small>Optional, free account at rss2json.com — lifts the relay's new-feed limit</small></span><form class="addrow" data-form="key" data-k="rss2jsonKey"><input name="k" type="password" placeholder="${S.rss2jsonKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="rss2json API key"><button class="btn" type="submit">${S.rss2jsonKey ? 'Replace' : 'Save'}</button></form>${S.rss2jsonKey ? `<button class="btn ghost" data-act="clear-key" data-k="rss2jsonKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div>
-    <div class="srow col"><span class="lbl">Cloudflare Worker URL<small>Optional — faster, more reliable, private. See README.</small></span><form class="addrow" data-form="worker"><input name="u" type="url" inputmode="url" placeholder="https://daily-brief.yourname.workers.dev" value="${esc(S.workerUrl)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Worker URL"><button class="btn" type="submit">Save</button></form><div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" data-act="test-worker" style="padding:0">Test Worker</button></div></div>
-    <div class="srow col"><span class="lbl">GNews API key<small>Optional, free tier at gnews.io (100 requests/day; used at most hourly)</small></span><form class="addrow" data-form="key" data-k="gnewsKey"><input name="k" type="password" placeholder="${S.gnewsKey ? '•••••••• saved' : 'Paste key'}" autocomplete="off" aria-label="GNews API key"><button class="btn" type="submit">${S.gnewsKey ? 'Replace' : 'Save'}</button></form>${S.gnewsKey ? `<button class="btn ghost" data-act="clear-key" data-k="gnewsKey" style="padding:0;align-self:flex-start">Remove key</button>` : ''}</div></div>
-    <p class="set-f">Most publishers' feeds load straight into your browser. A few block that, so Daily Brief asks a relay to fetch the public RSS feed for it. The relay only sees which public feed is requested — never your saved stories or settings.</p>`;
+    <div class="srow"><span class="lbl">${!totN ? 'Not checked yet' : okN === totN ? 'All your news sources are working' : okN ? 'Most of your news sources are working' : 'No news sources are answering'}<small>${totN ? `${okN} of ${totN} loaded${State.fetchedAt ? ' · ' + esc(fullTime(State.fetchedAt)) : ''}` : 'Refresh to check them'}</small></span><span class="stat ${totN && okN === totN ? 'ok' : okN ? 'warn' : 'bad'}">${totN && okN === totN ? 'All good' : okN ? 'Partial' : totN ? 'Offline' : ''}</span></div>
+    ${badFeeds.length ? `<div class="srow"><span class="lbl">Not loading right now<small>${badFeeds.slice(0, 8).map(x => esc(x.pub + (x.sub ? ' ' + x.sub : ''))).join(', ')}${badFeeds.length > 8 ? ' and ' + (badFeeds.length - 8) + ' more' : ''}. The app keeps trying.</small></span></div>` : ''}
+    <div class="srow"><span class="lbl">Get headlines from publishers that block apps<small>Some publishers don’t let apps read their headlines directly. A free service passes them along. Leave this on, or those publishers disappear.</small></span>${sw('useRelay', S.useRelay)}</div></div>
+    <p class="set-f">You don’t need a key for any of this. The service only sees which public headlines were asked for, never your saved stories or settings.</p>`;
   // AI
-  h += `<div class="set-h">AI (optional)</div><div class="set">
-    <div class="srow"><span class="lbl">Status<small>${aiReady() ? 'Key saved on this device' : 'Not configured — AI features are hidden'}</small></span><span class="stat ${aiReady() ? 'ok' : ''}">${aiReady() ? 'Ready' : 'Off'}</span></div>
-    <div class="srow col"><span class="lbl">Anthropic API key<small>From console.anthropic.com → API Keys. Pay-as-you-go; typically a fraction of a cent to a few cents per request.</small></span><form class="addrow" data-form="key" data-k="aiKey"><input name="k" type="password" placeholder="${S.aiKey ? '•••••••• saved' : 'sk-ant-…'}" autocomplete="off" aria-label="Anthropic API key"><button class="btn" type="submit">${S.aiKey ? 'Replace' : 'Save'}</button></form>${S.aiKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px;gap:16px"><button class="btn ghost" data-act="test-ai" style="padding:0">Test key</button><button class="btn ghost" data-act="clear-key" data-k="aiKey" style="padding:0">Remove key</button></div>` : ''}</div>
+  h += `<div class="set-h">AI</div><div class="set">
+    <div class="srow"><span class="lbl">Claude<small>${aiReady() ? 'Your key is saved. AI buttons appear on every story.' : 'Off until you add a Claude key'}</small></span><button class="btn ghost" data-act="go-ai" style="padding:0">${aiReady() ? 'See key' : 'Add key'}</button></div>
     <div class="srow"><span class="lbl">Model</span>${sel('aiModel', S.aiModel, AI_MODELS)}</div>
-    <div class="srow"><span class="lbl">Let AI read the original article<small>Uses web fetch (not with Haiku). Better answers, more tokens.</small></span>${sw('aiWebFetch', S.aiWebFetch)}</div></div>
-    <p class="set-f">Your key is stored only in this browser's local storage and is sent only to api.anthropic.com. It is never part of the app's code or GitHub repository. Anyone with access to this unlocked device could use it.</p>`;
+    <div class="srow"><span class="lbl">Let AI fetch the publisher’s page too<small>Usually not needed, since AI already gets the article text. Costs more. Not available with Haiku.</small></span>${sw('aiWebFetch', S.aiWebFetch)}</div></div>`;
   // Article reader
   h += `<div class="set-h">Article reader</div><div class="set">
     <div class="srow col"><span class="lbl">How it works<small>Tap a story and the full article opens right here, without the publisher's ads, pop-ups or trackers. The page is fetched by a reader service (your Worker if set, otherwise Jina Reader, free) and only the story text and photos are kept.</small></span></div>
-    <div class="srow col"><span class="lbl">Free keys that unlock more stories<small>Both are free, take about two minutes, and need no credit card. Each key is stored only on this device.</small></span></div>
-    <div class="srow col keybox"><span class="lbl">1. The Guardian ${S.guardianKey ? '<span class="stat ok">Added</span>' : ''}<small>Full Guardian articles straight from The Guardian, with no reader service in between. When a story is subscriber-only (New York Times, Bloomberg, MarketWatch), the app also searches The Guardian for the same news and opens it in full.</small></span>
-      <ol class="ksteps"><li>Tap <b>Get a Guardian key</b>. It opens the sign-up form.</li><li>Every box must be filled in, or the form won't send:
-        <ul class="kfields"><li><b>Name</b> and <b>Email</b>: yours</li><li><b>Confirm email</b>: type it again by hand. The form blocks pasting there, so a pasted address stays empty.</li><li><b>Educational institution or company name</b>: Personal</li><li><b>Reason for key</b>: Non-commercial app development (including news apps)</li><li><b>Explain how you intend to use this key</b>: Personal news reader for my own use</li><li><b>Will Guardian content be displayed?</b> Yes</li><li><b>How will it be displayed?</b> Full article</li><li><b>Product name</b>: Daily Brief</li><li><b>Product URL</b>: https://mikeiem.github.io/News/</li><li><b>Company URL</b>: leave empty</li></ul></li>
-        <li>Tick the terms box, complete <b>I'm not a robot</b>, then tap <b>Register</b>. If it says to correct the content in red but nothing is red, reload the page and fill it in again, or try on a computer. The app works fine without this key.</li><li>The key arrives by email within a few minutes (check junk mail). Copy it and paste it below.</li></ol>
-      <a class="btn ghost kbtn" href="https://open-platform.theguardian.com/access/" target="_blank" rel="noopener noreferrer">Get a Guardian key ↗</a>
-      <form class="addrow" data-form="key" data-k="guardianKey"><input name="k" type="password" placeholder="${S.guardianKey ? '•••••••• saved' : 'Paste Guardian key'}" autocomplete="off" aria-label="Guardian API key"><button class="btn" type="submit">${S.guardianKey ? 'Replace' : 'Save'}</button></form>${S.guardianKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="guardianKey" style="padding:0">Remove key</button></div>` : ''}</div>
-    <div class="srow col keybox"><span class="lbl">2. Jina Reader ${S.readerKey ? '<span class="stat ok">Added</span>' : ''}<small>Opens every other publisher's articles faster. Without it you get about 20 articles a minute, and the free service sometimes pauses busy sites.</small></span>
-      <ol class="ksteps"><li>Tap <b>Get a Jina key</b>.</li><li>Find the <b>API key</b> box on that page (sign in with Google or email if it asks) and copy the key. It starts with <b>jina_</b>.</li><li>Paste it below.</li></ol>
-      <a class="btn ghost kbtn" href="https://jina.ai/reader/" target="_blank" rel="noopener noreferrer">Get a Jina key ↗</a>
-      <form class="addrow" data-form="key" data-k="readerKey"><input name="k" type="password" placeholder="${S.readerKey ? '•••••••• saved' : 'jina_…'}" autocomplete="off" aria-label="Reader key"><button class="btn" type="submit">${S.readerKey ? 'Replace' : 'Save'}</button></form>${S.readerKey ? `<div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn ghost" data-act="clear-key" data-k="readerKey" style="padding:0">Remove key</button></div>` : ''}</div>
     <div class="srow"><span class="lbl">Hide subscriber-only stories<small>Hides New York Times, Bloomberg and MarketWatch stories unless a free publisher covers the same news</small></span>${sw('hidePaywalled', S.hidePaywalled)}</div>
     <div class="srow"><span class="lbl">Articles saved for offline</span><span class="val" id="artCount">…</span></div>
     <button class="srow btnrow" data-act="clear-articles">Delete downloaded articles</button></div>
@@ -1774,11 +1857,10 @@ function viewSettings() {
     <div class="srow"><span class="lbl">Units</span><div class="seg" style="min-width:120px">${['F', 'C'].map(u => `<button class="${S.wxUnit === u ? 'on' : ''}" data-act="wxunit" data-v="${u}">°${u}</button>`).join('')}</div></div></div><p class="set-f">Weather from Open-Meteo (free, no key).</p>`;
   // Data
   h += `<div class="set-h">Data</div><div class="set">
-    <div class="srow" id="keySafety">${keySafetyHtml()}</div>
     <div class="srow"><span class="lbl">Storage used</span><span class="val">${kb} KB</span></div>
     <button class="srow btnrow" data-act="clear-cache">Clear cached headlines</button>
     <button class="srow btnrow danger" data-act="reset">Reset preferences…</button></div>
-    <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept. App updates and both buttons here leave your keys alone. Deleting the app from your Home Screen or clearing this site's data in the browser does erase them, so keep a copy of each key in a password manager.</p>`;
+    <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept. Both buttons leave your keys alone.</p>`;
   h += `<div class="set-h">About</div><div class="set"><button class="srow" data-act="help" style="width:100%;text-align:left"><span class="lbl">Controls &amp; shortcuts</span>${icon('help', 'sm')}</button><div class="srow"><span class="lbl">Version</span><span class="val">${APP_VERSION}</span></div></div>
     <p class="foot">Daily Brief gathers headlines from publishers' public feeds and shows each story as clean, ad-free text, with a link to the original page. No ads, no sponsored stories, no tracking.</p>`;
   return h;
@@ -1919,7 +2001,7 @@ function readerHtml(it) {
   // AI
   h += `<h3>${icon('sparkle')}AI Insights</h3><div class="ai-box">`;
   if (it.demo) h += `<div class="ai-off">AI isn't available for demo stories.</div>`;
-  else if (!aiReady()) h += `<div class="ai-off">AI features are optional and <b>not configured</b>. Add an Anthropic API key to get a bullet-point summary, why it matters, and answers to your questions about this story. <button data-act="go-ai">Set up AI</button></div>`;
+  else if (!aiReady()) h += `<div class="ai-off">AI features are optional and <b>not configured</b>. Add a Claude key to get a bullet-point summary, why it matters, and answers to your questions about this story. <button data-act="go-ai">Set up AI</button></div>`;
   else {
     const cs = aiCacheGet('sum:' + it.id), cw = aiCacheGet('why:' + it.id);
     const chat = State.chats[it.id] || [];
@@ -2298,8 +2380,8 @@ function articleFailHtml(it, e, alts0) {
   const until = e.until ? ` until about ${esc(clockTime(e.until))}` : ' for a little while';
   const why = {
     paywall: `${esc(it.pub)} keeps this story behind a subscription, so the full text can't be shown here.`,
-    busy: `The free reader service has paused requests to ${pub}${until}.${S.readerKey ? '' : ' A free reader key (Settings → Article reader) avoids these pauses.'}`,
-    rate: `The free reader is busy. Wait a minute and try again${S.readerKey ? '' : ', or add a free reader key in Settings → Article reader'}.`,
+    busy: `The free reader service has paused requests to ${pub}${until}.${S.readerKey ? '' : ' A free reader key (Settings → Your keys) avoids these pauses.'}`,
+    rate: `The free reader is busy. Wait a minute and try again${S.readerKey ? '' : ', or add a free reader key in Settings → Your keys'}.`,
     key: `The reader key in Settings was refused. Check it, or remove it to use the free tier.`,
     offline: `You're offline, and this story wasn't saved for offline reading.`,
     empty: `Couldn't find the story text on ${pub}'s page.`,
@@ -2902,8 +2984,13 @@ document.addEventListener('submit', e => {
   const kind = f.dataset.form;
   if (kind === 'search') { const q = $('#q').value.trim(); if (q) { const r = Store.get('recentq', []).filter(x => x.toLowerCase() !== q.toLowerCase()); r.unshift(q); Store.set('recentq', r.slice(0, 8)); } $('#q').blur(); }
   else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
-  else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } KeyVault.save('workerUrl', v); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
-  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; const kept = KeyVault.save(f.dataset.k, v); toast(kept ? 'Key saved on this device' : 'This browser wouldn’t store the key, so it will be lost when you close the app'); render(true); if (f.dataset.k === 'guardianKey') guardianApi('search', { q: 'news', 'page-size': '1' }).then(() => toast('Guardian key works ✓'), () => toast('That Guardian key didn’t work. Check that you copied all of it from the email and paste it again.')); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
+  else if (kind === 'key') {
+    const k = f.dataset.k, v = f.k.value.trim(); if (!v) { toast('Paste the ' + (k === 'workerUrl' ? 'address' : 'key') + ' into the box first'); f.k.focus(); return; }
+    if (k === 'workerUrl' && !/^https:\/\//.test(v)) { toast('The address must start with https://'); return; }
+    const kept = KeyVault.save(k, v); delete KeyUI.result[k]; KeyUI.shown.delete(k); KeyUI.open.add(k); render(true);
+    if (!kept) { toast('This browser wouldn’t store the key, so it will be lost when you close the app'); return; }
+    testKey(k); if (k !== 'aiKey' && k !== 'readerKey') refresh({ quiet: true });
+  }
   else if (kind === 'watch') { const q = f.q.value.trim(); if (q) watchSearch(q); }
   else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
 });
@@ -2971,7 +3058,7 @@ function handleAct(a) {
     case 'toggle-done': { const x = Lib.later.find(y => y.id === id); Lib.setLaterDone(id, !(x && x.done)); render(true); break; }
     case 'clear-done': Lib.later = Lib.later.filter(x => !x.done); Store.set('later', Lib.later); updateBubble(); render(true); break;
     case 'go-brief': go('#/briefing'); break;
-    case 'go-ai': go('#/settings'); setTimeout(() => { const el = [...$$('.set-h')].find(h => h.textContent.startsWith('AI')); el && el.scrollIntoView({ block: 'start' }); scrollBy(0, -70); }, 60); break;
+    case 'go-ai': KeyUI.open.add('aiKey'); if (State.route.view === 'settings') render(true); else go('#/settings'); setTimeout(() => { const el = $('[data-kc="aiKey"]'); if (el) { el.scrollIntoView({ block: 'start' }); scrollBy(0, -70); } }, 80); break;
     case 'go-sources': go('#/settings'); setTimeout(() => { const el = $('#sources'); el && el.scrollIntoView(); scrollBy(0, -70); }, 60); break;
     case 'demo': enterDemo(); break;
     case 'exit-demo': exitDemo(); break;
@@ -2983,9 +3070,10 @@ function handleAct(a) {
     case 'fav': S.favorites = S.favorites.includes(v) ? S.favorites.filter(x => x !== v) : [...S.favorites, v]; saveSettings(); State.an = analyze(State.items); $$(`[data-act="fav"][data-v="${CSS.escape(v)}"]`).forEach(b => b.classList.toggle('on', S.favorites.includes(v))); break;
     case 'unhide-topic': S.hiddenTopics = S.hiddenTopics.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
     case 'unhide-pub': S.hiddenPubs = S.hiddenPubs.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
-    case 'clear-key': KeyVault.save(a.dataset.k, ''); toast('Key removed from this device'); render(true); break;
-    case 'test-ai': toast('Testing key…'); callClaude([{ role: 'user', content: 'Reply with exactly: OK' }], { maxTokens: 400 }).then(t => toast(/ok/i.test(t) ? 'AI key works ✓' : 'AI replied: ' + t.slice(0, 40))).catch(e => toast(e.message)); break;
-    case 'test-worker': { const w = workerBase(); if (!w) { toast('Save a Worker URL first'); break; } toast('Testing Worker…'); getText(w + '/?url=' + encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml')).then(x => toast(/<item/.test(x) ? 'Worker works ✓' : 'Worker answered, but not with a feed')).catch(e => toast('Worker failed: ' + e.message)); break; }
+    case 'clear-key': { const k = a.dataset.k; showSheet({ title: 'Remove your ' + KEY_NAMES[k] + (k === 'workerUrl' ? '?' : ' key?'), sub: 'It will be erased from this device, including the backup copy.', options: [{ label: 'Remove', icon: 'trash', danger: true, fn: () => { KeyVault.save(k, ''); delete KeyUI.result[k]; KeyUI.shown.delete(k); toast('Removed from this device'); render(true); } }] }); break; }
+    case 'key-show': { const k = a.dataset.k; KeyUI.shown[KeyUI.shown.has(k) ? 'delete' : 'add'](k); render(true); break; }
+    case 'key-copy': { const x = S[a.dataset.k]; navigator.clipboard.writeText(x).then(() => toast('Copied'), () => prompt('Copy this', x)); break; }
+    case 'key-test': testKey(a.dataset.k); break;
     case 'clear-cache': showSheet({ title: 'Clear cached headlines?', sub: 'Saved stories and your reading list are kept.', options: [{ label: 'Clear cache', icon: 'trash', danger: true, fn: async () => {
       ['cache', 'ai', 'wx', 'gnewsAt'].forEach(k => Store.del(k)); State.items = []; State.status = {}; State.fetchedAt = null; State.an = analyze([]);
       try { if (self.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.includes('img')).map(k => caches.delete(k))); } } catch {}

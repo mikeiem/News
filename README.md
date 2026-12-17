@@ -124,9 +124,9 @@ The relay only sees which public feed is requested — never your saved stories,
 
 When you tap a story, Daily Brief fetches the publisher's page through a reader service, then keeps only the story: paragraphs, subheadings, quotes, lists and story photos. Nothing from the page runs in the app. Scripts, ads, trackers, pop-ups, cookie banners, autoplay video and "recommended" boxes are all dropped, and the article is rebuilt as plain text in the app's own typography.
 
-- **Reader service:** your Cloudflare Worker if you set one up, otherwise [Jina Reader](https://jina.ai/reader/) (free, no account). Without a key, Jina allows about 20 articles a minute and sometimes pauses a busy site for a few minutes. A **free Jina key** (Settings → Article reader) removes both limits.
+- **Reader service:** your Cloudflare Worker if you set one up, otherwise [Jina Reader](https://jina.ai/reader/) (free, no account). Without a key, Jina allows about 20 articles a minute and sometimes pauses a busy site for a few minutes. A **free Jina key** (Settings → Your keys) removes both limits.
 - **Offline:** articles you open are kept on the device (the last 80, plus everything Saved or on your Reading List). Saving a story downloads it, and the Morning Briefing has **Download all 10 for offline**, which is handy before a flight or the ferry.
-- **Paywalls:** The New York Times, Bloomberg and MarketWatch keep full stories for subscribers. Daily Brief doesn't get around paywalls (Safari's Reader View doesn't either: it only reformats pages you can already read). Instead it looks through everything it has loaded for the same news from a free publisher. When there's a close match, tapping the subscriber-only story opens the free publisher's full report right away, with a note saying so. Weaker matches appear as *"Related coverage from free publishers"* buttons. By default, subscriber-only stories with no free version are hidden; turn that off in **Settings → Article reader → Hide subscriber-only stories**. With a free Guardian key (Settings → Article reader, step-by-step instructions included), the app also searches The Guardian for the same story and opens it in full.
+- **Paywalls:** The New York Times, Bloomberg and MarketWatch keep full stories for subscribers. Daily Brief doesn't get around paywalls (Safari's Reader View doesn't either: it only reformats pages you can already read). Instead it looks through everything it has loaded for the same news from a free publisher. When there's a close match, tapping the subscriber-only story opens the free publisher's full report right away, with a note saying so. Weaker matches appear as *"Related coverage from free publishers"* buttons. By default, subscriber-only stories with no free version are hidden; turn that off in **Settings → Your keys → Hide subscriber-only stories**. With a free Guardian key (Settings → Your keys, step-by-step instructions included), the app also searches The Guardian for the same story and opens it in full.
 - **AI** answers use the full article text once it is loaded, which gives better answers than the headline and summary alone.
 - The small *Original page ↗* link at the end of each story is still there if you ever want it.
 
@@ -138,7 +138,7 @@ When you tap a story, Daily Brief fetches the publisher's page through a reader 
 2. In the dashboard choose **Workers & Pages → Create → Create Worker**. Name it e.g. `daily-brief` and click **Deploy**.
 3. Click **Edit code**, delete the sample, paste the contents of `worker/worker.js`, and click **Deploy**.
 4. Copy the Worker's address, e.g. `https://daily-brief.yourname.workers.dev`. Opening it in a browser should say *"Daily Brief feed relay is running."*
-5. In Daily Brief open **Settings → News sources & connection → Cloudflare Worker URL**, paste the address, tap **Save**, then **Test Worker**.
+5. In Daily Brief open **Settings → Your keys → Other keys you can skip → Worker URL**, paste the address and tap **Save**. The app tests it for you.
 
 The Worker also fetches article pages for the ad-free reader, so with it you don't depend on Jina at all. Paste the new `worker.js` again if you deployed an older copy.
 
@@ -148,13 +148,13 @@ Optional hardening: in `worker.js` set `ALLOWED_ORIGIN` to your site (e.g. `'htt
 
 ## Optional API keys
 
-All keys are typed into **Settings** on your phone and stored only on that device. They are kept apart from the other settings, with a second copy in the browser's database, so app updates and **Reset preferences** don't touch them (Settings → Data → *Saved keys* shows the status). Deleting the app or clearing the site's data does erase them. **Never put a key in `index.html` or anywhere in the GitHub repository** — the repo is public.
+All keys are typed into **Settings → Your keys**, where each one has a card saying what it does, how to get it, and a green check once it is saved. You can show, copy, test or remove a saved key there. They are stored only on that device, kept apart from the other settings, with a second copy in the browser's database, so app updates and **Reset preferences** don't touch them (*Backup copy* under the cards shows the status). Deleting the app or clearing the site's data does erase them. **Never put a key in `index.html` or anywhere in the GitHub repository** — the repo is public.
 
 | Key | What it adds | How to get it | Limits |
 |---|---|---|---|
 | **The Guardian** | Whole Guardian articles straight from the official API (no reader service needed), Guardian World, U.S., Technology, Business, Science and Sport feeds, and a search for a free Guardian version of subscriber-only (NYT, Bloomberg, MarketWatch) stories | Register at <https://open-platform.theguardian.com/access/> → *Developer key* (free, emailed) | 1 request/second, 500/day — Daily Brief uses 6 per refresh |
-| **GNews** | Extra top headlines from many publishers in six sections | Sign up at <https://gnews.io> (free plan) and copy the API key | 100 requests/day — Daily Brief uses 6 at most once an hour |
-| **rss2json** | Lifts the free relay's new-feed limit | Sign up at <https://rss2json.com>, copy the API key | See rss2json's plan page |
+| **GNews** *(most people can skip it)* | Extra headlines from other publishers. The free plan delivers them **12 hours late** | Sign up at <https://gnews.io/register> and copy the API key | 100 requests/day on the free plan |
+| **rss2json** *(only useful with a paid plan)* | More requests on the relay the app already uses without a key. The free plan covers 20 feeds updated once every 24 hours, which is worse than using no key | <https://rss2json.com/plans> | See their plans page |
 | **Jina Reader** | Removes the ad-free reader's free-tier limits and pauses | Sign up at <https://jina.ai> and copy the API key (free tokens, no card) | Generous; one article uses a few thousand tokens |
 | **Anthropic (AI)** | AI features below | See *AI features* | Pay-as-you-go |
 
@@ -164,7 +164,7 @@ All keys are typed into **Settings** on your phone and stored only on that devic
 
 ## AI features (optional)
 
-Daily Brief works fully without AI. With an Anthropic API key you also get, in each story:
+Daily Brief works fully without AI. With a Claude (Anthropic) API key you also get, in each story:
 
 - **Summarize** — 3–5 bullet points
 - **Why it matters** — 2–4 sentences
@@ -175,9 +175,9 @@ Daily Brief works fully without AI. With an Anthropic API key you also get, in e
 Setup:
 
 1. Create a key at <https://console.anthropic.com> → **API Keys** (add a small amount of credit under Billing).
-2. In Daily Brief: **Settings → AI → Anthropic API key**, paste, **Save**, then **Test key**.
+2. In Daily Brief: **Settings → Your keys → Claude**, paste and tap **Save**. The app tests it for you.
 3. Pick a model: **Claude Sonnet 5.5** (default), **Claude Opus 5.5** (best quality, costs about twice as much) or **Claude Haiku 5.5** (fastest, cheapest).
-4. Optional: **Let AI read the original article** lets the model fetch the article page once per request (better answers, more tokens; not available with Haiku).
+4. Optional: **Let AI fetch the publisher’s page too** lets the model fetch the article page once per request (better answers, more tokens; not available with Haiku).
 
 Cost (estimate): a summary of a typical article is a fraction of a cent with Haiku, about 1–2 cents with Sonnet and about 3 cents with Opus. Answers are cached on the device, so re-opening a story doesn't cost anything.
 

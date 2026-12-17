@@ -148,7 +148,7 @@ Optional hardening: in `worker.js` set `ALLOWED_ORIGIN` to your site (e.g. `'htt
 
 ## Optional API keys
 
-All keys are typed into **Settings** on your phone and stored only in that browser's local storage. **Never put a key in `index.html` or anywhere in the GitHub repository** — the repo is public.
+All keys are typed into **Settings** on your phone and stored only on that device. They are kept apart from the other settings, with a second copy in the browser's database, so app updates and **Reset preferences** don't touch them (Settings → Data → *Saved keys* shows the status). Deleting the app or clearing the site's data does erase them. **Never put a key in `index.html` or anywhere in the GitHub repository** — the repo is public.
 
 | Key | What it adds | How to get it | Limits |
 |---|---|---|---|

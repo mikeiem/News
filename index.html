@@ -490,6 +490,8 @@ main{max-width:760px;margin:0 auto;padding:0 var(--gutter-r) calc(var(--nav-h) +
 .tag button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:14px;color:var(--ink-3)}
 .addrow{display:flex;gap:8px;margin-top:8px}
 .addrow input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:.5px solid var(--line-2);background:var(--bg);padding:0 12px;font-size:16px}
+.srow .addrow input:is([type=password],[type=url],[type=text]){text-align:left;border:1.5px solid var(--ink-3);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
+.srow .addrow input:is([type=password],[type=url],[type=text]):focus{border-color:var(--accent);outline:2px solid var(--accent-soft)}
 .stat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
 .stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
 .stat.ok::before{background:var(--ok)}
@@ -627,7 +629,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.4';
+const APP_VERSION = '1.2.5';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -893,7 +895,59 @@ const Store = {
   size() { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('db.')) n += (localStorage.getItem(k) || '').length; } } catch {} return n; },
 };
 let S = Object.assign({}, DEFAULTS, Store.get('settings', {}));
-function saveSettings() { Store.set('settings', S); }
+/* Key safety. Keys live in their own record (db.keys), apart from the settings, with a second copy in IndexedDB.
+   Only saving or removing a key in Settings changes them, so an update, a reset, or an old copy of the app open in another tab can't.
+   Each entry is { v: value, at: time }; a removed key is kept as an empty value so the backup doesn't bring it back. */
+const KEY_NAMES = { aiKey: 'Claude', guardianKey: 'The Guardian', readerKey: 'Jina Reader', gnewsKey: 'GNews', rss2jsonKey: 'rss2json', workerUrl: 'Worker URL' };
+const KeyVault = {
+  backup: null, // true once the second copy has been read back and matches
+  read() { const r = Store.get('keys', {}); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; },
+  valid(e) { return !!e && typeof e.v === 'string' && typeof e.at === 'number'; },
+  apply() { const r = this.read(); Object.keys(KEY_NAMES).forEach(k => { if (this.valid(r[k])) S[k] = r[k].v; }); },
+  adopt() { // keys saved by versions before this one were stored inside the settings
+    const r = this.read(); let n = 0;
+    Object.keys(KEY_NAMES).forEach(k => { if (!this.valid(r[k]) && typeof S[k] === 'string' && S[k]) { r[k] = { v: S[k], at: 1 }; n++; } });
+    if (n) Store.set('keys', r);
+  },
+  save(k, v) {
+    const r = this.read(); r[k] = { v, at: Date.now() };
+    const ok = Store.set('keys', r) && (this.read()[k] || {}).v === v;
+    S[k] = v; saveSettings(); this.backup = null;
+    this.sync().then(() => paintKeySafety());
+    if (v && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    return ok;
+  },
+  db() { return new Promise((res, rej) => { const q = indexedDB.open('daily-brief-keys', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async sync() { // the newest entry wins in both places; returns the names of any keys brought back
+    let db; const restored = [];
+    try {
+      db = await this.db();
+      const tx = (mode, fn) => new Promise((res, rej) => { const t = db.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = () => res(q.result); t.onerror = t.onabort = () => rej(t.error); });
+      const b = (await tx('readonly', s => s.get('keys'))) || {}, r = this.read();
+      Object.keys(KEY_NAMES).forEach(k => {
+        const x = this.valid(r[k]) ? r[k] : null, y = this.valid(b[k]) ? b[k] : null;
+        if (y && (!x || y.at > x.at)) { r[k] = y; if (y.v && y.v !== S[k]) restored.push(KEY_NAMES[k]); } else if (x) b[k] = x;
+      });
+      if (Object.keys(r).length) {
+        Store.set('keys', r); await tx('readwrite', s => s.put(r, 'keys'));
+        this.backup = JSON.stringify(await tx('readonly', s => s.get('keys'))) === JSON.stringify(r);
+      }
+      this.apply(); if (restored.length) saveSettings();
+    } catch { this.backup = false; }
+    finally { if (db) db.close(); }
+    return restored;
+  },
+  saved() { return Object.keys(KEY_NAMES).filter(k => S[k]).map(k => KEY_NAMES[k]); },
+};
+KeyVault.adopt(); KeyVault.apply();
+function saveSettings() { KeyVault.apply(); Store.set('settings', S); }
+function keySafetyHtml() {
+  const n = KeyVault.saved();
+  if (!n.length) return '<span class="lbl">Saved keys<small>None on this device yet</small></span>';
+  const b = KeyVault.backup;
+  return '<span class="lbl">Saved keys<small>' + n.map(esc).join(', ') + '</small></span><span class="stat ' + (b ? 'ok' : b === false ? 'warn' : '') + '">' + (b ? 'Backed up' : b === false ? 'No backup copy' : 'Checking…') + '</span>';
+}
+function paintKeySafety() { const e = $('#keySafety'); if (e) e.innerHTML = keySafetyHtml(); }
 // The default model moved from Opus to Sonnet. Settings saved before that hold the old default, so switch them once; later choices are kept.
 { const old = Store.get('settings', null); if (old && !old.modelV) { if (old.aiModel === 'claude-opus-5-5') S.aiModel = DEFAULTS.aiModel; S.modelV = 1; saveSettings(); } }
 
@@ -1720,10 +1774,11 @@ function viewSettings() {
     <div class="srow"><span class="lbl">Units</span><div class="seg" style="min-width:120px">${['F', 'C'].map(u => `<button class="${S.wxUnit === u ? 'on' : ''}" data-act="wxunit" data-v="${u}">°${u}</button>`).join('')}</div></div></div><p class="set-f">Weather from Open-Meteo (free, no key).</p>`;
   // Data
   h += `<div class="set-h">Data</div><div class="set">
+    <div class="srow" id="keySafety">${keySafetyHtml()}</div>
     <div class="srow"><span class="lbl">Storage used</span><span class="val">${kb} KB</span></div>
     <button class="srow btnrow" data-act="clear-cache">Clear cached headlines</button>
     <button class="srow btnrow danger" data-act="reset">Reset preferences…</button></div>
-    <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept.</p>`;
+    <p class="set-f">Clearing the cache removes downloaded headlines, images and AI answers. Saved stories and your reading list are kept. App updates and both buttons here leave your keys alone. Deleting the app from your Home Screen or clearing this site's data in the browser does erase them, so keep a copy of each key in a password manager.</p>`;
   h += `<div class="set-h">About</div><div class="set"><button class="srow" data-act="help" style="width:100%;text-align:left"><span class="lbl">Controls &amp; shortcuts</span>${icon('help', 'sm')}</button><div class="srow"><span class="lbl">Version</span><span class="val">${APP_VERSION}</span></div></div>
     <p class="foot">Daily Brief gathers headlines from publishers' public feeds and shows each story as clean, ad-free text, with a link to the original page. No ads, no sponsored stories, no tracking.</p>`;
   return h;
@@ -2847,8 +2902,8 @@ document.addEventListener('submit', e => {
   const kind = f.dataset.form;
   if (kind === 'search') { const q = $('#q').value.trim(); if (q) { const r = Store.get('recentq', []).filter(x => x.toLowerCase() !== q.toLowerCase()); r.unshift(q); Store.set('recentq', r.slice(0, 8)); } $('#q').blur(); }
   else if (kind === 'hide-topic') { const v = f.t.value.trim(); if (v) { hideTopic(v); render(true); } }
-  else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } S.workerUrl = v; saveSettings(); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
-  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; S[f.dataset.k] = v; saveSettings(); toast('Key saved on this device'); render(true); if (f.dataset.k === 'guardianKey') guardianApi('search', { q: 'news', 'page-size': '1' }).then(() => toast('Guardian key works ✓'), () => toast('That Guardian key didn’t work. Check that you copied all of it from the email and paste it again.')); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
+  else if (kind === 'worker') { const v = f.u.value.trim(); if (v && !/^https:\/\//.test(v)) { toast('The Worker URL must start with https://'); return; } KeyVault.save('workerUrl', v); toast(v ? 'Worker saved — refreshing' : 'Worker removed'); refresh({ quiet: true }).then(() => State.route.view === 'settings' && render(true)); }
+  else if (kind === 'key') { const v = f.k.value.trim(); if (!v) return; const kept = KeyVault.save(f.dataset.k, v); toast(kept ? 'Key saved on this device' : 'This browser wouldn’t store the key, so it will be lost when you close the app'); render(true); if (f.dataset.k === 'guardianKey') guardianApi('search', { q: 'news', 'page-size': '1' }).then(() => toast('Guardian key works ✓'), () => toast('That Guardian key didn’t work. Check that you copied all of it from the email and paste it again.')); if (f.dataset.k !== 'aiKey' && f.dataset.k !== 'readerKey') refresh({ quiet: true }); }
   else if (kind === 'watch') { const q = f.q.value.trim(); if (q) watchSearch(q); }
   else if (kind === 'ask') { const q = f.q.value.trim(); if (!q) return; f.q.value = ''; aiAsk(storyById(f.dataset.id), q); }
 });
@@ -2928,7 +2983,7 @@ function handleAct(a) {
     case 'fav': S.favorites = S.favorites.includes(v) ? S.favorites.filter(x => x !== v) : [...S.favorites, v]; saveSettings(); State.an = analyze(State.items); $$(`[data-act="fav"][data-v="${CSS.escape(v)}"]`).forEach(b => b.classList.toggle('on', S.favorites.includes(v))); break;
     case 'unhide-topic': S.hiddenTopics = S.hiddenTopics.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
     case 'unhide-pub': S.hiddenPubs = S.hiddenPubs.filter(x => x !== v); saveSettings(); State.an = analyze(State.items); render(true); break;
-    case 'clear-key': S[a.dataset.k] = ''; saveSettings(); toast('Key removed from this device'); render(true); break;
+    case 'clear-key': KeyVault.save(a.dataset.k, ''); toast('Key removed from this device'); render(true); break;
     case 'test-ai': toast('Testing key…'); callClaude([{ role: 'user', content: 'Reply with exactly: OK' }], { maxTokens: 400 }).then(t => toast(/ok/i.test(t) ? 'AI key works ✓' : 'AI replied: ' + t.slice(0, 40))).catch(e => toast(e.message)); break;
     case 'test-worker': { const w = workerBase(); if (!w) { toast('Save a Worker URL first'); break; } toast('Testing Worker…'); getText(w + '/?url=' + encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml')).then(x => toast(/<item/.test(x) ? 'Worker works ✓' : 'Worker answered, but not with a feed')).catch(e => toast('Worker failed: ' + e.message)); break; }
     case 'clear-cache': showSheet({ title: 'Clear cached headlines?', sub: 'Saved stories and your reading list are kept.', options: [{ label: 'Clear cache', icon: 'trash', danger: true, fn: async () => {
@@ -3036,6 +3091,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 
 /* ----- Boot ----- */
 applyTheme(); applyScale(); updateBubble();
+KeyVault.sync().then(back => {
+  paintKeySafety();
+  if (back.length) { toast('Restored from backup: ' + back.join(', ')); if (State.route.view === 'settings') render(true); refresh({ quiet: true }); }
+});
+addEventListener('storage', e => { if (e.key === 'db.keys') { KeyVault.apply(); paintKeySafety(); } });
 loadCache();
 if (!location.hash) history.replaceState(null, '', '#/home');
 onRoute();

@@ -176,10 +176,10 @@ Setup:
 
 1. Create a key at <https://console.anthropic.com> → **API Keys** (add a small amount of credit under Billing).
 2. In Daily Brief: **Settings → AI → Anthropic API key**, paste, **Save**, then **Test key**.
-3. Pick a model: **Claude Opus 5.5** (default, best quality), **Claude Sonnet 5.5** (faster, cheaper) or **Claude Haiku 5.5** (fastest, cheapest).
+3. Pick a model: **Claude Sonnet 5.5** (default), **Claude Opus 5.5** (best quality, costs about twice as much) or **Claude Haiku 5.5** (fastest, cheapest).
 4. Optional: **Let AI read the original article** lets the model fetch the article page once per request (better answers, more tokens; not available with Haiku).
 
-Cost: a summary uses roughly 1,000–2,000 tokens — a fraction of a cent with Haiku, about 1–3 cents with Opus. Answers are cached on the device, so re-opening a story doesn't cost anything.
+Cost (estimate): a summary of a typical article is a fraction of a cent with Haiku, about 1–2 cents with Sonnet and about 3 cents with Opus. Answers are cached on the device, so re-opening a story doesn't cost anything.
 
 Security: the key lives only in the browser on your phone and is sent only to `api.anthropic.com`. Anyone who can use your unlocked phone could use it, so set a monthly spending limit in the Anthropic console. If you'd rather keep the key off the phone entirely, add an `/ai` route to the Cloudflare Worker that holds the key as a Worker secret and forwards requests — the app's `callClaude()` function is the only place that would need to change.
 

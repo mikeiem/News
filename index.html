@@ -627,7 +627,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
    ================================================================== */
 
 /* ---------------- 1. Config & sources ---------------- */
-const APP_VERSION = '1.2.3';
+const APP_VERSION = '1.2.4';
 
 const CATS = {
   world:    { name: 'World',             short: 'World',    color: 'var(--c-world)' },
@@ -807,7 +807,7 @@ const DEFAULTS = {
   disabled: SOURCES.filter(s => s.off).map(s => s.id),
   favorites: [], hiddenTopics: [], hiddenPubs: [],
   useRelay: true, workerUrl: '', guardianKey: '', gnewsKey: '', rss2jsonKey: '',
-  readerKey: '', hidePaywalled: true, aiKey: '', aiModel: 'claude-opus-5-5', aiWebFetch: false,
+  readerKey: '', hidePaywalled: true, aiKey: '', aiModel: 'claude-sonnet-5-5', modelV: 1, aiWebFetch: false,
   weather: 'seattle', wxUnit: 'F', wxLat: null, wxLon: null,
 };
 
@@ -894,6 +894,8 @@ const Store = {
 };
 let S = Object.assign({}, DEFAULTS, Store.get('settings', {}));
 function saveSettings() { Store.set('settings', S); }
+// The default model moved from Opus to Sonnet. Settings saved before that hold the old default, so switch them once; later choices are kept.
+{ const old = Store.get('settings', null); if (old && !old.modelV) { if (old.aiModel === 'claude-opus-5-5') S.aiModel = DEFAULTS.aiModel; S.modelV = 1; saveSettings(); } }
 
 /* Saved & reading list keep a full snapshot so they work offline and after feeds rotate. */
 const Lib = {
@@ -1276,8 +1278,8 @@ function analyze(allItems) {
 'use strict';
 /* ---------------- 6. AI (optional — Anthropic Claude, key stays on this device) ---------------- */
 const AI_MODELS = [
-  ['claude-opus-5-5',   'Claude Opus 5.5 — best quality'],
-  ['claude-sonnet-5-5', 'Claude Sonnet 5.5 — faster, lower cost'],
+  ['claude-opus-5-5',   'Claude Opus 5.5 — best quality, costs most'],
+  ['claude-sonnet-5-5', 'Claude Sonnet 5.5 — recommended'],
   ['claude-haiku-5-5',  'Claude Haiku 5.5 — fastest, lowest cost'],
 ];
 const AI_SYSTEM = `You are the news assistant inside "Daily Brief", a personal news reader.
@@ -1303,7 +1305,7 @@ function storyMaterial(it, cluster) {
 }
 async function callClaude(messages, { maxTokens = 4000, webFetch = false } = {}) {
   if (!aiReady()) throw new Error('AI is not configured. Add an Anthropic API key in Settings → AI.');
-  const model = S.aiModel || 'claude-opus-5-5';
+  const model = S.aiModel || DEFAULTS.aiModel;
   const headers = {
     'content-type': 'application/json',
     'x-api-key': S.aiKey.trim(),
